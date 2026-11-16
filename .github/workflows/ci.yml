@@ -1,0 +1,29 @@
+name: Reference kernel checks
+
+# Prepared workflow. Hosted GitHub Actions has not been run for this delivery.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install local project and optional MCP SDK
+        run: python -m pip install ".[mcp]"
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Run offline demo
+        run: python -m relaylint demo --output demo-output
