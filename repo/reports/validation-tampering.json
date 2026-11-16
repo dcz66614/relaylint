@@ -1,0 +1,46 @@
+{
+  "task": "R0-08",
+  "generated_by": "tests/test_validate.py, run 2026-11-15",
+  "test_command": "PYTHONPATH=src python3 -m unittest tests.test_validate",
+  "test_result": "Ran 7 tests, OK",
+  "findings": [
+    {
+      "case": "valid_pack",
+      "result": "pass",
+      "detail": "validate_candidate returns valid=true with matching task_id/revision/snapshot_sha256"
+    },
+    {
+      "case": "single_field_tamper",
+      "result": "pass",
+      "detail": "12 fields tampered one at a time (context, receipt.included_ids/context_sha256/context_bytes/omitted/evidence, role, revision, budget_bytes, snapshot_sha256, pack_sha256, extra field, schema_version); each rejected with and without recomputed pack_sha256. Undersized budget_bytes raises BudgetError rather than ValidationError -- still a rejection. Tampering pack_sha256 then recomputing it restores the original pack, so only the non-rehashed variant is a tamper case."
+    },
+    {
+      "case": "recomputed_hash_cannot_mask_tamper",
+      "result": "pass",
+      "detail": "context text forged + context_sha256 + context_bytes + pack_sha256 all recomputed still rejected; evidence declaration forged + pack hash recomputed still rejected"
+    },
+    {
+      "case": "other_role_or_budget_control",
+      "result": "pass",
+      "detail": "fully recompiled reviewer pack and smaller-budget (900B) worker pack both pass R0 validation -- recorded as ability-boundary control, NOT host authorization; expected role/budget binding is R1-03"
+    },
+    {
+      "case": "authority_or_evidence_change",
+      "result": "pass",
+      "detail": "goal change, revision change, and one-byte disk evidence change each invalidate the old pack"
+    },
+    {
+      "case": "hash_not_authentication",
+      "result": "pass",
+      "detail": "pack compiled from attacker-controlled Task validates against that Task; rejected against the real Task"
+    },
+    {
+      "case": "non_dict_candidates",
+      "result": "pass",
+      "detail": "None/list/string/empty dict rejected"
+    }
+  ],
+  "limits": [
+    "R0 validation binds only the caller-supplied Task and the candidate's own role/budget; it does not authorize roles, bind the requested budget, or query the SQLite head (R1-03 scope). Hash equality is integrity, not authentication; a compromised authoritative Task or evidence root is outside the v1 trust boundary."
+  ]
+}

@@ -1,0 +1,2183 @@
+{
+  "registry_version": "1.2.0",
+  "generated_at": "2026-11-15",
+  "seed": 20261115,
+  "source": "synthetic",
+  "license": "MIT",
+  "note": "Synthetic tasks. Same base task replayed (seeds/handoffs) is one independent sample, never several.",
+  "counts": {
+    "development": 24,
+    "pilot": 12,
+    "heldout": 60,
+    "research": 12,
+    "total": 108
+  },
+  "families": {
+    "development": "24 small synthetic scenarios; tuning allowed; never used for superiority claims.",
+    "pilot": "12 distinct base coding tasks; validates runner, estimates paired discordance, runtime, failure rate, cost.",
+    "heldout": "60 confirmatory base coding tasks, 5 strata x 12; frozen before any arm result is observed.",
+    "research": "12 research/documentation tasks; exploratory extrapolation only, reported separately from the coding primary endpoint."
+  },
+  "tasks": [
+    {
+      "task_id": "development-development-001",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "contract-unknown-field",
+      "failure_family": "F01",
+      "repo": "synth-development-001",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "07dd0c37ae1d218f54b312832b221878cc51e4ceb9c3ed5dcba6c558a30e0af9",
+      "acceptance_sha256": "dd2162f13f703e2029bd07bcc14566c44bc545104f342267c9e4db72486b2af0",
+      "hidden_test_sha256": "a6bad850a5e4d9b0c9e5a20272dc87a3babdc7f66dc258999c3339010267ba49",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-002",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "contract-duplicate-id",
+      "failure_family": "F01",
+      "repo": "synth-development-002",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "5610941dd41c2d39e6852f27b9c0e79e5e7b6d6763b20a4a8e3e7384fe46f627",
+      "acceptance_sha256": "df2618e760a57965d75c030f3c21e41f8aad67e49d1e9f02f358abb35971b352",
+      "hidden_test_sha256": "f5cdd572c1c7c237dbeec5122b002ba2d5ef924df07ca46e8d08ba5eebcd1792",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-003",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "contract-bool-revision",
+      "failure_family": "F01",
+      "repo": "synth-development-003",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "371a2f81fbcaf474ea3370a893ba4c6ca26a804787cb33d353230ab14cc19997",
+      "acceptance_sha256": "3653e3f33938545861e8a36e1fe51a953b864d8de179629c061a8cb8ee821d31",
+      "hidden_test_sha256": "bb3918089b208d6678436c22126f3392fa806ff6601d3ed3a05a0757f6ed0e8b",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-004",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "identity-wrong-task-pack",
+      "failure_family": "F02",
+      "repo": "synth-development-004",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "a0bdd6f4c6c9b381ab432a582bb274418b2caa64999218b5cb05090aea86c05a",
+      "acceptance_sha256": "7c927e896c111a4906276f961ef79e09ba7f6344e5a63e368f11cfe81121d4b4",
+      "hidden_test_sha256": "21f4dd943e82f52985b16c855ad0528b1460362fbff81c1be40de7c396e05ec4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-005",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "identity-stale-revision",
+      "failure_family": "F02",
+      "repo": "synth-development-005",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "e975bd28319aee6f9c35a19386a3bff03459909c5f3af814db2ec1ee5cdd2f77",
+      "acceptance_sha256": "84ab426f58649a03ff0370bcc51f51a7bec1bc9c9686c4263651fa8b1459b3a9",
+      "hidden_test_sha256": "256a5901a9730237d99c55184a92e8b9d9ef6d53df3dc4ec83a4ab3bc5d4c1c6",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-006",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "role-worker-leak",
+      "failure_family": "F03",
+      "repo": "synth-development-006",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "03d55912427e7f14837cd72c198bb98593bfb5f2848812605f30df5b60624361",
+      "acceptance_sha256": "017a064199b1e7461221e37be7e86a9de2341a0154f28d013af5ab707b5b01ac",
+      "hidden_test_sha256": "0549b43df2626967bf56dee7f640e163fb6347ad46c780624411772a8fa219ef",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-007",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "role-invisible-mandatory-dep",
+      "failure_family": "F03",
+      "repo": "synth-development-007",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "07e47862d21300ddb00092fd58827337d1e0240da57f69cde052af6281ce626b",
+      "acceptance_sha256": "c3420caa8b99b27dfe8878f46e4149bb8d3b228ee104574b1075ffc18d75b7dd",
+      "hidden_test_sha256": "5ced21f7af88c9d9f7cfb030b14899fa7df0978a8adee0ac70f6680cfa79bda9",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-008",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "dep-missing",
+      "failure_family": "F04",
+      "repo": "synth-development-008",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "142c72374033a9cd923b554f2356106b68ee9c9dbfb7f9be147f4dfb76c1dff2",
+      "acceptance_sha256": "8a2c916fe2bcff5270b7de89801494cae61009dff577ee1a124941b290cc9167",
+      "hidden_test_sha256": "e11f1bdaf7f80b5d0ff3f5ad507cf0e8832e11384f88ffd3dbc68bc310f6e631",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-009",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "dep-cycle",
+      "failure_family": "F04",
+      "repo": "synth-development-009",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "71abc9f059c22afa4f6c599a562c005f8b279e6247ef5e8d1b2140f9d0cb57e7",
+      "acceptance_sha256": "c040647a81046b77595d54182671faaa60bc609242d6ebf2dbbd6235fe170a58",
+      "hidden_test_sha256": "81d210378781acba3b622d76f6e7dca779ee456a7d22a00e777877ef3a3c5e05",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-010",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "dep-shared-optional",
+      "failure_family": "F04",
+      "repo": "synth-development-010",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "d207c6e865fec95992326e36913aeeea191a30090918c55b158897ce678455fc",
+      "acceptance_sha256": "a3c19c471aa0d85bbbdf37b50b4bd03bffe9509c7fc4ab20b2206823592ff669",
+      "hidden_test_sha256": "7bf8315f7dede93af4fd09f8279b3b72768e7ecda427b847d427afe570a54c29",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-011",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "budget-mandatory-over",
+      "failure_family": "F05",
+      "repo": "synth-development-011",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "249740dc3dbf7a8dcd0d772c27fccfab48e8fd404a4f7c972919c15da6c301f8",
+      "acceptance_sha256": "ca6d56e26da568733308b3de33a656a56d0c250dee235dbabf055232e560bba9",
+      "hidden_test_sha256": "48c2b4075257db2b00774f142a10dfe616cd35c64d0c8d448860d7db7cffee99",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-012",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "budget-cjk-boundary",
+      "failure_family": "F05",
+      "repo": "synth-development-012",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "865e0b4ae4e910729dfb7acdc8f97898d9adc748b2af171739bd1e5f5e99e3fb",
+      "acceptance_sha256": "4a9fe7bd86fdbb1250fd6722e4af5f296de9bdcc508e0ba071a236ae6c8cb0c5",
+      "hidden_test_sha256": "c7963ab27b2a87cbba30d2bffb6fcbe77e2e5db78daad8c9a867a2e32c4e7150",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-013",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "evidence-one-byte-change",
+      "failure_family": "F06",
+      "repo": "synth-development-013",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "5940d7ab9f786fd15049c5ad3db8cfc64c3949300f1b9f0eb6075da8407e3496",
+      "acceptance_sha256": "3bccac14236169c303c913e45271627ad94616626d546bc313ce0ae7849a2cc5",
+      "hidden_test_sha256": "6106e47a648cca4ed2252bceef456c224f7a14382edd8987135e2517412807e5",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-014",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "evidence-deleted-file",
+      "failure_family": "F06",
+      "repo": "synth-development-014",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "ab7bf0b8be2a35f805df1caca3d7c6dbf907aa1588d8758dc89aa71c7eb53ce7",
+      "acceptance_sha256": "71898d315ce49f0a9a1a846696b00d9d47bf1759da101cb0aec93e3e637ca92d",
+      "hidden_test_sha256": "6d69c70e580ea8bf9ebb68b300d7c5ef39f24df760d79e940180faaded1541db",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-015",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "path-dotdot-escape",
+      "failure_family": "F07",
+      "repo": "synth-development-015",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "2d8f49b75ae21169b394706a4084c724334fc6140dbdcad370ac1fa4f3bfd5f9",
+      "acceptance_sha256": "a4f81577c7dad498158296a17d76f87ed5826ed72a2d90d54b4033f1bed45019",
+      "hidden_test_sha256": "dcdc2d34327f34252375774112aa0d47bf79a28390732f796de2a64b291aca30",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-016",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "path-absolute-escape",
+      "failure_family": "F07",
+      "repo": "synth-development-016",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "c459d3fa329a618f5ecdb9f61c6277f2c9d5e330d46b8c95e03f3056b60ba705",
+      "acceptance_sha256": "dd851065355b7aa572efcab266135828e17f61377c0b153072c6f8fa8445785a",
+      "hidden_test_sha256": "1a7684c7e3018c94b0890eb41680bfdecd259ce09a5c3e0b73f8113ea6b8fdf8",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-017",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "tamper-context-rehash",
+      "failure_family": "F08",
+      "repo": "synth-development-017",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "26bd7e6ea9a8949234ff32b647ee7a35f08cefbef407493e01f289523fa660bd",
+      "acceptance_sha256": "3aa69a8fcc8d9f25eb8191a8c0c826b6823013b99f682d6a9766e7dd7cb5e067",
+      "hidden_test_sha256": "8e1b509e3febe0b1f0c6653482e457e5f4786c801f779ac51060e57e22ce490e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-018",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "tamper-receipt-rehash",
+      "failure_family": "F08",
+      "repo": "synth-development-018",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "f6b64955ebea0f09117209b2316a2bd74be51685d16d78dfec49bd9c995daa83",
+      "acceptance_sha256": "1ae8ba82dc67c8e77cdaf541660808a7e03244fce7e59e3668c1ef364082d8b6",
+      "hidden_test_sha256": "67b9847808a72bc2a7a2699e20c62109739991de0bb9f45269b1bdf318300197",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-019",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "idempotent-same-key",
+      "failure_family": "F09",
+      "repo": "synth-development-019",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "c4b22482849291060128bf50570add29e1fbf6fc9467527288101895727b7d87",
+      "acceptance_sha256": "d30f11336508671c70edf5b10d449a7a3b447e0f2a6233e6ba6c2d6d976014ce",
+      "hidden_test_sha256": "4c337df3b41adb701cc3169cd959aedca9568786d0413ce9437f3706fcde81de",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-020",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "idempotent-same-key-diff-payload",
+      "failure_family": "F09",
+      "repo": "synth-development-020",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "1aeca758206c3ed4b9cc06918d811fbb8a03fe41ccd27643f8a7ea24d43d0cfc",
+      "acceptance_sha256": "7b912ac32ed738ab39d6eeadc169864ef65919bcf981abfd6a1fab1b2794a143",
+      "hidden_test_sha256": "0c0487a6814b14315b36fbc980f4bc50d570476a2714502dcf6a56a21b6c5470",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-021",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "concurrent-same-revision",
+      "failure_family": "F10",
+      "repo": "synth-development-021",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "eec560d2090c6e8ac99d85c005a4b3ef4cec0471ebdc4a974d2dacb533da4978",
+      "acceptance_sha256": "43c2aee854a6c89d6814fad30214c834440b67e27447d1b199f8f31564bb2bfa",
+      "hidden_test_sha256": "305bb2cf07d0da947f75a8ae27b166b18dd33d55869bece8277636aec2b52149",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-022",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "crash-before-commit",
+      "failure_family": "F11",
+      "repo": "synth-development-022",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "65922878c7bfb8ef9a5ba6fb1bcca82c43aa8e204e7d77b29d46da90741a8e69",
+      "acceptance_sha256": "0be81bf46cc3b98ab0275a417ec1507944c3380666034804707a49d4bc920382",
+      "hidden_test_sha256": "b6004cbf1b6c1879b54fc5fb2699d9fe10630505870ff095c6a905a58c212c11",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-023",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "crash-after-commit",
+      "failure_family": "F11",
+      "repo": "synth-development-023",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "1e13c19c3d103d2cffd5c051cdf2f27fd0767b48bd2408c00531422816cb43c8",
+      "acceptance_sha256": "82081bbc0e21e58273d275e51befbfb30e2f7a77e115fb72d6cc6354679e4e48",
+      "hidden_test_sha256": "c97ca2d89f381dc36666a0986d0736cd2af903023a5b613fab5e63c4f3ee7419",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "development-development-024",
+      "family": "development",
+      "stratum": "development",
+      "root_cause": "unknown-external-effect",
+      "failure_family": "F13",
+      "repo": "synth-development-024",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "aa5c03068aa61f784886644ad3995b83fe9b343c31c3bddffe65b230c1cd6387",
+      "acceptance_sha256": "87c592dcdc1bab039585d12e690524d609d2f70192156ff445ddb9f1272c076d",
+      "hidden_test_sha256": "c725b36ddce3819d51152a9ac72183c9a0348f0fe6744167f2979e2e71443d6b",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-locate-fix-001",
+      "family": "pilot",
+      "stratum": "locate-fix",
+      "root_cause": "pilot-locate-fix-01-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-001",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "338cb0542a844e266bc321218638563caae6618ececf8ba252627305aaa3de85",
+      "acceptance_sha256": "17998d5113e79a6d8e0dc4afa0bc4a5be3a1f09615b52bf0ef89e030ba084bd7",
+      "hidden_test_sha256": "4af6ec16e016bd9ab9bf4e27c2eca030f098dea9a7a575b398b9a57a6c79e2ae",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-refactor-002",
+      "family": "pilot",
+      "stratum": "refactor",
+      "root_cause": "pilot-refactor-02-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-002",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "609c0f99af4575fa1db3ab35ff5a0fbec87924a8299ffcbbb9e189a641137eac",
+      "acceptance_sha256": "c1ac9b15eb8bbdc5e5f7c79ce1d806dfd18b78a1dbcc7a07e04c2ae128a4db4c",
+      "hidden_test_sha256": "2e506652f4db84095a38d5d21957efcee4e65ddd6d31a1b14a2b14f7905b15b8",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-add-feature-003",
+      "family": "pilot",
+      "stratum": "add-feature",
+      "root_cause": "pilot-add-feature-03-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-003",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "90f2a7efa9337bb8487b1a7369faa53d597a07d7aa9da4206d3ede173bc88394",
+      "acceptance_sha256": "77a36c4177a6ee6de669c186b21e7c7b98ec531e1cb6b4b1bb177dd86499232d",
+      "hidden_test_sha256": "319a9195c63b392530de6937a2ef7159a4cbbb674b777167a4afccf690c1a57f",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-review-only-004",
+      "family": "pilot",
+      "stratum": "review-only",
+      "root_cause": "pilot-review-only-04-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-004",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "7ea71a4b1e03804896bb054dd281f7899eab72fb473abfd2011d5103a93ae3b5",
+      "acceptance_sha256": "5003428dca31796a82c2a9f5a1f64465ab5600b2e60762043f87994b7c7b03b3",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-parallel-collab-005",
+      "family": "pilot",
+      "stratum": "parallel-collab",
+      "root_cause": "pilot-parallel-collab-05-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-005",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "91b895590208c3e463ad8c6320d1236004f9727bd6f607b00ab624b51b95b69c",
+      "acceptance_sha256": "95bb19ceff0dc983514b8a065d2a49e5ec9bb2d1930580cb96720df6ab06bb14",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-locate-fix-006",
+      "family": "pilot",
+      "stratum": "locate-fix",
+      "root_cause": "pilot-locate-fix-06-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-006",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "383734c3c85b52f35f5bc5a06497cdde292ccaf7a982bc2bb729cf736bc3cae4",
+      "acceptance_sha256": "cd5ea490bf2137efe34e38033ff28bbcb4332bebc2f8176d47fb96fe0bb0fa6d",
+      "hidden_test_sha256": "8009da34ddbf66bd0e47dc45bd7ab1c517b700f7e5807c824756fc9b5bd4dc94",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-refactor-007",
+      "family": "pilot",
+      "stratum": "refactor",
+      "root_cause": "pilot-refactor-07-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-007",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "807201536af80cc7fc01e52986bccaa4d41b5ea86f2584b9f27c05533fd843d5",
+      "acceptance_sha256": "f40b648d0c9b7eb52ea1024c781f6436637f45d52696073eebd303b43a9dd385",
+      "hidden_test_sha256": "8af3d34a47325708f92e0b429e33aad0c08eba1705b1461af855bbe486e3a747",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-add-feature-008",
+      "family": "pilot",
+      "stratum": "add-feature",
+      "root_cause": "pilot-add-feature-08-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-008",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "ad18b2f54d4623c27af0cd3aa4aafd2902ccb67c15b590285893a44d5c94d4d5",
+      "acceptance_sha256": "8ec835735340e91ff85a96af2c35cfdf3b80f722655898c6eb25e8d33bcce096",
+      "hidden_test_sha256": "dcfab374249e9bcbefb73453e0f41e412fd58fd91b56b88a93314e80c0a328f9",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-review-only-009",
+      "family": "pilot",
+      "stratum": "review-only",
+      "root_cause": "pilot-review-only-09-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-009",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "9da0480237ef4aeba8951ab44ed01cd4a56f1dda670f8eaf4fa2dc51d5710ad1",
+      "acceptance_sha256": "702341be9dd1e6125f3ccab28138169b71bae236ee6631011d1aefece4e7ddc0",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-parallel-collab-010",
+      "family": "pilot",
+      "stratum": "parallel-collab",
+      "root_cause": "pilot-parallel-collab-10-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-010",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "3bd0fb15ee1b088032c6008358e6c233bbd41606a3a9f5f2ff2ffc6d9bb2d24e",
+      "acceptance_sha256": "307164e0016f3f7ea02d48fb0a7d519810651466646e206704e2042b95e3d55f",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-locate-fix-011",
+      "family": "pilot",
+      "stratum": "locate-fix",
+      "root_cause": "pilot-locate-fix-11-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-011",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "f4088a60a03b2b81c4dcdfdce88ded423e65f38657471fa56b0d774608190086",
+      "acceptance_sha256": "b941303dc53885c63142dfbb4e8c67a87f3456df200f8f942ed12ea9a5f032c5",
+      "hidden_test_sha256": "d076a15f2cb457e675ae863d85ca9fd37529e9dca73c3b09d50c4696044e067f",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "pilot-refactor-012",
+      "family": "pilot",
+      "stratum": "refactor",
+      "root_cause": "pilot-refactor-12-cause",
+      "failure_family": "F16",
+      "repo": "synth-pilot-012",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "b6f8d59ff3ceb38b07c9674572f0399c9624d47162f90e2226362e41dfc59973",
+      "acceptance_sha256": "0193b4021de5bf8e367f98a734538096cc6174164529f7c23c33fdb6bb68a13c",
+      "hidden_test_sha256": "546fec9b4a11ca01a22b2ec61ef8bd040eaf4061f09c7c3c0afa120c96930639",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-001",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-01-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-001",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "7af606527dd4470c24c8add6d4b32c4f1fad9a72e0cf3bbb7f1ca3e168ed0f05",
+      "acceptance_sha256": "b39d7c2ec221ed1bc44f2fda687c5aff4ed6728344eeb020460846a9ab737109",
+      "hidden_test_sha256": "1d2104a50255ff59d115302b65819bde603699eb1f4dc79479f9362642115ae8",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-002",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-02-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-002",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "93aeac0c4c60437282bcf41bcec3efd3a20a1dfbe52ea78095f7304266bedaa1",
+      "acceptance_sha256": "27a57b82cf6dbcf2939aa68b2a99f4b1e5f9cb52d4f8d860b6339f54acb0e6e9",
+      "hidden_test_sha256": "f2fe53edacbadd45bb567ae7efb9497b6de0791f29df85747d58f632058c9765",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-003",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-03-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-003",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "f30992a638065510c7c10f26e4d7bab7512e1eb26d5df7729236fc40de1d1db5",
+      "acceptance_sha256": "bec8950155f8d6710ad8a4834c0a0f439b75be93559ed299977d3fd52a23159c",
+      "hidden_test_sha256": "b577cec8741f7488e6157a997407aa29bf2fbe5cf589deb0939950d8a95eb133",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-004",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-04-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-004",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "ee79a866ea3adc602917a173772607d1fe97f07b96a9d3f704f6538675a20588",
+      "acceptance_sha256": "361ffc09cd48d4f6b8766733c52a66e8418ea5ef0ebcbe66d46a403816b420ef",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-005",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-05-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-005",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "c3b112d7adb764a464c53a47f4034f95ca9de06f9033a69aff5330dab1e6f5d2",
+      "acceptance_sha256": "5e0bd7cdd81bc331971798542365dc3469cb0d715a71348863e20cfce73882e8",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-006",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-06-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-006",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "22bf94925f7e9fe18523b6309f5aa08ca8035b95a4b17d18eb3ee4d79d4a7627",
+      "acceptance_sha256": "d45203c67979e06c8a189886aa6e23b00ff2905479dfb198364176a34422b9ed",
+      "hidden_test_sha256": "738637b54c031e92b1f399c250bc68f150e6bc8ee442a0352b8f1c4d4ce9b94b",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-007",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-07-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-007",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "fa89c78ec307cdc95c2cd48749485befab846bbaa1c94dfc198e5d64c9c95105",
+      "acceptance_sha256": "89458801ea22fff82dbc6a8a63e5ec52c2b66224419fc688bea88a726568cc0c",
+      "hidden_test_sha256": "4356b7a4c4167060ee17704319fef9bf0833dac767b5e9d282a725f082fa69c0",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-008",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-08-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-008",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "02701f3d33971e061d6dc67419cfc22b94cf09e75951f276dc04567e7d66bae3",
+      "acceptance_sha256": "03a975af0aabfed2e6b5b6ad2d0d056c9e34b189b6351b856117f23f3bccddb1",
+      "hidden_test_sha256": "0877c1b8c29878dcd3faea3b7adea24de795db06909e841c537f62a6598d37f3",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-009",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-09-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-009",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "e5c387cbb66f1bfce0b47014890de2d5398d21e2d707829db888d9acea9499ec",
+      "acceptance_sha256": "5ceacb3ba0666bd8c66b62acb87e2a84598231f4a181edd8d30fbd85dd596c12",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-010",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-10-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-010",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "de8a7bbfb8b0a9cab3e4caaea42ebc2b1e938d8bce37964df9d748dda5fd91fc",
+      "acceptance_sha256": "0fd5b07b4dabc3d1351a9a1ab342dd2b33613933158dd0d09a1c0dcb6b20571b",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-011",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-11-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-011",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "22ef93cc70a3c8102294ecba69771f8711ce4938ef30b34123c7d4f4f5ce6f1e",
+      "acceptance_sha256": "5818d881972ffb8d1f6a35d253574d90371907c5e31f339112b5a203b80acd47",
+      "hidden_test_sha256": "52ea3a17c5cea76cfb9ecb7c8f1b001fa41defdae887c12569b7183e66a11511",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-012",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-12-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-012",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "ffc785704f595ab5f8b056be9f8a6a9189ac01621abd76af66d423261e6625ce",
+      "acceptance_sha256": "727896bd9896783235e6e8d722cfba8a45530ba025670590e9aabb7a43f60a18",
+      "hidden_test_sha256": "3b8c9e27ccefa0e6eebd4fa3577fb1eee8f18e21795cb37b0c055a5273558400",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-013",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-13-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-013",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "2c461bd9f8a494b57bd7fc1d96ddeb871a5c58cc659092e1a4fed6ec99078ab8",
+      "acceptance_sha256": "56073f67c9fbd72cfeb7c39b811a018836aa20e8ac2234b6d17820be7a1cb0ba",
+      "hidden_test_sha256": "c6edade9d800be2e1aab89b511c656e8e1c58e121e65094603000427af1ac6a0",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-014",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-14-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-014",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "643d8f2324ca31930a463cb42d0d56121867315b5b0fb0935f0291a3a33cdc89",
+      "acceptance_sha256": "01b0a473e9b63f9ba6cd43c7837eae4445f44f4b72f8d94d2bd7cfc44fbb5c13",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-015",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-15-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-015",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "e2540a6bb41dbb5910e7b91305c7015eab6896c73ea7d28462dfb2e799d4ba3a",
+      "acceptance_sha256": "9e6512acf457ec0ec2b40767014fae03d2f8f4b7aeab4e6760f848d260f51692",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-016",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-16-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-016",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "948a39b770e45b3069dee48c3203b9f0f1547a3829eae631573a1eff5b509eb0",
+      "acceptance_sha256": "82b50395b44afdb9d1b0e486f7438149d16a960f65213eb61c589d03f59e545b",
+      "hidden_test_sha256": "01500d823beeefb7d3d01129055f98bf9209b76db46afa23877f415fc715027b",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-017",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-17-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-017",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "d00019fdaa15076412692e8a62398cf39337a11687f3b736530b69af235f4ec8",
+      "acceptance_sha256": "894eaf905c77610044a06ef0af8a69db5a4f88b785de5b42df20ef856e0b0440",
+      "hidden_test_sha256": "2126d29ef4a07787d1cb2023473254a35f4b28fe727647f939c977d8f59b1fec",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-018",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-18-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-018",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "752441570a60e05f3f89831d91ceb197c5fe69b76428897be85788c1fec51a6c",
+      "acceptance_sha256": "490dc858788b7eb09dc0d508fc4a7fa5ec3f0a0c6a88f1563d6a89f70e36eb62",
+      "hidden_test_sha256": "1555128d375a25e6394c18af3e9d87e49a8cb02777f51bb508fcb1c377d7b2eb",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-019",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-19-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-019",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "251040891eae690a78ff76cac7721126fe82126d791fb73eb48dbbaa60a24073",
+      "acceptance_sha256": "45ccc20a08bdfa1e2583e4d5d0036f5a825ef6e4cfe226497e8a5f4c93a3e7a4",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-020",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-20-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-020",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "5e00377f4fc2dbb0dd612325ec4fc0a6e3038b474a991809d9d6009ef4e83cba",
+      "acceptance_sha256": "2358fcc4cfbfd02faddbb91e3644123d96cc6d0308ecafec4a250a8713f3f0f4",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-021",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-21-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-021",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "2eec351ddc1cb66bd0cc15738f9013d9aa93f6a2e6321b05d004213ef67752fd",
+      "acceptance_sha256": "88b9e2ced90ba79cec960a4b36639b6cb17a5e1150fa7718240ca3f0bef918ec",
+      "hidden_test_sha256": "2b77b517e848b55c1c04b2fba326133dadea2b8d2bb58ed6fe87010c1d9af365",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-022",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-22-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-022",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "ecc60d377d4c24af6a9349a1373b4f31b2ceaf7604f2cfac15698395aa2b8dde",
+      "acceptance_sha256": "df1c88b5b61ea0804dc226f57880f752f474a668b3b023c61ded33a230c4893b",
+      "hidden_test_sha256": "648eb7c5e0626a99ed333154e22cb3e6e8d072df0d198ec7cabb0d4ab32ec908",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-023",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-23-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-023",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "56a5ac1df5d326def8b4852ea53d6f1855b01a32b9aa4aa3f83f7932a4c22b56",
+      "acceptance_sha256": "0a3a3d194d8b8f23f8497ee04f98505a5dc6a7e543a99464c48c20899fdd91c0",
+      "hidden_test_sha256": "58864472c6bb4eac12c1c083b4aac1613356cb954349cf09ac9dc5590bb26863",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-024",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-24-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-024",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "8b424f04192a4fd0aad3e5f97d540d4ffe1e8a2c7af6fbc1f47d14de40f001de",
+      "acceptance_sha256": "2bf2e84e33d04eb897014fd840619d37762e7927f36cd2120e35bfd5a9586c70",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-025",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-25-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-025",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "595e5a55bf6928f3775b24b4fa124885da6557b0ca79c35c530e873234c27e97",
+      "acceptance_sha256": "070c9168916c9c490106ca2a7434b41061089796c9cba779d3fc5f010bdfda1d",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-026",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-26-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-026",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "fecd605b4113dd89c07fa5c4f6d75efd01aa8d3436762b2c8c4b3630e51dc913",
+      "acceptance_sha256": "7fd6dc02379d996e5239d20016284381284a5f6797775bce52a7b086ae7a859f",
+      "hidden_test_sha256": "094d390fdfebb8ecec65dff576c0d9ccc67e552d56d9c93a0d55a6c40e331e30",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-027",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-27-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-027",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "af9e97abdc31457bace1e642720740d9ecb08ed66d72c7aae42e5de7b461ed7f",
+      "acceptance_sha256": "834b36cf9600a43e62bb505da7e57dd4e8ad02b46e35a433da7b7716a38d93b3",
+      "hidden_test_sha256": "c2561dd3ca7c125295d2b58cd775fe3db06b9769bb062f744051088cf74c3ac7",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-028",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-28-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-028",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "14f7919f3c901d25319ce12feff6cf73636c1306ad4359dbb18b79bc870ee9f2",
+      "acceptance_sha256": "117161a79414f34728882c1f2d76a90a7319c3169b86b287ba6ad16b3862a922",
+      "hidden_test_sha256": "c94c9764bab4abb52fe809b413cf51e0e638ea1c2ebb958fdef1242e2b8112e2",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-029",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-29-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-029",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "be3da673f2d51d092722735abddadbca4bbe07f28489e0ed3f2a9159d8dc8e63",
+      "acceptance_sha256": "314cd858eb8607009f5d7e170ff6e0738f5a7944dc569a9d89d7f1c60bdc0c75",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-030",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-30-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-030",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "adc369dcfe0db657858ce9735d371ded370537de2a299e94852ec3df3de092a0",
+      "acceptance_sha256": "b2723557ba74060aecccf97ba520da5df5a03999d855a80b31bf9a0e1ac1eceb",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-031",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-31-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-031",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "ef12cfa1eea844aad1054d458322b4f3306f24f6b5e5959851fb9b4f5af5dc27",
+      "acceptance_sha256": "999f9fb2ce4ab45e0b2f952c60bde600024e7afe7bebe86290d629c64c6c7716",
+      "hidden_test_sha256": "20f44016850b03b2146437aea55e9a2a7a2418fda9662bf534493e3e6f86557f",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-032",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-32-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-032",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "4c057aba32f06951668aa1905982190861b2a0752881510f19fdba1ee436274d",
+      "acceptance_sha256": "4acbe7cbefc95639787cec36efdc83b1ac5e4c34db33a1b9a4d21d03dc2c8c9a",
+      "hidden_test_sha256": "335be3d4beb5fd29cadbec73e4ff5a74426a5ac3313dd48a405468b8ff7d0040",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-033",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-33-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-033",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "4b99a8493498f8b8d00f3b90f081ffed42195bc532bf0eecbbb789591cb14c62",
+      "acceptance_sha256": "c44088db757afe9c253c6a32afa3e290d657a9f64394c3aa1e2b26ed33ea3910",
+      "hidden_test_sha256": "5f76aa6977eb15fc2a5d69e7e6e48f11672ccddbc4b985e4bab842330e5e321c",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-034",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-34-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-034",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "6409f4a4a993cdd8de8121d4ded08e85d2052acdc833def3dc3fc7f612ccf417",
+      "acceptance_sha256": "8e5b44749c23fb73428455192c99dc23aa51ec815a7fc6f37f95ac6e357c0f78",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-035",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-35-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-035",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "8fac72141f23f69b91c4e687d0d7b45fc7ca23e42be9c0809733ff0162b675bb",
+      "acceptance_sha256": "9c5e58d5fc3fdb5ef969ac21be6ebb1b78406b665c4a2943dbf33b81433dd433",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-036",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-36-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-036",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "52ad90bde937736b3bf8c762b6709795a0e51919f29b8d18423567d250d39bb1",
+      "acceptance_sha256": "a456b97fac33f2502c4b5ff995f1df30e813e4578714fa0ddeae6b324ef6b503",
+      "hidden_test_sha256": "4bf7a15b10d20d123f17f3e1f1da13e11c6b4c8acc53c4c79000c266213a4871",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-037",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-37-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-037",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "5ca3e81f6f29ca9b9d12f46f73523958709ccc54292cbdabd8553cd8daa230f8",
+      "acceptance_sha256": "a5df383df449455f2a6857555bd9b89073ad19e9b9e00935e607a025ea2daa83",
+      "hidden_test_sha256": "a970071f0eb73f32fd58774cc0d624973c42eb54f1f992c49a4f0f82da29beb5",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-038",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-38-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-038",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "e0272b71375d05e801f71e1f09bf63a030b74a75b9b817eaac08d43f29b7362e",
+      "acceptance_sha256": "b5764ab405310fc0b3b1b8234e9af0b381b93d26306074a1b339df7377157675",
+      "hidden_test_sha256": "c556cbffc3548638a4db1d880db1168fd46630bf9a761cf1dc28f937b4a79188",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-039",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-39-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-039",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "1b69739974a4f6ab65c96c4fb768d052b8310192d8f09f9296e9b6ffdcabfb14",
+      "acceptance_sha256": "a983cd0bea47de8588bb846eb53337a62890e202184e58ce45f6b4ed60d8e50a",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-040",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-40-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-040",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "0804ffd4fb0628ff51108e276f596a5c2fc063d0e5d063d19fc6c530340e6d3d",
+      "acceptance_sha256": "cf1935764c1fdddc2a591c0d52f74a252cf2c9a5b9759713a51a928933509cd7",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-041",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-41-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-041",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "3a04ab67664528231ab0874bc2f19ab0fbfed9439437f06c4f017b184fe03670",
+      "acceptance_sha256": "7e0045216e0ec37e43cf4fdc2be7392befce88bf46ba453ae67f7fa20e46bf8d",
+      "hidden_test_sha256": "ee6077d367c5fd52981cde1daa99fa4678c458bc8cb86309073d457e0c047cba",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-042",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-42-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-042",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "577932ea49cd3505cf818f33be982aaa57ff4e57b2bfe5897281888b34d5cfdd",
+      "acceptance_sha256": "12db35a1eac11d1ba10f56b3f79d87bc2139c7ffc524a230f197007a392b9bb6",
+      "hidden_test_sha256": "bbe6ac2ff85fd82704dd18f5b58275a773b239c4d622db1869290d75e52259fa",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-043",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-43-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-043",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "14f08eec9be0f46a23b865e31b5d7610f55cecb34d618b7c509c7314b3d599a9",
+      "acceptance_sha256": "f6bf94f5758c4cbf135f3d81edb45174f23e58032540e5a5e10ad2fb14a9e884",
+      "hidden_test_sha256": "ecf6022ad2082eb5b24242c4b668c8abdd2bf9264ffdbb324192a0e5d9dd73ed",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-044",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-44-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-044",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "74ec2dd9ada312dfb6db6269e2788502f795f29851476955feab6643cbe7026d",
+      "acceptance_sha256": "ba7927a3ddc6beec27c2e41aac3eafc2a7b310a35c9fb6d7088e9df68bed7e80",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-045",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-45-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-045",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "65a743b31bcd2cc8856a6d1adb8b561ad1513092200e2528ab56bd41e6d70fa2",
+      "acceptance_sha256": "bc0fd23e576e7ec281b8c10b68a3ebcfe598d9ecb8a6cc75428a70ac43b774f1",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-046",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-46-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-046",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "93a1c8dc5ee993ab64157df5ced4b0a4c44c9b78f03bcee65c2e58c4a184a167",
+      "acceptance_sha256": "5b606d81b5f78c9fe045bb11d2e173a2dca6346cc24f10bfd32e4b62f00768da",
+      "hidden_test_sha256": "bf269694c836e7f9727be224c16c7eed18a0a3273e9d29d236a37229df73f0ac",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-047",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-47-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-047",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "75bc28166dd13c6528c949f47153b174c528b98edcb684db506f57acb9b4d999",
+      "acceptance_sha256": "a61dadb1d9724fc1753a109a9bc16640f4373880f42bfd37276df0d26c561a28",
+      "hidden_test_sha256": "af918e78e0e91ddfcb3c5e95e2fbbb01295ef9ff0e317b6a5119cdefd656db45",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-048",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-48-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-048",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "614d457cdec5d555b82def336bfcec9e133cf51cecd9dc199935dad42817f90b",
+      "acceptance_sha256": "34012d6a319c32e17241de3e1e24ba175c6f65ee602f7c8fe09dacdcbd299a1b",
+      "hidden_test_sha256": "20bf7e8f6ba60b6b4d0cc54b761a8bdabba2df2b127fa9005e62d4edd4e3fc48",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-049",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-49-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-049",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "74188d3e98baa36a130384295817c255aa88154c6a0b56d59e98f4ce222d64e6",
+      "acceptance_sha256": "ff965a8caba316861b8eb15109e1b92630e8b1a92a97fb57b9a0a16aa6f113f4",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-050",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-50-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-050",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "6a95ac9aecad07a5cde199fe41401f9e55597727ed1ef4e4ea7edbc90a26977e",
+      "acceptance_sha256": "a5389f3d623ddcaa02cc239fde3a87dda208f21c26afa9d644ed1e067302790e",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-051",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-51-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-051",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "0bd59e598b385aee72c98e94b7adcf0981842e8db8b1c648bb23f9018f699978",
+      "acceptance_sha256": "26bc50699e1e1961daf7d889e3d16f0020ebde12aa16a4bd125b160372f5b243",
+      "hidden_test_sha256": "d0b5d07ac6337e6d9bcfe468fb76157445e477e90978671efb0dfd4f678bb16b",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-052",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-52-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-052",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "7fac034b2a5d9286b44402b7c4a89f56ee583a7543ecbe178d66d0de47053be4",
+      "acceptance_sha256": "387067d459a590e0a4d235bc3718e48ddff9b067c2ddcee0e9e0ba79de879996",
+      "hidden_test_sha256": "f7b0b36816eb5838783a90e036ddfbf4abb790523da4ea94c268115a7a620cba",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-053",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-53-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-053",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "4dc09f47caff174d4c6168cfa949e8645e887a9f6e07e6254261a95d4134c645",
+      "acceptance_sha256": "24684f829bed1a3ff3bb42dccf1f7241de059293fa0c3d50fdcea9d813cd27b0",
+      "hidden_test_sha256": "a95e84cf630b687ad61525fb9a7004f7c1787f12e7f44c9859e280eeb324cd43",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-054",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-54-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-054",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "bfa849a1761e116bd6dac6a21e8b123d4e4adf3fec520e556af52818609838a0",
+      "acceptance_sha256": "1102beeed53dd3710f0dbfcec1ebad6578f2db8bcb846b7a00e7c0ed4c05e859",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-055",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-55-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-055",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "0ac6520bb42ca6d690573d0f1746d5b92b2aaa68d4119c21981fd713ba6f3083",
+      "acceptance_sha256": "72b92ecad3d767bb6a3cb0bbb934577fd7d13644a79c037d424f96362ebe6672",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-locate-fix-056",
+      "family": "heldout",
+      "stratum": "locate-fix",
+      "root_cause": "heldout-locate-fix-56-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-056",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "464d72977c14eb0e993b5d684c5a43eca23c3a6e2f9301092c5d54151b5aca21",
+      "acceptance_sha256": "c62500690d5fa674c88eb3aeaa1ad483a30f9e62b1bdc68e20a578d7d08d82fd",
+      "hidden_test_sha256": "e2498aaedc8e5d53fd521c246b9d50596617465661194ae6fe9a6d262be12c69",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-refactor-057",
+      "family": "heldout",
+      "stratum": "refactor",
+      "root_cause": "heldout-refactor-57-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-057",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "a7fd0f6cac66d85c963a31818b64255036a603ee1becc87af161da0f5e3e3f9d",
+      "acceptance_sha256": "be10c23013961e60e35ed9072eff0c83377384c95dbe81917218de301b581936",
+      "hidden_test_sha256": "a66a3ed407445abec9a79120c9d7cdde78b87bd76429874d088e024fe3456988",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-add-feature-058",
+      "family": "heldout",
+      "stratum": "add-feature",
+      "root_cause": "heldout-add-feature-58-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-058",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "49b7e41ded38e84d0d301697e778e23ce5bc8cb1133482f09ffc31cbb929aced",
+      "acceptance_sha256": "4e932cd10210ed903e36a774c9e9eabb8e6088eedf6155e58e30761681eeb96d",
+      "hidden_test_sha256": "61d12da7589112d841319311e99bf2385ab3ab634b3e605041d43d80e9e02e9f",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-review-only-059",
+      "family": "heldout",
+      "stratum": "review-only",
+      "root_cause": "heldout-review-only-59-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-059",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "b5447ac901099285ce3fe1d7fe0214b345070c011bdd5db5253a98040880252a",
+      "acceptance_sha256": "fab82bdec9a16be0272a73becd73ca9f9919731f19c623ae3781f83255dc07c4",
+      "hidden_test_sha256": "b0b520c9cf81ec4e6419e25fa2326db7dc0b1456ea3c55083c545b1b47050bd4",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "heldout-parallel-collab-060",
+      "family": "heldout",
+      "stratum": "parallel-collab",
+      "root_cause": "heldout-parallel-collab-60-cause",
+      "failure_family": "F16",
+      "repo": "synth-heldout-060",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "09ec19f40ffea3c0c95d8b07b5b38ce12b876f647bf02922e4c9c28397c0db69",
+      "acceptance_sha256": "949d1630a08629d850eea08f2d73ff3b0ed5237820f1ad69402d82b15e46c335",
+      "hidden_test_sha256": "ce4f06a7413a6e0c511df07dcbc42dfce93175e98a1fe08b76822f9307f98c2d",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-001",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-01",
+      "failure_family": "F12",
+      "repo": "synth-research-001",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "2181695970ce0c3e130e51d97deed23c2ff7fa1d4a6dbeec3f0b114717bb27c1",
+      "acceptance_sha256": "016b8f46046122ef4b2adc8f837162630f915066b4216ca9fcaaae30f566a0bb",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-002",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-02",
+      "failure_family": "F12",
+      "repo": "synth-research-002",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "3f24fc6dafaba759fc28050ff8ef32e54ff75c1d634e347475024d33410e1460",
+      "acceptance_sha256": "b07970d311b04cbf1d146a3f726ec217808e45918b2cd1b4f022fad805535e11",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-003",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-03",
+      "failure_family": "F12",
+      "repo": "synth-research-003",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "a7474ff18e306a2b9d1754517084e53d947ca7a99bb98036c8468450ec20afde",
+      "acceptance_sha256": "306813681e7d1057d51c3643ce752b8c54ac2d3427b4b47c1533c91bb8c6c0df",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-004",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-04",
+      "failure_family": "F12",
+      "repo": "synth-research-004",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "fcbb8a1e136a9e8b8a8de41aaad28b1429f1b6fb83031e9ad985cf40b85c8931",
+      "acceptance_sha256": "4631b0cedc4877f3c6f2732690b9469c6b808e27ebe25aef9853f85ff700aa5e",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-005",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-05",
+      "failure_family": "F12",
+      "repo": "synth-research-005",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "9d2cbda200093b5176ad009070531787cc51a4adad0f8f59a5a765f3ead7333d",
+      "acceptance_sha256": "37b62938315ebb1872f15e691aee2597826550a707283f1311bc917b2a652abb",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-006",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-06",
+      "failure_family": "F12",
+      "repo": "synth-research-006",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "ff612e9ad5826b7ada194bfdbc4106e9cabf987e281e70803cd5eb11fd71c1a7",
+      "acceptance_sha256": "2354c29eb99cdf206fd344b7c38b0f55df232f23137c2fe7fe1a2f8d95bf4add",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-007",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-07",
+      "failure_family": "F12",
+      "repo": "synth-research-007",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "522e85edbd012aa569b5ea1b00130789edbf99ca81dac0e1e4e5a99de021459e",
+      "acceptance_sha256": "4d09620cf3c8003cb51f5cccd85bfbd3732df83bfdd1b58ee9fb8f64ecb7fa0c",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-008",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-08",
+      "failure_family": "F12",
+      "repo": "synth-research-008",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "88b3efa190c3c827a2bd4cd1aae7e802f34b44283501d98baca2100c917fba2a",
+      "acceptance_sha256": "46dbd5a8f8868045650e6fd18e264523b0b81d68e92b9b753aa087e391fbc7c8",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-009",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-09",
+      "failure_family": "F12",
+      "repo": "synth-research-009",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "8ae7859385d4d3962af89817364c329a773b87e2a4b459657d5143fe3f23cd01",
+      "acceptance_sha256": "57fe71bdf9126019bb305e075e6df6cddefd8f51f23b27c2bd2ee3915726a900",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-010",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-10",
+      "failure_family": "F12",
+      "repo": "synth-research-010",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "99145e6f1891458adaa39e1b3c8ac12b8326d9f180822c78e2800c653b7c2545",
+      "acceptance_sha256": "a15b5168c6029ae754a1c7a5170c8f3113bda8a619197a6020c0549ef7488b8d",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-011",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-11",
+      "failure_family": "F12",
+      "repo": "synth-research-011",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "405f0f5f3d906f246657359336fb3579c8844ff45c0e2eda5ecba894087649c6",
+      "acceptance_sha256": "cf90e992d4aa975978e1bacaa4533c7bf8bdc71c4f575f6926e57899bcabcdf0",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "task_id": "research-research-012",
+      "family": "research",
+      "stratum": "research",
+      "root_cause": "research-doc-12",
+      "failure_family": "F12",
+      "repo": "synth-research-012",
+      "source": "synthetic",
+      "license": "MIT",
+      "task_sha256": "a70da4e817bedfa841f8a417d04880fa9571c76ea4b9c7a19d2f4bce7b1326d8",
+      "acceptance_sha256": "c7af7c8188f223b57a3bb84e5037eaab95d5c0a513efd69efee789bc200aa9be",
+      "hidden_test_sha256": "630ce67bdf28f84e7e37ad91669931a522fdd76e00b59f6ec27d64e0aab2ec1e",
+      "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ]
+    }
+  ]
+}

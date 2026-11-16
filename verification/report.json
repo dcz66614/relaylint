@@ -1,0 +1,153 @@
+{
+  "created_at": "2026-11-14T22:28:33.779265+00:00",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "mcp_sdk": "1.29.0",
+  "unit_tests": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0
+  },
+  "mcp_stdio": {
+    "status": "PASS",
+    "transport": "stdio",
+    "tools": [
+      "relaylint_check",
+      "relaylint_compile",
+      "relaylint_inspect",
+      "relaylint_read"
+    ],
+    "real_calls": true,
+    "live_hosts": "NOT_RUN"
+  },
+  "demo": {
+    "demo": "offline synthetic fixture; no LLM quality or token-savings measurement",
+    "checks": {
+      "valid_pack": true,
+      "tamper_rejected": true,
+      "undersized_budget_rejected": true,
+      "stale_evidence_rejected": true
+    },
+    "event": {
+      "event_id": 1,
+      "revision": 1,
+      "snapshot_sha256": "25f83cb539664864f10d55bcdbd10a03043069f14ea312a9070217546a12f2f6",
+      "task_id": "demo"
+    },
+    "context_bytes": 838,
+    "budget_bytes": 1400,
+    "budget_scope": "context_utf8_bytes_only",
+    "omitted": [
+      {
+        "id": "verbose-log",
+        "reason": "budget"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "unittest",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "unittest.log"
+    },
+    {
+      "name": "wheel-build",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "wheel-build.log"
+    },
+    {
+      "name": "cli-demo",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "cli-demo.log"
+    },
+    {
+      "name": "cli-check",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "cli-check.log"
+    },
+    {
+      "name": "cli-compile",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "cli-compile.log"
+    },
+    {
+      "name": "cli-validate",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "cli-validate.log"
+    },
+    {
+      "name": "cli-commit",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "cli-commit.log"
+    },
+    {
+      "name": "schema-definition-and-demo",
+      "status": "PASS",
+      "note": "Custom x-* constraints require core validation; a generic JSON Schema validator is not a complete validator."
+    },
+    {
+      "name": "wheel-install",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "wheel-install.log"
+    },
+    {
+      "name": "installed-demo",
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "installed-demo.log"
+    },
+    {
+      "name": "wheel-license",
+      "status": "PASS",
+      "log": "wheel-license.log"
+    }
+  ],
+  "source_sha256": {
+    "docs/task.schema.json": "441d4479a92741f5e9ef05e82adaf95393b2fc0a93b8df5522ba8cd209ed7d50",
+    "pyproject.toml": "f35f9d298fc7ec713c13c05807a76f53e8b8bd28a4712db301ede8267d7763a3",
+    "src/relaylint/__init__.py": "11261b20f1592a70d5646aa33b591522ee2d1aecc6595fb949a954faaa36103d",
+    "src/relaylint/__main__.py": "b2d35620ef1e9dd25379a5874ff383890ae397506e9a2b6d7d89284f5b36b394",
+    "src/relaylint/core.py": "e49f421535877cf89254ae3e8dfdf592f478bd893718ac1db426b0480d368543",
+    "src/relaylint/mcp_server.py": "83e7b64f8d2da080f3e931c40c84677b117478d1cb2f7ba3981ec579f2be7fcd",
+    "src/relaylint/store.py": "5918add3b92d3a7b8ee8c871698869babd5b02b0f3b49da87a6ebad2b4801c44",
+    "tests/test_core.py": "de9d648d142d68541e7b6adb43feb957aa0efe74799530ccaa0795c186b12f3e"
+  },
+  "wheel_sha256": "59aa7aed7b56b82ec0c4c4653263c5f0e81bc9547ee7a6a04fdc68d60a139804",
+  "limits": [
+    "Context UTF-8 byte budget only; excludes pack, receipt, protocol and host prompt. No token or wall-clock guarantee.",
+    "Roles are caller-selected filters, not ACL.",
+    "Hash match is file consistency, not semantic truth or authentication. Binary evidence is allowed; bounded reads return exact base64 bytes.",
+    "POSIX CLI and MCP bind a directory fd for their lifetime. Restart binds the explicit root again; this is not persistent workspace identity. Root and ancestor symlinks are rejected.",
+    "Windows fallback is not safe against concurrent hostile path swaps; Windows and macOS NOT_RUN.",
+    "Validator uses the supplied current task, not an automatic comparison with SQLite head.",
+    "No LLM quality, token saving, host automatic compaction or multi-tenant security measured."
+  ],
+  "sdk_warning": "SDK emits IncompleteFieldDefinitionWarning for FastMCP lifespan; calls and tests passed. Warning retained in unittest.log.",
+  "independent_review": {
+    "reviewer_agent": "ecosystem",
+    "findings_closed": [
+      "root/ancestor replacement",
+      "oversized JSON integer error class",
+      "lossless binary and UTF-8 byte slice"
+    ],
+    "additional_real_mcp_root_swap_test": "PASS as reported by reviewer; see separate review evidence"
+  },
+  "packaging_updated_at": "2026-11-14T22:32:00.268858+00:00",
+  "wheel_license": {
+    "status": "PASS",
+    "license_entries": [
+      "relaylint-0.1.0.dist-info/licenses/LICENSE"
+    ],
+    "license_sha256": "4fb064961f4ba126efc87c631a492f0ca67989f0706681546eca7bb98d4fcb0f",
+    "metadata_mit": true
+  },
+  "source_unchanged_since_tests": true
+}

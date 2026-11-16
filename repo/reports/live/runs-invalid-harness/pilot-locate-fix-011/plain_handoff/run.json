@@ -1,0 +1,22 @@
+{
+  "run_id": "live-pilot-locate-fix-011-plain_handoff",
+  "task_id": "pilot-locate-fix-011",
+  "task_family": "pilot",
+  "arm": "plain_handoff",
+  "status": "completed",
+  "result": {
+    "success": 0,
+    "observable_cost_usd": null,
+    "latency_ms": 20009,
+    "tokens_used": 27152,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "fail"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs/pilot-locate-fix-011/plain_handoff",
+  "model": "gpt-6-luna",
+  "started_at": "2026-11-15T01:48:50.361507Z",
+  "finished_at": "2026-11-15T01:49:10.370704Z"
+}

@@ -1,0 +1,1 @@
+I couldn’t access the workspace: the command tool failed to start, so I couldn’t inspect or edit the files.

@@ -1,0 +1,46 @@
+{
+  "task": "R0-05",
+  "generated_by": "tests/test_task_scope.py, run 2026-11-15",
+  "test_command": "PYTHONPATH=src python3 -m unittest tests.test_task_scope",
+  "test_result": "Ran 7 tests, OK",
+  "findings": [
+    {
+      "case": "same_item_id_different_task_id",
+      "result": "pass",
+      "detail": "task-a/task-b packs contain only their own content; cross-validation rejected; both tasks coexist in one SQLite DB"
+    },
+    {
+      "case": "role_filtering",
+      "result": "pass",
+      "detail": "worker pack excludes reviewer-only id and text; reviewer pack excludes worker-only id and text (checked on canonical pack, not just context)"
+    },
+    {
+      "case": "required_invisible_dependency",
+      "result": "pass",
+      "detail": "reviewer compile raises AccessError; worker compile includes private dependency"
+    },
+    {
+      "case": "authority_change_invalidates_pack",
+      "result": "pass",
+      "detail": "changing task_id, revision, goal or owner constraints each independently rejects the old pack"
+    },
+    {
+      "case": "old_task_not_compared_with_sqlite_head",
+      "result": "pass",
+      "detail": "after revision 2 committed, old Task + old pack still passes R0 validation; head Task rejects it. R0 has no automatic head connection; the old-pass must not be read as current-version."
+    },
+    {
+      "case": "roles_host_supplied_no_auth",
+      "result": "pass",
+      "detail": "arbitrary caller-chosen role string accepted; only '*' items visible. Schema description states 'Roles filter output and are not authentication.' No login/token/tenant isolation exists in the library."
+    },
+    {
+      "case": "tool_output_injection_text",
+      "result": "pass",
+      "detail": "AC-25 injection text stays data: goal/constraints/task_id unchanged, pack still validates; kind 'policy' rejected"
+    }
+  ],
+  "limits": [
+    "role filtering is output filtering only, not authentication or tenant isolation; multi-tenant use requires a trusted host (R1 adapter scope)"
+  ]
+}

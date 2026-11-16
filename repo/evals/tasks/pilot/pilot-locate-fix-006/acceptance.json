@@ -1,0 +1,27 @@
+{
+  "required_files": [
+    {
+      "path": "app.py",
+      "must_contain": [
+        "FIXED:PIL-006"
+      ],
+      "must_not_contain": [
+        "BUG:PIL-006"
+      ]
+    }
+  ],
+  "task_id": "pilot-locate-fix-006",
+  "family": "pilot",
+  "stratum": "locate-fix",
+  "failure_family": "F16",
+  "root_cause": "pilot-locate-fix-06-cause",
+  "repo": "synth-pilot-006",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

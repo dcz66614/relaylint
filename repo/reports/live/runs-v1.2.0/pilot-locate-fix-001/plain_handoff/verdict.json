@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-pilot-locate-fix-001-plain_handoff",
+  "task_id": "pilot-locate-fix-001",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:app.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "4af6ec16e016bd9ab9bf4e27c2eca030f098dea9a7a575b398b9a57a6c79e2ae"
+}

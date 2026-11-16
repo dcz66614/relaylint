@@ -1,0 +1,6 @@
+{
+  "stale_code": "stale_revision",
+  "role_code": "role_mismatch",
+  "budget_code": "budget_mismatch",
+  "note": "prepare rev1, head moves to rev2 before adopt; legal other-role/budget packs rejected"
+}

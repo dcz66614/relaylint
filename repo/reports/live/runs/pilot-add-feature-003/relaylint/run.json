@@ -1,0 +1,23 @@
+{
+  "run_id": "live-pilot-add-feature-003-relaylint",
+  "task_id": "pilot-add-feature-003",
+  "task_family": "pilot",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 0,
+    "observable_cost_usd": null,
+    "latency_ms": 28116,
+    "tokens_used": 29189,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "fail"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs/pilot-add-feature-003/relaylint",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-15T01:53:42.531125Z",
+  "finished_at": "2026-11-15T01:54:10.647409Z"
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "task_id": "cli-example",
+  "revision": 1,
+  "goal": "Verify the CLI loop.",
+  "constraints": [
+    "Only use the allowed root."
+  ],
+  "items": [
+    {
+      "id": "ev",
+      "text": "evidence item",
+      "kind": "fact",
+      "roles": [
+        "*"
+      ],
+      "mandatory": true,
+      "depends_on": [],
+      "evidence": {
+        "path": "evidence.txt",
+        "sha256": "cfe5983f26f2bda696d9852eb99b7e309e794e574280d856b525967264e784c5"
+      }
+    },
+    {
+      "id": "note",
+      "text": "a short note",
+      "kind": "progress",
+      "roles": [
+        "*"
+      ],
+      "mandatory": false,
+      "depends_on": []
+    }
+  ]
+}

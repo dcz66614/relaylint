@@ -1,0 +1,10 @@
+{
+  "effect_states": [
+    "planned",
+    "started",
+    "unknown",
+    "reconciled"
+  ],
+  "receiver_calls": 1,
+  "note": "unknown effect never auto-retries; reconciled only with provider receipt"
+}

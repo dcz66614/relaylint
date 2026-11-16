@@ -1,0 +1,2033 @@
+{
+  "project": "RelayLint",
+  "research_date": "2026-11-14",
+  "source_count": 104,
+  "unique_urls": 102,
+  "notes": [
+    "记录单位是来源页面、仓库文件或元数据快照，不是论文数量或完整仓库数量。",
+    "全文只表示逐项read_scope列明的可提取文字；不隐含外链全读、图像全读或源码全面审计。",
+    "动态GitHub star及榜单为当日观察，不是活跃用户、收益或未来增长预测。",
+    "没有独立复现外部论文或竞品的性能实验。最终交付包不包含第三方论文全文。",
+    "N为根研究；R为技术研究；E为生态；M_为元数据；P为需求与产品；C为宿主官方文档。其他沿用原记录ID。"
+  ],
+  "sources": [
+    {
+      "id": "R01",
+      "title": "Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "publisher": "Anthropic",
+      "read_depth": "full_extracted_article",
+      "read_scope": "全文正文、分节、脚注及致谢；未展开全部外链",
+      "claims": [
+        "上下文是持续筛选的信息集合",
+        "compaction/notes/subagents已是既有方法"
+      ],
+      "limitations": [
+        "工程文章而非普遍可量化性能保证"
+      ],
+      "published": "2025-09-29",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R02",
+      "title": "Code execution with MCP for efficient agents",
+      "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+      "publisher": "Anthropic",
+      "read_depth": "full_extracted_article",
+      "read_scope": "全文及代码示例",
+      "claims": [
+        "按需工具与执行环境处理可减少上下文载荷",
+        "大对象中间数据无需全经模型"
+      ],
+      "limitations": [
+        "98.7%是文中具体示例",
+        "沙箱运行成本未被消除"
+      ],
+      "published": "2025-11-04",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R03",
+      "title": "Titans + MIRAS: Helping AI have long-term memory",
+      "url": "https://research.google/blog/titans-miras-helping-ai-have-long-term-memory/",
+      "publisher": "Google Research",
+      "read_depth": "full_extracted_article",
+      "read_scope": "官方总览全文",
+      "claims": [
+        "神经记忆参数在运行时更新",
+        "MIRAS四项设计选择"
+      ],
+      "limitations": [
+        "不是任意闭源API插件的直接实现"
+      ],
+      "published": "2025-12-04",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R04",
+      "title": "Leave No Context Behind: Efficient Infinite Context Transformers with Infini-attention",
+      "url": "https://arxiv.org/html/2404.07143v2",
+      "publisher": "Google / arXiv",
+      "read_depth": "full_extracted_paper_text",
+      "read_scope": "正文、公式、表格、参考文献、附录A/B；图像仅图题",
+      "claims": [
+        "修改attention结构结合压缩记忆与局部注意力",
+        "长输入适配使用训练"
+      ],
+      "limitations": [
+        "不证明任意任务无损",
+        "未复现实验"
+      ],
+      "published": "2024-08-09",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R05",
+      "title": "Compaction",
+      "url": "https://developers.openai.com/api/docs/guides/compaction",
+      "publisher": "OpenAI",
+      "read_depth": "full_extracted_document",
+      "read_scope": "全文与多语言代码示例",
+      "claims": [
+        "支持阈值服务端压缩和独立compact",
+        "压缩项是不透明加密内容"
+      ],
+      "limitations": [
+        "不可主张跨provider移植",
+        "API文档可能继续变化"
+      ],
+      "published": null,
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R06",
+      "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
+      "url": "https://arxiv.org/html/2510.04618",
+      "publisher": "Stanford / SambaNova / UC Berkeley / arXiv",
+      "read_depth": "full_extracted_paper_text_with_image_gap",
+      "read_scope": "全文文字、表格、附录；附录F提示词图片仅图题未读图片内容",
+      "claims": [
+        "增量条目与deterministic merge避免整体重写坍塌",
+        "低质量反馈可造成性能下降"
+      ],
+      "limitations": [
+        "并非所有任务适合丰富长上下文",
+        "未复现",
+        "图像提示词阅读缺口"
+      ],
+      "published": "2026-03-29",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R07",
+      "title": "Context Engineering - Short-Term Memory Management with Sessions",
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/session_memory",
+      "publisher": "OpenAI",
+      "read_depth": "full_extracted_cookbook",
+      "read_scope": "全文、代码、示例输出与eval建议",
+      "claims": [
+        "trimming和summarization风险不同",
+        "建议回放与压力测试"
+      ],
+      "limitations": [
+        "教学示例需生产化",
+        "摘要会累积错误"
+      ],
+      "published": null,
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R08",
+      "title": "Effective harnesses for long-running agents",
+      "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "publisher": "Anthropic",
+      "read_depth": "full_extracted_article",
+      "read_scope": "全文与表格示例；屏幕图片只读图题",
+      "claims": [
+        "仅压缩不足以保证长期工程完成",
+        "初始化/进度/特性清单/验证支持恢复"
+      ],
+      "limitations": [
+        "演示偏web开发"
+      ],
+      "published": "2025-11-26",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R09",
+      "title": "How we built our multi-agent research system",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "publisher": "Anthropic",
+      "read_depth": "full_extracted_article",
+      "read_scope": "全文、附录与图题",
+      "claims": [
+        "外部产物引用减少转述",
+        "多agent有显著token与状态协调成本"
+      ],
+      "limitations": [
+        "内部研究评测不能外推全部任务"
+      ],
+      "published": "2025-06-13",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R10",
+      "title": "Handoffs - OpenAI Agents SDK",
+      "url": "https://openai.github.io/openai-agents-python/handoffs/",
+      "publisher": "OpenAI",
+      "read_depth": "full_extracted_document",
+      "read_scope": "全文及input_filter、nested history、guardrail说明",
+      "claims": [
+        "input_type不替换主输入",
+        "过滤历史需相应集成权",
+        "摘要不自动脱敏"
+      ],
+      "limitations": [
+        "server-managed会话有过滤限制"
+      ],
+      "published": null,
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R11",
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "url": "https://arxiv.org/html/2310.08560v2",
+      "publisher": "UC Berkeley / arXiv",
+      "read_depth": "full_extracted_paper_text",
+      "read_scope": "正文、表格、参考文献、附录提示词全文；图像仅图题",
+      "claims": [
+        "分层记忆和paging已有先行工作",
+        "保留原文不保证模型会充分检索"
+      ],
+      "limitations": [
+        "旧模型和小样本任务边界",
+        "未复现"
+      ],
+      "published": "2024-02-12",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R12",
+      "title": "Titans: Learning to Memorize at Test Time",
+      "url": "https://research.google/pubs/titans-learning-to-memorize-at-test-time/",
+      "publisher": "Google Research",
+      "read_depth": "official_abstract_page",
+      "read_scope": "官方论文页面全文，仅摘要不是论文全文",
+      "claims": [
+        "神经长期记忆辅助短期attention"
+      ],
+      "limitations": [
+        "不可当作论文全文阅读"
+      ],
+      "published": "2025",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R13",
+      "title": "It's All Connected: A Journey Through Test-Time Memorization, Attentional Bias, Retention, and Online Optimization",
+      "url": "https://arxiv.org/abs/2504.13173",
+      "publisher": "Google Research / arXiv",
+      "read_depth": "partial_paper_text",
+      "read_scope": "摘要和引言前段；未完整审阅后续实验",
+      "claims": [
+        "MIRAS为模型架构设计框架"
+      ],
+      "limitations": [
+        "没有全文阅读",
+        "性能不作项目预测"
+      ],
+      "published": "2025-04-17",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R14",
+      "title": "Context editing",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+      "publisher": "Anthropic",
+      "read_depth": "targeted_official_sections",
+      "read_scope": "Overview/server-side strategies/cache interaction及部分配置例",
+      "claims": [
+        "工具结果清理在服务端进行",
+        "清理可失效缓存前缀"
+      ],
+      "limitations": [
+        "未读全部语言例与下半页",
+        "不引用完整兼容列表"
+      ],
+      "published": null,
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R15",
+      "title": "Benchmarking Task Takeover Across Agent Handoffs",
+      "url": "https://arxiv.org/html/2610.36523",
+      "publisher": "Hokkaido University / University of Tokyo / arXiv",
+      "read_depth": "full_extracted_paper_text",
+      "read_scope": "全文文字、表格、参考文献、附录；图像有替代文字",
+      "claims": [
+        "1039任务：300仓库+739 continuation",
+        "结构状态不普遍胜过full history",
+        "记得完成不保证避免重复动作"
+      ],
+      "limitations": [
+        "file-work评的是报告非实际文件执行",
+        "单次handoff",
+        "尚未复现"
+      ],
+      "published": "2026-10-27",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R16",
+      "title": "MCP specification: Tools",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+      "publisher": "Model Context Protocol",
+      "read_depth": "full_extracted_specification",
+      "read_scope": "全文含schema、调用流与错误处理",
+      "claims": [
+        "定义server工具暴露与client调用",
+        "支持资源链接和结构内容"
+      ],
+      "limitations": [
+        "未提供替换host全上下文的通用权限"
+      ],
+      "published": "2025-11-25",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R17",
+      "title": "MCP specification: Sampling",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/client/sampling",
+      "publisher": "Model Context Protocol",
+      "read_depth": "full_extracted_specification",
+      "read_scope": "全文含capability、工具采样、message约束与安全说明",
+      "claims": [
+        "client控制模型/权限",
+        "sampling须协商",
+        "includeContext若干值软弃用"
+      ],
+      "limitations": [
+        "不等同host上下文拦截",
+        "依赖具体client支持"
+      ],
+      "published": "2025-11-25",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R18",
+      "title": "Slipstream: Trajectory-Grounded Compaction Validation for Long-Horizon Agents",
+      "url": "https://arxiv.org/html/2605.08580",
+      "publisher": "Princeton University / arXiv",
+      "read_depth": "full_extracted_paper_text",
+      "read_scope": "正文、表格、参考文献和附录judge/workflow提示词；图像只读图题",
+      "claims": [
+        "异步原轨迹提供候选压缩的独立验证信号",
+        "接受或定向修补"
+      ],
+      "limitations": [
+        "有限next-k漏长尾依赖",
+        "本地vLLM共享KV收益不能直接外推API",
+        "未复现"
+      ],
+      "published": "2026-05-09",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R19",
+      "title": "Handoff Debt: The Rediscovery Cost When Coding Agents Take Over Interrupted Tasks",
+      "url": "https://arxiv.org/html/2606.02875",
+      "publisher": "Dipesh KC / Anjila Budathoki / arXiv",
+      "read_depth": "full_main_text_only",
+      "read_scope": "正文§1–8、Limitations和Ethical considerations；参考文献部分、附录未完整读取",
+      "claims": [
+        "冻结真实仓库比较四种handoff视图",
+        "已有结构化continuation contract",
+        "减少重发现成本比成功率改善更一致"
+      ],
+      "limitations": [
+        "75源任务/单runtime",
+        "不是通用模型排名",
+        "未复现"
+      ],
+      "published": "2026-08-30",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "R20",
+      "title": "Acon: Optimizing Context Compression for Long-horizon LLM Agents",
+      "url": "https://arxiv.org/abs/2510.00615",
+      "publisher": "KAIST / Microsoft / arXiv",
+      "read_depth": "abstract_and_introduction",
+      "read_scope": "摘要、引言、贡献；不含完整方法实验阅读",
+      "claims": [
+        "基于失败分析优化压缩指南",
+        "不必改变agent权重"
+      ],
+      "limitations": [
+        "性能数据仅作者摘要，不用于项目承诺"
+      ],
+      "published": "2025-10",
+      "accessed_at": "2026-11-14",
+      "reader": "/root/research",
+      "tool": "Exa",
+      "independent_replication": false,
+      "research_stream": "research"
+    },
+    {
+      "id": "E01",
+      "url": "https://github.com/mksglu/context-mode/blob/main/README.md",
+      "title": "mksglu/context-mode README",
+      "publisher": "mksglu/context-mode",
+      "read_depth": "full_readme",
+      "claims": [
+        "本地工具输出外置、FTS5检索、11宿主安装、会话连续性、Gateway跨agent memory"
+      ],
+      "limitations": "README与ADR陈述；未独立运行其bench；字节节省不是总账单节省。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "b03368746b45bd89e875c8fef5cd9891e147d69b",
+      "characters": 49240,
+      "metadata": {
+        "stars": 34095,
+        "license": "ELv2 source-available",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E02",
+      "url": "https://github.com/mem0ai/mem0/blob/main/README.md",
+      "title": "mem0ai/mem0 README",
+      "publisher": "mem0ai/mem0",
+      "read_depth": "full_readme",
+      "claims": [
+        "user/session/agent memory；CLI/SDK/self-host/cloud；混合检索；平台与OSS benchmark边界"
+      ],
+      "limitations": "README明确最新成绩来自managed platform，不应套用到OSS。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "c9ed6dbfbe14a2fe60b8f3761a083786157a6987",
+      "characters": 12266,
+      "metadata": {
+        "name": "mem0ai/mem0",
+        "stars": 68965,
+        "forks": 8206,
+        "updated": "2026-11-14T22:02:20Z",
+        "pushed": "2026-11-06T16:53:07Z",
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E03",
+      "url": "https://github.com/letta-ai/letta-code/blob/main/README.md",
+      "title": "letta-ai/letta-code README",
+      "publisher": "letta-ai/letta-code",
+      "read_depth": "full_readme",
+      "claims": [
+        "stateful harness；git-backed MemFS；跨agent message search；subagents；memory/skills自编辑"
+      ],
+      "limitations": "README功能声明；未运行真实session。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "6b09e6cf359981d7c2a6c225a6fa1b8617a8435b",
+      "characters": 9934,
+      "metadata": {
+        "name": "letta-ai/letta-code",
+        "stars": 3838,
+        "forks": 475,
+        "updated": "2026-11-14T09:58:36Z",
+        "pushed": "2026-11-14T21:39:30Z",
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E04",
+      "url": "https://github.com/MemTensor/MemOS/blob/main/README.md",
+      "title": "MemTensor/MemOS README",
+      "publisher": "MemTensor/MemOS",
+      "read_depth": "full_readme",
+      "claims": [
+        "memory cubes；图结构；local SQLite hybrid search；Hermes/OpenClaw/DSH插件"
+      ],
+      "limitations": "README里的bench为项目方数据；未复现。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "9c1d8c9101580be89d7d77e80ab986c38036817d",
+      "characters": 17754,
+      "metadata": {
+        "name": "MemTensor/MemOS",
+        "stars": 12398,
+        "forks": 1122,
+        "updated": "2026-11-14T19:57:48Z",
+        "pushed": "2026-11-11T02:51:43Z",
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E05",
+      "url": "https://github.com/Tencent-Hunyuan/Hy-Memory/blob/main/README.md",
+      "title": "Tencent-Hunyuan/Hy-Memory README",
+      "publisher": "Tencent-Hunyuan/Hy-Memory",
+      "read_depth": "full_readme",
+      "claims": [
+        "Chat/Working/Coding分场景；workspace+branch隔离；真实代码diff chain；MemHub跨应用"
+      ],
+      "limitations": "仅README全文；具体chain_store算法未代码审计。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "95dbfe211a2150e2ee574b4a8bbebfd7b4b9bef2",
+      "characters": 18493,
+      "metadata": {
+        "name": "Tencent-Hunyuan/Hy-Memory",
+        "stars": 2060,
+        "forks": 150,
+        "updated": "2026-11-14T21:36:12Z",
+        "pushed": "2026-11-13T02:27:38Z",
+        "license": "NOASSERTION",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E06",
+      "url": "https://github.com/reacherwu/ContextSpindle/blob/main/README.md",
+      "title": "reacherwu/ContextSpindle README",
+      "publisher": "reacherwu/ContextSpindle",
+      "read_depth": "full_readme",
+      "claims": [
+        "task ledger；version CAS；依赖/阻塞；mandatory-first bounded handoff；criteria绑定证据门槛"
+      ],
+      "limitations": "README及S7设计全文；未本地构建；明确criteria hash不覆盖artifact bytes。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "64694f32af8a735928e43fdc8b43a3632a011a42",
+      "characters": 14800,
+      "metadata": {
+        "name": "reacherwu/ContextSpindle",
+        "stars": 3,
+        "forks": 0,
+        "updated": "2026-10-20T10:48:50Z",
+        "pushed": "2026-10-20T10:48:46Z",
+        "license": "AGPL-3.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E07",
+      "url": "https://github.com/serdardb/context-bridge/blob/main/README.md",
+      "title": "serdardb/context-bridge README",
+      "publisher": "serdardb/context-bridge",
+      "read_depth": "full_readme",
+      "claims": [
+        "5宿主20方向；knownBy增量；portable .cbctx；hash/signature/crash recovery；synthetic live recall eval"
+      ],
+      "limitations": "开发者预览；模型读懂与delivery不同；未独立运行。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "0fcfc9e89e6ce820ae5d873ae87fec50b9d4fe37",
+      "characters": 55011,
+      "metadata": {
+        "name": "serdardb/context-bridge",
+        "stars": 5,
+        "forks": 0,
+        "updated": "2026-09-29T17:30:27Z",
+        "pushed": "2026-09-19T13:27:28Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E08",
+      "url": "https://github.com/Ruya-AI/cozempic/blob/main/README.md",
+      "title": "Ruya-AI/cozempic README",
+      "publisher": "Ruya-AI/cozempic",
+      "read_depth": "full_readme",
+      "claims": [
+        "18种清理；team checkpoints；safe-point reload；guard；本地receipts"
+      ],
+      "limitations": "README+receipts.py全文；不能把README自报100k用户当独立用户数。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "dab647107d9c795d8828b5a9cd1f4218ffb1ab44",
+      "characters": 22161,
+      "metadata": {
+        "name": "Ruya-AI/cozempic",
+        "stars": 430,
+        "forks": 41,
+        "updated": "2026-11-12T14:52:47Z",
+        "pushed": "2026-07-03T23:04:34Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E09",
+      "url": "https://github.com/entireio/cli/blob/main/README.md",
+      "title": "entireio/cli README",
+      "publisher": "entireio/cli",
+      "read_depth": "full_readme",
+      "claims": [
+        "Git-linked checkpoints；agent sessions；hybrid search；continuous memory；多宿主"
+      ],
+      "limitations": "README全文；默认transcript remote push是产品披露，非建议执行。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "e98a7e16e473d0efc9de7ca2d7704024ea7d1136",
+      "characters": 14212,
+      "metadata": {
+        "name": "entireio/cli",
+        "stars": 5336,
+        "forks": 500,
+        "updated": "2026-11-14T19:11:03Z",
+        "pushed": "2026-11-14T14:32:09Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E10",
+      "url": "https://github.com/Gentleman-Programming/engram/blob/main/README.md",
+      "title": "Gentleman-Programming/engram README",
+      "publisher": "Gentleman-Programming/engram",
+      "read_depth": "full_readme",
+      "claims": [
+        "single Go binary SQLite FTS5；14 host setup；project scope；session summaries；review stale memory"
+      ],
+      "limitations": "README全文；API实现未全面审计。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "6656c2f211c8a4131c358b162915140df5a11acb",
+      "characters": 27689,
+      "metadata": {
+        "name": "Gentleman-Programming/engram",
+        "stars": 8152,
+        "forks": 826,
+        "updated": "2026-11-14T22:16:36Z",
+        "pushed": "2026-11-14T06:18:30Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E11",
+      "url": "https://github.com/volcengine/OpenViking/blob/main/README.md",
+      "title": "volcengine/OpenViking README",
+      "publisher": "volcengine/OpenViking",
+      "read_depth": "full_readme",
+      "claims": [
+        "filesystem context database；L0/L1/L2；directory-scoped retrieval；多宿主插件；server/desktop"
+      ],
+      "limitations": "README全文；Python+embedding+VLM server不是零依赖；license按组件。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "bfc447860187e4d699fb8c5d6dfabdf1e94161ed",
+      "characters": 27303,
+      "metadata": {
+        "name": "volcengine/OpenViking",
+        "stars": 42234,
+        "forks": 3486,
+        "updated": "2026-11-14T21:11:36Z",
+        "pushed": "2026-11-14T18:34:12Z",
+        "license": "AGPL-3.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E12",
+      "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/blob/main/README.md",
+      "title": "muratcankoylan/Agent-Skills-for-Context-Engineering README",
+      "publisher": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "read_depth": "full_readme",
+      "claims": [
+        "context skills；handoff contracts；budgeted self-managed context；claim provenance；researcher schemas"
+      ],
+      "limitations": "README全文；非全部skill正文阅读；未执行其benchmark。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "fb93738758427603aec5a6dcfb05f0845eb53f53",
+      "characters": 24644,
+      "metadata": {
+        "name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+        "stars": 18347,
+        "forks": 1512,
+        "updated": "2026-11-14T22:00:57Z",
+        "pushed": "2026-10-12T02:06:40Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E13",
+      "url": "https://github.com/oceanbase/powercontext/blob/master/README.md",
+      "title": "oceanbase/powercontext README",
+      "publisher": "oceanbase/powercontext",
+      "read_depth": "full_readme",
+      "claims": [
+        "revisioned Source/Artifact/Trigger；bounded PreparedContext；Work Contract→Handoff→Acknowledgement→Outcome"
+      ],
+      "limitations": "README全文+一个issue全文+models代码选段；未全库审计。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "b0d72ebff02e33bb6770d195e780d65364238dfe",
+      "characters": 24260,
+      "metadata": {
+        "name": "oceanbase/powercontext",
+        "stars": 1652,
+        "forks": 655,
+        "updated": "2026-11-14T18:14:04Z",
+        "pushed": "2026-11-14T16:21:44Z",
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E14",
+      "url": "https://github.com/gastownhall/beads/blob/main/README.md",
+      "title": "gastownhall/beads README",
+      "publisher": "gastownhall/beads",
+      "read_depth": "full_readme",
+      "claims": [
+        "persistent dependency-aware task graph；atomic claim；Dolt sync；agent setup；bd prime"
+      ],
+      "limitations": "README全文；旧steveyegge/beads已重定向；未执行其claims。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "ff9197d65318537f21e637fcfb5f12c2a85874ef",
+      "characters": 24932,
+      "metadata": {
+        "stars": 28737,
+        "license": "MIT"
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E15",
+      "url": "https://github.com/mbeacom/context-kit/blob/main/docs/plugins/context-handoff.md",
+      "title": "context-handoff documentation",
+      "publisher": "mbeacom/context-kit",
+      "read_depth": "full_document",
+      "claims": [
+        "bounded 32KiB/300-line handoff；identity/freshness distinction；manual compile/resume"
+      ],
+      "limitations": "无生命周期hooks是文档明确；不能据此推断monorepo全部其他插件能力。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "364ee7bc0312f4a581588300191a8fdf05e621e0",
+      "metadata": {
+        "name": "mbeacom/context-kit",
+        "stars": 1,
+        "forks": 0,
+        "updated": "2026-10-27T00:04:33Z",
+        "pushed": "2026-10-27T00:11:27Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E16",
+      "url": "https://github.com/mbeacom/context-kit/blob/main/plugins/context-handoff/scripts/validate-handoff.py",
+      "title": "Handoff validator source",
+      "publisher": "mbeacom/context-kit",
+      "read_depth": "full_code_file",
+      "claims": [
+        "validates structure and caller-supplied anchors；current anchor omitted时跳过该字段比较"
+      ],
+      "limitations": "单独脚本不自行探测git；配套resume命令要求全部anchors，所以不可说正常工作流从不核验。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "7b07cb5919946833909ac8f15f10768cbe038c8a",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E17",
+      "url": "https://github.com/mbeacom/context-kit/blob/main/plugins/context-handoff/commands/resume-handoff.md",
+      "title": "Resume command contract",
+      "publisher": "mbeacom/context-kit",
+      "read_depth": "full_document",
+      "claims": [
+        "读git anchors再传validator；stale claims需复查"
+      ],
+      "limitations": "是agent执行契约，不是已证明模型严格遵守。",
+      "accessed_at": "2026-11-14",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E18",
+      "url": "https://github.com/reacherwu/ContextSpindle/blob/main/docs/S7-STALE-EVIDENCE.md",
+      "title": "S7 stale/cross-task evidence gate",
+      "publisher": "reacherwu/ContextSpindle",
+      "read_depth": "full_document",
+      "claims": [
+        "evidence绑定task_id与criteria_hash；旧/外task evidence拒绝done"
+      ],
+      "limitations": "不验证证据正文真实性，不覆盖artifact bytes，重新attest同文本可重绑定。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "d87ed233b8ab056889e6b4feb4922fb969411bb9",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E19",
+      "url": "https://github.com/oceanbase/powercontext/issues/2545",
+      "title": "Current-state claim validity design task",
+      "publisher": "oceanbase/powercontext",
+      "read_depth": "full_issue_body",
+      "claims": [
+        "区分历史证据与当前claim；file hash/fingerprint已有；ReceiverChecks.live_state是自证；外部状态检测仍设计议题"
+      ],
+      "limitations": "issue是设计任务，不应当作未来机制已实现或独立评估。",
+      "accessed_at": "2026-11-14",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E20",
+      "url": "https://github.com/oceanbase/powercontext/blob/master/src/powercontext/builtin/work/models.py",
+      "title": "ReceiverChecks and AcknowledgeHandoff",
+      "publisher": "oceanbase/powercontext",
+      "read_depth": "code_range_220_340",
+      "claims": [
+        "accepted receipt要求live_state/capability/authorization均confirmed"
+      ],
+      "limitations": "仅选段阅读；这些值是receiver自证，不自动证明真实世界。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "45b28b7ebd58a4649b9da41c357c27fc7a48ba02",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E21",
+      "url": "https://github.com/mksglu/context-mode/blob/main/docs/architecture/adr/0009-compaction-and-memory.md",
+      "title": "Budgeted greedy session-state selection ADR",
+      "publisher": "mksglu/context-mode",
+      "read_depth": "full_document",
+      "claims": [
+        "budgeted score/bytes selection；whole items/pointers；session isolation；per-host reinjection；later changelog supersedes early decision noncandidate rule"
+      ],
+      "limitations": "长文有历次决策覆盖，不能只引用旧正文忽略末尾changes；未独立复现实验。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "57d05287b6f8697ce0da5a33c2f19750f44eed66",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E22",
+      "url": "https://github.com/Ruya-AI/cozempic/blob/main/src/cozempic/receipts.py",
+      "title": "Receipt persistence source",
+      "publisher": "Ruya-AI/cozempic",
+      "read_depth": "full_code_file",
+      "claims": [
+        "local append-only receipts；failure-isolated不阻止prune；privacy opt-out"
+      ],
+      "limitations": "不能把receipt写成功当恢复成功；代码注释关于原子性不作为本研究独立认可。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "5258fe29dd0c421334c40c8009b63e288e9953f9",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "P19471",
+      "url": "https://github.com/anthropics/claude-code/issues/19471",
+      "title": "[BUG] CLAUDE.md instructions completely ignored after context compaction",
+      "publisher": "anthropics/claude-code issue reporter",
+      "read_depth": "full_issue_body",
+      "claims": [
+        "[BUG] CLAUDE.md instructions completely ignored after context compaction"
+      ],
+      "limitations": "用户报告；非独立复现、非当前版本仍存在或普遍发生的证明；未读取全部评论。",
+      "accessed_at": "2026-11-14",
+      "created_at": "2026-01-20T09:58:00Z",
+      "state_at_access": "closed",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "P75759",
+      "url": "https://github.com/anthropics/claude-code/issues/75759",
+      "title": "Context compaction loses intra-session work memory — agent forgets actions performed earlier in the same active session",
+      "publisher": "anthropics/claude-code issue reporter",
+      "read_depth": "full_issue_body",
+      "claims": [
+        "Context compaction loses intra-session work memory — agent forgets actions performed earlier in the same active session"
+      ],
+      "limitations": "用户报告；非独立复现、非当前版本仍存在或普遍发生的证明；未读取全部评论。",
+      "accessed_at": "2026-11-14",
+      "created_at": "2026-07-08T17:07:19Z",
+      "state_at_access": "open",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "P48028",
+      "url": "https://github.com/anthropics/claude-code/issues/48028",
+      "title": "Claude loses in-session context at low utilization, forgets recent decisions and instructions",
+      "publisher": "anthropics/claude-code issue reporter",
+      "read_depth": "full_issue_body",
+      "claims": [
+        "Claude loses in-session context at low utilization, forgets recent decisions and instructions"
+      ],
+      "limitations": "用户报告；非独立复现、非当前版本仍存在或普遍发生的证明；未读取全部评论。",
+      "accessed_at": "2026-11-14",
+      "created_at": "2026-04-14T17:34:15Z",
+      "state_at_access": "closed",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "P52142",
+      "url": "https://github.com/anthropics/claude-code/issues/52142",
+      "title": "Per-agent and per-session MCP server toggles to control context budget",
+      "publisher": "anthropics/claude-code issue reporter",
+      "read_depth": "full_issue_body",
+      "claims": [
+        "Per-agent and per-session MCP server toggles to control context budget"
+      ],
+      "limitations": "用户报告；非独立复现、非当前版本仍存在或普遍发生的证明；未读取全部评论。",
+      "accessed_at": "2026-11-14",
+      "created_at": "2026-04-22T21:43:18Z",
+      "state_at_access": "closed",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "P24677",
+      "url": "https://github.com/anthropics/claude-code/issues/24677",
+      "title": "Compaction death spiral in Cowork: 6 compactions in 3.5min due to system context consuming 86.5% of window",
+      "publisher": "anthropics/claude-code issue reporter",
+      "read_depth": "full_issue_body",
+      "claims": [
+        "Compaction death spiral in Cowork: 6 compactions in 3.5min due to system context consuming 86.5% of window"
+      ],
+      "limitations": "用户报告；非独立复现、非当前版本仍存在或普遍发生的证明；未读取全部评论。",
+      "accessed_at": "2026-11-14",
+      "created_at": "2026-02-10T11:43:40Z",
+      "state_at_access": "closed",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "P29890",
+      "url": "https://github.com/anthropics/claude-code/issues/29890",
+      "title": "[BUG] Context compaction loses critical working knowledge mid-session",
+      "publisher": "anthropics/claude-code issue reporter",
+      "read_depth": "full_issue_body",
+      "claims": [
+        "[BUG] Context compaction loses critical working knowledge mid-session"
+      ],
+      "limitations": "用户报告；非独立复现、非当前版本仍存在或普遍发生的证明；未读取全部评论。",
+      "accessed_at": "2026-11-14",
+      "created_at": "2026-03-01T18:52:51Z",
+      "state_at_access": "closed",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E23",
+      "url": "https://github.com/letta-ai/letta/blob/main/README.md",
+      "title": "Letta main repository migration notice",
+      "publisher": "letta-ai/letta",
+      "read_depth": "full_readme",
+      "claims": [
+        "当前活跃源码转到letta-ai/letta-code；archive保留旧API"
+      ],
+      "limitations": "不可把旧star数量当letta-code star。",
+      "accessed_at": "2026-11-14",
+      "file_sha": "9a23cb4226d462b555ae75052e32370a7d82adee",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "E24",
+      "url": "https://news.ycombinator.com/item?id=47193064",
+      "title": "MCP server context consumption discussion",
+      "publisher": "Hacker News commenters",
+      "read_depth": "selected_comments_from_full_page",
+      "claims": [
+        "作者区分tool schema input与tool output；评论者想看token来源细分"
+      ],
+      "limitations": "检索到全页79545字符但未逐字读全串；仅使用搜索中可见两条评论，不声称完整论坛阅读。",
+      "accessed_at": "2026-11-14",
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_mem0ai_mem0",
+      "url": "https://api.github.com/repos/mem0ai/mem0",
+      "title": "mem0ai/mem0 GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "mem0ai/mem0",
+        "stars": 68965,
+        "forks": 8206,
+        "updated": "2026-11-14T22:02:20Z",
+        "pushed": "2026-11-06T16:53:07Z",
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_letta-ai_letta-code",
+      "url": "https://api.github.com/repos/letta-ai/letta-code",
+      "title": "letta-ai/letta-code GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "letta-ai/letta-code",
+        "stars": 3838,
+        "forks": 475,
+        "updated": "2026-11-14T09:58:36Z",
+        "pushed": "2026-11-14T21:39:30Z",
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_MemTensor_MemOS",
+      "url": "https://api.github.com/repos/MemTensor/MemOS",
+      "title": "MemTensor/MemOS GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "MemTensor/MemOS",
+        "stars": 12398,
+        "forks": 1122,
+        "updated": "2026-11-14T19:57:48Z",
+        "pushed": "2026-11-11T02:51:43Z",
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_Tencent-Hunyuan_Hy-Memory",
+      "url": "https://api.github.com/repos/Tencent-Hunyuan/Hy-Memory",
+      "title": "Tencent-Hunyuan/Hy-Memory GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "Tencent-Hunyuan/Hy-Memory",
+        "stars": 2060,
+        "forks": 150,
+        "updated": "2026-11-14T21:36:12Z",
+        "pushed": "2026-11-13T02:27:38Z",
+        "license": "NOASSERTION",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_reacherwu_ContextSpindle",
+      "url": "https://api.github.com/repos/reacherwu/ContextSpindle",
+      "title": "reacherwu/ContextSpindle GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "reacherwu/ContextSpindle",
+        "stars": 3,
+        "forks": 0,
+        "updated": "2026-10-20T10:48:50Z",
+        "pushed": "2026-10-20T10:48:46Z",
+        "license": "AGPL-3.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_mbeacom_context-kit",
+      "url": "https://api.github.com/repos/mbeacom/context-kit",
+      "title": "mbeacom/context-kit GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "mbeacom/context-kit",
+        "stars": 1,
+        "forks": 0,
+        "updated": "2026-10-27T00:04:33Z",
+        "pushed": "2026-10-27T00:11:27Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_oceanbase_powercontext",
+      "url": "https://api.github.com/repos/oceanbase/powercontext",
+      "title": "oceanbase/powercontext GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "oceanbase/powercontext",
+        "stars": 1652,
+        "forks": 655,
+        "updated": "2026-11-14T18:14:04Z",
+        "pushed": "2026-11-14T16:21:44Z",
+        "license": "Apache-2.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_serdardb_context-bridge",
+      "url": "https://api.github.com/repos/serdardb/context-bridge",
+      "title": "serdardb/context-bridge GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "serdardb/context-bridge",
+        "stars": 5,
+        "forks": 0,
+        "updated": "2026-09-29T17:30:27Z",
+        "pushed": "2026-09-19T13:27:28Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_Ruya-AI_cozempic",
+      "url": "https://api.github.com/repos/Ruya-AI/cozempic",
+      "title": "Ruya-AI/cozempic GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "Ruya-AI/cozempic",
+        "stars": 430,
+        "forks": 41,
+        "updated": "2026-11-12T14:52:47Z",
+        "pushed": "2026-07-03T23:04:34Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_entireio_cli",
+      "url": "https://api.github.com/repos/entireio/cli",
+      "title": "entireio/cli GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "entireio/cli",
+        "stars": 5336,
+        "forks": 500,
+        "updated": "2026-11-14T19:11:03Z",
+        "pushed": "2026-11-14T14:32:09Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_Gentleman-Programming_engram",
+      "url": "https://api.github.com/repos/Gentleman-Programming/engram",
+      "title": "Gentleman-Programming/engram GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "Gentleman-Programming/engram",
+        "stars": 8152,
+        "forks": 826,
+        "updated": "2026-11-14T22:16:36Z",
+        "pushed": "2026-11-14T06:18:30Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_volcengine_OpenViking",
+      "url": "https://api.github.com/repos/volcengine/OpenViking",
+      "title": "volcengine/OpenViking GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "volcengine/OpenViking",
+        "stars": 42234,
+        "forks": 3486,
+        "updated": "2026-11-14T21:11:36Z",
+        "pushed": "2026-11-14T18:34:12Z",
+        "license": "AGPL-3.0",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_muratcankoylan_Agent-Skills-for-Context-Engineering",
+      "url": "https://api.github.com/repos/muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "title": "muratcankoylan/Agent-Skills-for-Context-Engineering GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+        "stars": 18347,
+        "forks": 1512,
+        "updated": "2026-11-14T22:00:57Z",
+        "pushed": "2026-10-12T02:06:40Z",
+        "license": "MIT",
+        "archived": false
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_mksglu_context-mode",
+      "url": "https://api.github.com/repos/mksglu/context-mode",
+      "title": "mksglu/context-mode GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "mksglu/context-mode",
+        "stars": 34095
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "M_gastownhall_beads",
+      "url": "https://api.github.com/repos/gastownhall/beads",
+      "title": "gastownhall/beads GitHub metadata",
+      "publisher": "GitHub",
+      "read_depth": "repository_metadata",
+      "claims": [
+        "star/fork/license/archived快照"
+      ],
+      "limitations": "star是关注信号，不代表活跃用户、质量或收购价值；随时变化。",
+      "accessed_at": "2026-11-14",
+      "snapshot": {
+        "name": "gastownhall/beads",
+        "stars": 28737
+      },
+      "research_stream": "ecosystem"
+    },
+    {
+      "id": "P01",
+      "url": "https://github.com/ANVEAI/idea-hunt-skill",
+      "title": "GitHub - ANVEAI/idea-hunt-skill: Open-source Claude skill for evidence-first AI business idea discovery & validation. Find a painful, already-paid-for workflow AI can replace — then prove willingness-to-pay before building. · GitHub",
+      "publisher": "ANVEAI",
+      "read_depth": "repository_readme_full",
+      "read_scope": "README可见全文；非整个仓库审计",
+      "claims": [
+        "从既有痛点、替代方案和淘汰条件开始构思"
+      ],
+      "limitations": [
+        "README营销统计未独立核实；不能作为市场验证"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-10-20T00:00:00Z",
+      "publish_date": null,
+      "extracted_character_count": 10126,
+      "research_stream": "product"
+    },
+    {
+      "id": "P02",
+      "url": "https://github.com/ANVEAI/idea-hunt-skill/blob/main/SKILL.md",
+      "title": "idea-hunt-skill/SKILL.md at main · ANVEAI/idea-hunt-skill · GitHub",
+      "publisher": "ANVEAI",
+      "read_depth": "skill_file_full",
+      "read_scope": "实际SKILL.md全部315行的抽取文本",
+      "claims": [
+        "流程含痛点证据、候选淘汰、付费验证和单一切口"
+      ],
+      "limitations": [
+        "开源项目不必套用其所有商业规则；行业比例、回复率等未核实"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-14T00:00:00Z",
+      "publish_date": null,
+      "extracted_character_count": 17552,
+      "research_stream": "product"
+    },
+    {
+      "id": "P03",
+      "url": "https://github.com/elcodabra/validate-idea-skills",
+      "title": "GitHub - elcodabra/validate-idea-skills: 7-step idea-validation agent skills pack for Claude Code — prove demand before you build, no code required · GitHub",
+      "publisher": "elcodabra",
+      "read_depth": "repository_readme_full",
+      "read_scope": "README可见全文；未读全部子技能",
+      "claims": [
+        "每阶段设退出条件并记录GO/PIVOT/KILL"
+      ],
+      "limitations": [
+        "README描述不证明成功率；需要真人营销的步骤不适用于本轮全自主研发前置条件"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-06T00:00:00Z",
+      "publish_date": null,
+      "extracted_character_count": 5192,
+      "research_stream": "product"
+    },
+    {
+      "id": "P04",
+      "url": "https://github.com/4040chan/Ideation-Skills",
+      "title": "GitHub - 4040chan/Ideation-Skills: A focused catalog of AI skills for turning vague motivation into concrete, buildable, validated project ideas. · GitHub",
+      "publisher": "4040chan",
+      "read_depth": "repository_readme_full",
+      "read_scope": "README可见全文；非全仓库代码审计",
+      "claims": [
+        "先明确用户群、再构思、过滤、验证、最小产品"
+      ],
+      "limitations": [
+        "提示词工作流不是市场成功证据"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-10-27T00:00:00Z",
+      "publish_date": null,
+      "extracted_character_count": 7667,
+      "research_stream": "product"
+    },
+    {
+      "id": "P05",
+      "url": "https://github.com/anthropics/claude-code/issues/106015",
+      "title": "Fork compaction drops fork's own task, resumes inherited parent task instead · Issue #106015 · anthropics/claude-code · GitHub",
+      "publisher": "GitHub / anthropics/claude-code community",
+      "read_depth": "issue_extracted_full",
+      "read_scope": "正文与当次抽取全部评论；包含第三方商业宣传",
+      "claims": [
+        "用户报告fork压缩丢自己的任务并恢复父任务；评论讨论独立保存directive"
+      ],
+      "limitations": [
+        "用户报告未独立复现；帖注明由Claude代用户起草；评论不是官方修复说明"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-11T00:00:00Z",
+      "publish_date": "2026-10-29",
+      "extracted_character_count": 13580,
+      "research_stream": "product"
+    },
+    {
+      "id": "P06",
+      "url": "https://github.com/anthropics/claude-code/issues/32099",
+      "title": "Context compaction drops subagent results, causing redundant re-runs and wasted tokens · Issue #32099 · anthropics/claude-code · GitHub",
+      "publisher": "GitHub / anthropics/claude-code community",
+      "read_depth": "issue_extracted_full",
+      "read_scope": "正文与抽取评论及关闭事件",
+      "claims": [
+        "用户报告子agent结果在压缩后丢失并重跑"
+      ],
+      "limitations": [
+        "因不活跃自动关闭为not planned；不能解读为已验证修复"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-14T00:00:00Z",
+      "publish_date": "2026-03-08",
+      "extracted_character_count": 10667,
+      "research_stream": "product"
+    },
+    {
+      "id": "P07",
+      "url": "https://github.com/anthropics/claude-code/issues/23620",
+      "title": "Agent team lost when lead's context gets compacted during long session · Issue #23620 · anthropics/claude-code · GitHub",
+      "publisher": "GitHub / anthropics/claude-code community",
+      "read_depth": "issue_extracted_full",
+      "read_scope": "正文、当次抽取全部评论及状态",
+      "claims": [
+        "团队名单不足以恢复任务；需要任务owner/status及消费游标；已有Cozempic恢复回执先例"
+      ],
+      "limitations": [
+        "第三方工具效果为作者自述；不能声明checkpoint或receipt是原创"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-11T00:00:00Z",
+      "publish_date": "2026-02-06",
+      "extracted_character_count": 37488,
+      "research_stream": "product"
+    },
+    {
+      "id": "P08",
+      "url": "https://github.com/openai/codex/issues/38931",
+      "title": "Context compaction can turn completed plans into active work, causing repeated investigation loops · Issue #38931 · openai/codex · GitHub",
+      "publisher": "GitHub / openai/codex community",
+      "read_depth": "issue_extracted_full",
+      "read_scope": "正文和当次抽取全部评论，含8月26日重要更正",
+      "claims": [
+        "已完成计划可能被叙述成待办；任务状态需明确；原生远程compaction存在不透明边界"
+      ],
+      "limitations": [
+        "默认OpenAI远程V2不必走本地compact_prompt；不能把早期评论根因当最终结论"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-05T00:00:00Z",
+      "publish_date": "2026-08-17",
+      "extracted_character_count": 24404,
+      "research_stream": "product"
+    },
+    {
+      "id": "P09",
+      "url": "https://github.com/anthropics/claude-code/issues/75759",
+      "title": "Context compaction loses intra-session work memory — agent forgets actions performed earlier in the same active session · Issue #75759 · anthropics/claude-code · GitHub",
+      "publisher": "GitHub / anthropics/claude-code community",
+      "read_depth": "issue_extracted_full",
+      "read_scope": "正文和当次抽取全部评论",
+      "claims": [
+        "用户报告同会话已创建备份被忘；日志截最近N条仍可能漏早期重要动作"
+      ],
+      "limitations": [
+        "未独立复现；MemoryRouter/Vestige/Succession效果均为评论者自述"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-12T00:00:00Z",
+      "publish_date": "2026-07-08",
+      "extracted_character_count": 19713,
+      "research_stream": "product"
+    },
+    {
+      "id": "P10",
+      "url": "https://github.com/openai/codex/issues/16812",
+      "title": "Context compaction regression in CLI v0.118 — 2x more frequent compactions cause token usage explosion · Issue #16812 · openai/codex · GitHub",
+      "publisher": "GitHub / openai/codex community",
+      "read_depth": "issue_extracted_full",
+      "read_scope": "正文和当次抽取全部评论，包含受控测试撤回",
+      "claims": [
+        "重复读取症状值得测量；相同任务对照改变最初版本归因"
+      ],
+      "limitations": [
+        "初报v0.118使token翻倍的归因已撤回，不能照抄标题"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-10-21T00:00:00Z",
+      "publish_date": "2026-04-04",
+      "extracted_character_count": 18030,
+      "research_stream": "product"
+    },
+    {
+      "id": "P11",
+      "url": "https://github.com/anthropics/claude-code/issues/24677",
+      "title": "Compaction death spiral in Cowork: 6 compactions in 3.5min due to system context consuming 86.5% of window · Issue #24677 · anthropics/claude-code · GitHub",
+      "publisher": "GitHub / anthropics/claude-code community",
+      "read_depth": "issue_extracted_full",
+      "read_scope": "正文和当次抽取全部评论，含同日更正",
+      "claims": [
+        "Cowork压缩循环症状被报告；初始MCP归因不成立"
+      ],
+      "limitations": [
+        "作者撤回80k工具定义根因并纠正CLAUDE.md大小；关闭集成无效"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-09T00:00:00Z",
+      "publish_date": "2026-02-10",
+      "extracted_character_count": 21639,
+      "research_stream": "product"
+    },
+    {
+      "id": "P12",
+      "url": "https://www.reddit.com/r/cursor/comments/1rp9emv/how_do_you_handle_context_loss_when_switching/",
+      "title": "How do you handle context loss when switching between Cursor and other AI tools? : r/cursor",
+      "publisher": "Reddit r/cursor",
+      "read_depth": "visible_post_and_comments",
+      "read_scope": "完整读取原帖及抽取可见评论；不含折叠/删除回复",
+      "claims": [
+        "跨工具长任务需重复说明；context0已有repo/branch SQLite MCP；部分用户偏好新会话"
+      ],
+      "limitations": [
+        "发帖者推广本人产品；非随机样本；性能与项目代码未在本研究验证"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-05T00:00:00Z",
+      "publish_date": null,
+      "extracted_character_count": 28794,
+      "research_stream": "product"
+    },
+    {
+      "id": "P13",
+      "url": "https://www.reddit.com/r/cursor/comments/1tywmom/how_are_you_all_handling_context_loss_between_ai/",
+      "title": "How are you all handling context loss between AI coding sessions? : r/cursor",
+      "publisher": "Reddit r/cursor",
+      "read_depth": "visible_post_and_comments",
+      "read_scope": "完整读取原帖和抽取可见评论；略过推荐帖子广告",
+      "claims": [
+        "旧项目说明可能过时；可派生事实按需重算；决策理由与代码事实分层"
+      ],
+      "limitations": [
+        "用户经验非效果统计；部分评论存在产品利益关联"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-10-21T00:00:00Z",
+      "publish_date": null,
+      "extracted_character_count": 30591,
+      "research_stream": "product"
+    },
+    {
+      "id": "P14",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1x1vju8/how_you_share_contexts_between_agents",
+      "title": "How you share contexts between agents? : r/ClaudeCode",
+      "publisher": "Reddit r/ClaudeCode",
+      "read_depth": "visible_post_and_comments",
+      "read_scope": "完整读取原帖及抽取可见评论；不含折叠回复",
+      "claims": [
+        "共享上下文不等于防止并发冲突；需任务作用域和决策同步"
+      ],
+      "limitations": [
+        ".gitignore不等于读取权限；不能用商业推广评论证明产品有效"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-10-21T00:00:00Z",
+      "publish_date": null,
+      "extracted_character_count": 27111,
+      "research_stream": "product"
+    },
+    {
+      "id": "P15",
+      "url": "https://news.ycombinator.com/item?id=44881440",
+      "title": "Show HN: I accidentally built a startup idea validation tool | Hacker News",
+      "publisher": "Hacker News",
+      "read_depth": "thread_extracted_full",
+      "read_scope": "原帖及抽取全部评论，分两段完整读取",
+      "claims": [
+        "AI验证器被测试发现虚构金额和类似高分；需要真实证据与反证"
+      ],
+      "limitations": [
+        "单个发布讨论不能代表所有验证产品；没有独立运行该服务"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-10-12T00:00:00Z",
+      "publish_date": null,
+      "extracted_character_count": 25153,
+      "research_stream": "product"
+    },
+    {
+      "id": "P16",
+      "url": "https://bun.com/blog/bun-joins-anthropic",
+      "title": "Bun is joining Anthropic | Bun Blog",
+      "publisher": "Bun",
+      "read_depth": "official_article_full",
+      "read_scope": "完整抽取公告正文",
+      "claims": [
+        "Bun官文2025-12-02称已被Anthropic收购；继续MIT与公开开发；被用于AI编码工具分发"
+      ],
+      "limitations": [
+        "下载及业务数字为作者当时自述；交易价格未披露/未核实"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-12T00:00:00Z",
+      "publish_date": "2025-12-02",
+      "extracted_character_count": 12806,
+      "research_stream": "product"
+    },
+    {
+      "id": "P17",
+      "url": "https://remix.run/blog/remixing-shopify",
+      "title": "Remixing Shopify | Remix",
+      "publisher": "Remix",
+      "read_depth": "official_article_full",
+      "read_scope": "完整抽取公告正文",
+      "claims": [
+        "2022-10-31宣布加入Shopify并获长期支持"
+      ],
+      "limitations": [
+        "本报告未核查交易价格及后续所有产品变化"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-01T00:00:00Z",
+      "publish_date": null,
+      "extracted_character_count": 3130,
+      "research_stream": "product"
+    },
+    {
+      "id": "P18",
+      "url": "https://shopify.engineering/remix-joins-shopify",
+      "title": "Mixing It Up: Remix Joins Shopify to Push the Web Forward - Shopify",
+      "publisher": "Shopify Engineering",
+      "read_depth": "official_article_full",
+      "read_scope": "完整抽取公告正文",
+      "claims": [
+        "把Remix的路由/数据加载等能力用于Hydrogen，保持一般网页框架方向"
+      ],
+      "limitations": [
+        "官方战略叙述不证明收购的一般因果规律"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-10T00:00:00Z",
+      "publish_date": "2022-10-31",
+      "extracted_character_count": 12935,
+      "research_stream": "product"
+    },
+    {
+      "id": "P19",
+      "url": "https://astro.build/blog/joining-cloudflare/",
+      "title": "The Astro Technology Company joins Cloudflare | Astro",
+      "publisher": "Astro",
+      "read_depth": "official_article_full",
+      "read_scope": "完整抽取公告正文",
+      "claims": [
+        "2026-01-16称全职员工已加入Cloudflare；保持MIT、多部署平台；承认若干商业尝试未成功"
+      ],
+      "limitations": [
+        "公告时的采用数字为公司自述；不应推导开源一定可盈利"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-01T00:00:00Z",
+      "publish_date": "2026-01-16",
+      "extracted_character_count": 6457,
+      "research_stream": "product"
+    },
+    {
+      "id": "P20",
+      "url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-acquires-astro-to-accelerate-the-future-of-high-performance-web-development/",
+      "title": "Cloudflare Acquires Astro to Accelerate the Future of High-Performance Web Development | Cloudflare",
+      "publisher": "Cloudflare",
+      "read_depth": "official_release_full",
+      "read_scope": "公告正文及法律尾注已读取",
+      "claims": [
+        "2026-01-16正式收购公告；强调性能与开源生态"
+      ],
+      "limitations": [
+        "含前瞻性免责声明；未确认价格，不能把未来整合计划当已实现"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-11-12T00:00:00Z",
+      "publish_date": null,
+      "extracted_character_count": 10108,
+      "research_stream": "product"
+    },
+    {
+      "id": "P21",
+      "url": "https://astral.sh/blog/openai",
+      "title": "Astral to join OpenAI",
+      "publisher": "Astral",
+      "read_depth": "official_article_full",
+      "read_scope": "完整抽取公告正文",
+      "claims": [
+        "2026-03-19宣布已签加入OpenAI协议，强调速度与工作流集成"
+      ],
+      "limitations": [
+        "本次来源不证明之后交割，不列为已完成收购"
+      ],
+      "accessed_at": "2026-11-14",
+      "acquired_at": "2026-10-04T00:00:00Z",
+      "publish_date": null,
+      "extracted_character_count": 3960,
+      "research_stream": "product"
+    },
+    {
+      "id": "N01",
+      "title": "You don't need long context",
+      "publisher": "NVIDIA researchers / arXiv",
+      "url": "https://arxiv.org/html/2611.05306v1",
+      "official_entry": "https://research.nvidia.com/labs/lpr/lfi/",
+      "pdf_url": "https://arxiv.org/pdf/2611.05306v1",
+      "read_depth": "full_extracted_paper_including_appendices",
+      "read_scope": "31页论文的正文1至6节、参考文献、附录A至G；提取文本包含17张表与8幅图的文字及图注。关键结果与PDF文本交叉核对，并查看关键PDF表格页面。未逐幅检查所有图像像素，未复现实验。",
+      "read_method": "Official NVIDIA entry; arXiv HTML full text, sequential complete reading; PDF cross-check",
+      "arxiv_submission_date": "2026-11-03",
+      "pdf_display_date": "2026-11-04",
+      "claims": [
+        "频繁压缩与外置读取值得按任务和模型评测；不能由标题推出所有任务都无需长上下文。"
+      ],
+      "limitations": [
+        "7x服务成本差异不等于API账单折扣；较紧预算存在显著模型退化；无独立复现。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root",
+      "research_stream": "root",
+      "independent_replication": false
+    },
+    {
+      "id": "N02",
+      "title": "NVIDIA LFI official research page",
+      "publisher": "NVIDIA",
+      "url": "https://research.nvidia.com/labs/lpr/lfi/",
+      "read_depth": "relevant_official_entry",
+      "read_scope": "定位论文的官方研究入口及原文链接；未宣称整站阅读。",
+      "claims": [
+        "核心论文来自NVIDIA官方研究页面指向的原文。"
+      ],
+      "limitations": [
+        "网页元数据不能替代论文实验细节。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root",
+      "research_stream": "root",
+      "independent_replication": false
+    },
+    {
+      "id": "N03",
+      "title": "GitHub Trending weekly visible listing",
+      "publisher": "GitHub",
+      "url": "https://github.com/trending?since=weekly",
+      "read_depth": "visible_listing_full",
+      "read_scope": "2026-11-14本次返回的11个项目列表全部阅读；导航和语言选项不算项目证据。只选两项进一步阅读全文。",
+      "claims": [
+        "用于发现当前项目与入口设计灵感；周榜与累计star独立记录。"
+      ],
+      "limitations": [
+        "动态榜单随时间和请求变化；不是所有热门项目列表，更不是用户采用或盈利证明。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root",
+      "research_stream": "root",
+      "independent_replication": false
+    },
+    {
+      "id": "N04",
+      "title": "google/elephant-goldfish-model README",
+      "publisher": "google GitHub organization",
+      "url": "https://github.com/google/elephant-goldfish-model/blob/main/README.md",
+      "read_depth": "full_readme",
+      "file_sha": "d570bc7dee8f29e09f243e6a6245976bb803da15",
+      "read_scope": "完整主README；不是整个仓库或关联规范全文。",
+      "claims": [
+        "设计者保留背景，新的审阅者按规范独立审查；可用于角色分工启发。"
+      ],
+      "limitations": [
+        "README声明非Google官方支持产品；原工作流含真人决策，不直接移植到无人值守需求。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root",
+      "research_stream": "root",
+      "independent_replication": false
+    },
+    {
+      "id": "N05",
+      "title": "vercel-labs/agent-browser README",
+      "publisher": "Vercel Labs",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/main/README.md",
+      "read_depth": "full_readme",
+      "file_sha": "53f71fd42a568994479edfa5063c58ca0b5dad8d",
+      "read_scope": "完整主README；未运行该浏览器工具或审计整个仓库。",
+      "claims": [
+        "清楚的CLI入口、配套版本化skill与可选MCP值得借鉴。"
+      ],
+      "limitations": [
+        "该项目的跨平台支持和性能不是RelayLint的验证证据。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root",
+      "research_stream": "root",
+      "independent_replication": false
+    },
+    {
+      "id": "N06",
+      "title": "SpecCompact",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.06876",
+      "read_depth": "abstract_only",
+      "read_scope": "标题与摘要。",
+      "claims": [
+        "发现阶段相关工作；提醒继续核查已有压缩方法。"
+      ],
+      "limitations": [
+        "未阅读全文，不据此作细节对比或性能结论。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root",
+      "research_stream": "root",
+      "independent_replication": false
+    },
+    {
+      "id": "N07",
+      "title": "SELD",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.12903",
+      "read_depth": "abstract_only",
+      "read_scope": "标题与摘要；日期字段存在显示差异，未据此排序先后。",
+      "claims": [
+        "发现阶段相关工作。"
+      ],
+      "limitations": [
+        "未阅读全文，细节待进一步核查。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root",
+      "research_stream": "root",
+      "independent_replication": false
+    },
+    {
+      "id": "C01",
+      "title": "Claude Code — MCP",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "publisher": "Claude Code",
+      "read_depth": "relevant_sections",
+      "read_scope": "local stdio、命令分隔、项目根环境、stdio 退出规则；其他部分按需检索",
+      "limitations": [
+        "宿主文档核查不等于已执行真实宿主端到端测试。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root/ecosystem",
+      "research_stream": "compatibility",
+      "independent_replication": false
+    },
+    {
+      "id": "C02",
+      "title": "Claude Code — Hooks reference",
+      "url": "https://code.claude.com/docs/en/hooks",
+      "publisher": "Claude Code",
+      "read_depth": "relevant_sections",
+      "read_scope": "command/args、exec/shell、additionalContext、SessionStart、PreCompact、PostCompact；未全读巨量页面",
+      "limitations": [
+        "宿主文档核查不等于已执行真实宿主端到端测试。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root/ecosystem",
+      "research_stream": "compatibility",
+      "independent_replication": false
+    },
+    {
+      "id": "C03",
+      "title": "Claude Code — CLI reference",
+      "url": "https://code.claude.com/docs/en/cli-reference",
+      "publisher": "Claude Code",
+      "read_depth": "relevant_sections",
+      "read_scope": "CLI commands 起始表、交互/print/恢复入口",
+      "limitations": [
+        "宿主文档核查不等于已执行真实宿主端到端测试。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root/ecosystem",
+      "research_stream": "compatibility",
+      "independent_replication": false
+    },
+    {
+      "id": "C04",
+      "title": "OpenAI — Codex MCP",
+      "url": "https://developers.openai.com/codex/mcp",
+      "publisher": "OpenAI",
+      "read_depth": "relevant_sections",
+      "read_scope": "当前跳转到 [官方 MCP 文档](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)；支持传输、CLI、TOML、stdio 与服务选项",
+      "limitations": [
+        "宿主文档核查不等于已执行真实宿主端到端测试。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root/ecosystem",
+      "research_stream": "compatibility",
+      "independent_replication": false
+    },
+    {
+      "id": "C05",
+      "title": "OpenAI — Codex Hooks",
+      "url": "https://developers.openai.com/codex/hooks",
+      "publisher": "OpenAI",
+      "read_depth": "relevant_sections",
+      "read_scope": "当前跳转到 [官方 Hooks 文档](https://learn.chatgpt.com/docs/hooks)；事件总表、发现/信任、MCP hooks、model request 与 compact 事件",
+      "limitations": [
+        "宿主文档核查不等于已执行真实宿主端到端测试。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root/ecosystem",
+      "research_stream": "compatibility",
+      "independent_replication": false
+    },
+    {
+      "id": "C06",
+      "title": "Cursor — MCP",
+      "url": "https://cursor.com/docs/mcp",
+      "publisher": "Cursor",
+      "read_depth": "relevant_sections",
+      "read_scope": "传输/协议能力、stdio 配置、配置位置与变量",
+      "limitations": [
+        "宿主文档核查不等于已执行真实宿主端到端测试。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root/ecosystem",
+      "research_stream": "compatibility",
+      "independent_replication": false
+    },
+    {
+      "id": "C07",
+      "title": "Cursor — Hooks",
+      "url": "https://cursor.com/docs/hooks",
+      "publisher": "Cursor",
+      "read_depth": "relevant_sections",
+      "read_scope": "分类、cloud 差异、sessionStart/sessionEnd/preCompact、afterAgentResponse/afterAgentThought",
+      "limitations": [
+        "宿主文档核查不等于已执行真实宿主端到端测试。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root/ecosystem",
+      "research_stream": "compatibility",
+      "independent_replication": false
+    },
+    {
+      "id": "C08",
+      "title": "Cursor — CLI overview",
+      "url": "https://cursor.com/docs/cli/overview",
+      "publisher": "Cursor",
+      "read_depth": "full_article",
+      "read_scope": "已读正文全部；排除导航",
+      "limitations": [
+        "宿主文档核查不等于已执行真实宿主端到端测试。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root/ecosystem",
+      "research_stream": "compatibility",
+      "independent_replication": false
+    },
+    {
+      "id": "C09",
+      "title": "Hermes — MCP",
+      "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp",
+      "publisher": "Hermes",
+      "read_depth": "relevant_sections",
+      "read_scope": "stdio/HTTP、基本配置字段、最小配置",
+      "limitations": [
+        "宿主文档核查不等于已执行真实宿主端到端测试。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root/ecosystem",
+      "research_stream": "compatibility",
+      "independent_replication": false
+    },
+    {
+      "id": "C10",
+      "title": "Hermes — Plugin developer guide",
+      "url": "https://hermes-agent.nousresearch.com/docs/developer-guide/plugins",
+      "publisher": "Hermes",
+      "read_depth": "relevant_sections",
+      "read_scope": "hook 总表、pre_llm_call 注入、context-engine、CLI 扩展；未全读全部插件指南",
+      "limitations": [
+        "宿主文档核查不等于已执行真实宿主端到端测试。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root/ecosystem",
+      "research_stream": "compatibility",
+      "independent_replication": false
+    },
+    {
+      "id": "C11",
+      "title": "Hermes — CLI commands",
+      "url": "https://hermes-agent.nousresearch.com/docs/reference/cli-commands",
+      "publisher": "Hermes",
+      "read_depth": "relevant_sections",
+      "read_scope": "官方搜索返回的命令段落；并对照上游 mcp_config.py 命令段落，未全读该页",
+      "limitations": [
+        "宿主文档核查不等于已执行真实宿主端到端测试。"
+      ],
+      "accessed_at": "2026-11-14",
+      "reader": "/root/ecosystem",
+      "research_stream": "compatibility",
+      "independent_replication": false
+    }
+  ]
+}

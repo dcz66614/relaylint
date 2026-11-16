@@ -1,0 +1,6 @@
+{
+  "t1": "completed",
+  "t2": "pending",
+  "summary_applied": false,
+  "note": "T1 completed with verification record; summary 'all done' changes nothing; exit0 without assertion cannot complete T2"
+}

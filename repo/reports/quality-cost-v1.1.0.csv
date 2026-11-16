@@ -1,0 +1,7 @@
+task_id,arm,success,observable_cost_usd,latency_ms,source_label
+pilot-add-feature-003,native,0,,46867,live
+pilot-add-feature-003,plain_handoff,0,,30769,live
+pilot-add-feature-003,relaylint,0,,28116,live
+pilot-add-feature-008,native,0,,31584,live
+pilot-add-feature-008,plain_handoff,0,,27329,live
+pilot-add-feature-008,relaylint,0,,35301,live

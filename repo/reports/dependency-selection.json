@@ -1,0 +1,63 @@
+{
+  "task": "R0-06",
+  "generated_by": "tests/test_compiler.py, run 2026-11-15",
+  "test_command": "PYTHONPATH=src python3 -m unittest tests.test_compiler",
+  "test_result": "Ran 11 tests, OK",
+  "findings": [
+    {
+      "case": "multi_hop_mandatory_closure",
+      "result": "pass",
+      "detail": "A->B->C all included, no duplicates; independent optional D omitted with reason budget at budget 2000"
+    },
+    {
+      "case": "shared_dependency",
+      "result": "pass",
+      "detail": "shared dep S rendered exactly once in context"
+    },
+    {
+      "case": "missing_dependency",
+      "result": "pass",
+      "detail": "ValidationError from check_task and compile_context; no pack produced"
+    },
+    {
+      "case": "self_cycle_and_long_cycle",
+      "result": "pass",
+      "detail": "A->A and A->B->C->A rejected; no infinite recursion"
+    },
+    {
+      "case": "acyclic_long_chain_1000",
+      "result": "pass",
+      "detail": "1000-item chain compiles, 1000 included, <10s, iterative closure"
+    },
+    {
+      "case": "quantity_limit",
+      "result": "pass",
+      "detail": "1001 items rejected by check_task"
+    },
+    {
+      "case": "optional_atomic_group",
+      "result": "pass",
+      "detail": "wide budget includes X+Y; tight budget (mandatory+260B) omits both X and Y with reason budget -- no dangling reference"
+    },
+    {
+      "case": "mandatory_before_optional",
+      "result": "pass",
+      "detail": "mandatory closure M1->M2 included before optional selection"
+    },
+    {
+      "case": "optional_invisible_dependency",
+      "result": "pass",
+      "detail": "optional item omitted with dependency_not_visible; hidden text absent from canonical pack"
+    },
+    {
+      "case": "repeat_determinism",
+      "result": "pass",
+      "detail": "identical pack and pack_sha256 on repeat compile"
+    },
+    {
+      "case": "shuffled_input_order",
+      "result": "pass",
+      "detail": "same context and receipt after shuffling items; snapshot_sha256 differs because canonical(task) preserves list order -- stable selection order, not identical pack hash"
+    }
+  ]
+}

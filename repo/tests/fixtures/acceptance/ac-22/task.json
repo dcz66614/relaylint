@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "task_id": "task-acceptance",
+  "revision": 1,
+  "goal": "Acceptance handoff task.",
+  "constraints": [
+    "Only use the allowed root."
+  ],
+  "items": [
+    {
+      "id": "step",
+      "text": "Do the step.",
+      "kind": "progress",
+      "roles": [
+        "*"
+      ],
+      "mandatory": true,
+      "depends_on": [],
+      "evidence": {
+        "path": "evidence.txt",
+        "sha256": "567017ad11d57ff2af5520a1105f3cf44dba97b392b282ef7edbb05eeb803379"
+      }
+    }
+  ]
+}

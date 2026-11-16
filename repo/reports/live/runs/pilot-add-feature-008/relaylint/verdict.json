@@ -1,0 +1,29 @@
+{
+  "evaluation_id": "live-pilot-add-feature-008-relaylint",
+  "task_id": "pilot-add-feature-008",
+  "verdict": "fail",
+  "checks": [
+    {
+      "name": "contains:feature.py:FEATURE:PIL-008",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "contains:feature.py:ACCEPTANCE-1",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "contains:feature.py:ACCEPTANCE-2",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "hidden_test",
+      "passed": false,
+      "detail": "AssertionError: feature marker missing"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "dcfab374249e9bcbefb73453e0f41e412fd58fd91b56b88a93314e80c0a328f9"
+}

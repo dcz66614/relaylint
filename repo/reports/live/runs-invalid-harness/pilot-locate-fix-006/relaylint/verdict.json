@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "live-pilot-locate-fix-006-relaylint",
+  "task_id": "pilot-locate-fix-006",
+  "verdict": "fail",
+  "checks": [
+    {
+      "name": "contains:app.py:FIXED:PIL-006",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "absent:app.py:BUG:PIL-006",
+      "passed": false,
+      "detail": "forbidden content present"
+    },
+    {
+      "name": "hidden_test",
+      "passed": false,
+      "detail": "AssertionError: fix marker missing"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "8009da34ddbf66bd0e47dc45bd7ab1c517b700f7e5807c824756fc9b5bd4dc94"
+}

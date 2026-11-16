@@ -1,0 +1,27 @@
+{
+  "required_files": [
+    {
+      "path": "result.txt",
+      "must_contain": [
+        "RESULT-OK:DEV-015"
+      ],
+      "must_not_contain": [
+        "RESULT-WRONG"
+      ]
+    }
+  ],
+  "task_id": "development-development-015",
+  "family": "development",
+  "stratum": "development",
+  "failure_family": "F07",
+  "root_cause": "path-dotdot-escape",
+  "repo": "synth-development-015",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

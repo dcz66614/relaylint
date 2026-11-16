@@ -1,0 +1,31 @@
+{
+  "documents": [
+    {
+      "document": "docs/PROJECT_PROPOSAL.docx",
+      "sha256": "1d9ef8f661f1d37229dc020d8abb98d2e7e3305b9597973c6f98dc6ff0ee3670",
+      "pages": 12,
+      "renderer": "canonical documents/render_docx.py",
+      "visual_review": "all original pages inspected at native image size; final changed pages inspected; unchanged final pages verified byte-identical PNGs",
+      "final_changed_pages": [
+        9
+      ],
+      "status": "PASS",
+      "pngs_excluded_from_delivery": true
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.docx",
+      "sha256": "6c60ecefc2139d6749d93813acc4a80b2fca9a3c058bcc08ca39ae4fb501c5a7",
+      "pages": 14,
+      "renderer": "canonical documents/render_docx.py",
+      "visual_review": "all original pages inspected at native image size; final changed pages inspected; unchanged final pages verified byte-identical PNGs",
+      "final_changed_pages": [
+        4,
+        8,
+        9
+      ],
+      "status": "PASS",
+      "pngs_excluded_from_delivery": true
+    }
+  ],
+  "scope": "Layout review, not validation of future product performance."
+}

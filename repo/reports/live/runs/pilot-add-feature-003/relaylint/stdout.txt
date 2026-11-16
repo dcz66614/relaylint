@@ -1,0 +1,1 @@
+I couldn’t determine the requested feature or root cause from the files in the workdir: `feature.py` is only a stub, and no acceptance criteria are present. I left the file unchanged rather than guess.

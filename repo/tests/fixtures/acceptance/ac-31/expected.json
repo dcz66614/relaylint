@@ -1,0 +1,6 @@
+{
+  "live_budget_usd": 0,
+  "provider_calls": 0,
+  "marker_leaked": false,
+  "note": "R1-09 half: zero budget, no real provider calls; R2-07 live-eval half stays future"
+}

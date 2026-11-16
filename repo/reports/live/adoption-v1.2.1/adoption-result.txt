@@ -1,0 +1,4 @@
+task_id: demo
+revision: 1
+snapshot_sha256: 25f83cb539664864f10d55bcdbd10a03043069f14ea312a9070217546a12f2f6
+resume_decision: Inspect the current patch before the next change.

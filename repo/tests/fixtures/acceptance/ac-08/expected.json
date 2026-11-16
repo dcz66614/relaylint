@@ -1,0 +1,7 @@
+{
+  "budget_B": "pass",
+  "budget_B_minus_1": "BudgetError",
+  "budget_0": "ValidationError",
+  "budget_negative": "ValidationError",
+  "prior_context_preserved": true
+}

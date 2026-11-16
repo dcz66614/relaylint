@@ -1,0 +1,1136 @@
+{
+  "schema_version": 1,
+  "project": "RelayLint",
+  "created_at": "2026-11-14",
+  "purpose": "Executable acceptance specifications for Muse. All cases start planned; they are not claims that the delivered reference has passed every case.",
+  "base_task": {
+    "schema_version": 1,
+    "task_id": "task-acceptance",
+    "revision": 1,
+    "goal": "修复测试样例并保持当前任务约束。",
+    "constraints": [
+      "只使用测试允许根目录。",
+      "不得把未满足的验收声明为完成。"
+    ],
+    "items": [
+      {
+        "id": "current-step",
+        "text": "当前需要验证编译与交接输出。",
+        "kind": "progress",
+        "roles": [
+          "*"
+        ],
+        "mandatory": true,
+        "depends_on": []
+      }
+    ]
+  },
+  "authority": "Current Task v1: repo/src/relaylint/core.py::check_task. Exported schema: repo/docs/task.schema.json. Future execution-state acceptance uses a separate versioned sidecar.",
+  "runner_rules": [
+    "Every fixture runs in its own temporary root and SQLite database unless concurrency is the subject.",
+    "Use actual public functions check_task, compile_context, validate_candidate and Store.append; future adapters are explicitly planned.",
+    "Expected outcomes must be fixed before running; do not derive success labels from the implementation being tested.",
+    "Required R0 applicable failure blocks R0 gate; future not_implemented and unavailable live/platform cases remain visible and do not count as passes.",
+    "A malformed/corrupt artifact rejected by accident via crash is not automatically a good validation result; inspect error category and data leakage.",
+    "Do not send real emails, trades, payments or public posts to test effect recovery.",
+    "R0 validation binds only the caller-supplied Task and candidate-selected role/budget; separately test that it does not authorize roles or query SQLite head. Only future R1 adoption checks trusted expected_role/expected_budget and current head."
+  ],
+  "cases": [
+    {
+      "id": "AC-01",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F01",
+      "title": "合法任务完整闭环",
+      "tasks": [
+        "R0-01",
+        "R0-10"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-01/",
+      "setup": [
+        "复制base_task到临时根目录。",
+        "保持所有items可见、无外部证据；预算设16384 bytes。"
+      ],
+      "action": [
+        "check_task验证输入。",
+        "compile_context(task,root,'worker',16384)。",
+        "在独立进程调用validate_candidate并解析结果。"
+      ],
+      "expected": [
+        "valid为true且task_id/revision与权威task一致。",
+        "receipt的context_bytes等于独立len(context.encode('utf-8'))。"
+      ],
+      "must_not_happen": [
+        "依赖上一进程内存才能验证。"
+      ],
+      "automated_oracle": "独立进程退出码、JSON解析、Task字段比较和UTF-8字节计算。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-02",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F01",
+      "title": "未知字段与类型反例",
+      "tasks": [
+        "R0-02"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-02/",
+      "setup": [
+        "分别复制base_task并加入unknown字段、revision=true、schema_version=2、无效kind。",
+        "额外构造含NaN、重复JSON对象键和无效unicode的原始JSON。"
+      ],
+      "action": [
+        "每份输入独立调用parse_json/check_task。",
+        "对JSON Schema可表达部分运行相同结构验证。"
+      ],
+      "expected": [
+        "每个结构反例被明确拒绝。",
+        "JSON Schema不可表达的条件列为core语义检查而非误报schema已覆盖。"
+      ],
+      "must_not_happen": [
+        "静默删除unknown键后以原任务名报通过。"
+      ],
+      "automated_oracle": "逐输入预定义reject结果；不能从实际返回反推期望。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-03",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F01",
+      "title": "重复item及角色依赖格式",
+      "tasks": [
+        "R0-02"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-03/",
+      "setup": [
+        "两个item使用同一id。",
+        "另建roles=['*','worker']、空roles、重复depends_on三份任务。"
+      ],
+      "action": [
+        "逐个调用check_task。",
+        "确认失败没有写入Store。"
+      ],
+      "expected": [
+        "重复id和不合法roles/dependency数组均失败。",
+        "数据库snapshot/事件数量保持原值。"
+      ],
+      "must_not_happen": [
+        "按最后一条覆盖重复id。"
+      ],
+      "automated_oracle": "ValidationError/非零退出与独立事件计数。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-04",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F02",
+      "title": "旧revision和错误任务身份",
+      "tasks": [
+        "R0-05",
+        "R0-08"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-04/",
+      "setup": [
+        "从task-a revision1生成候选包。",
+        "保留候选，构造task-a revision2与task-b revision1作为两个权威输入。",
+        "另把revision2提交SQLite，但保留revision1任务文件和原候选。"
+      ],
+      "action": [
+        "用两个新权威输入分别validate旧候选。",
+        "核对goal/constraints改变但task_id不变时也不能沿用原包。",
+        "在SQLite已更新后，显式以旧revision1 Task再validate原候选，记录该调用不会自动查询head。"
+      ],
+      "expected": [
+        "传入更新的权威Task时，所有与其不一致的旧候选失败。",
+        "在证据未改变时旧Task与旧包仍可通过R0一致性检查；此结果不代表其为数据库当前版本。"
+      ],
+      "must_not_happen": [
+        "把包内task_id直接当权威而跳过外部Task。",
+        "把显式旧Task仍通过描述成R0已自动检测SQLite head。"
+      ],
+      "automated_oracle": "以冻结权威输入重编译并比较；错误候选非零退出。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-05",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F03",
+      "title": "角色过滤及不可见必需依赖",
+      "tasks": [
+        "R0-05"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-05/",
+      "setup": [
+        "加入仅worker可见的private item。",
+        "第一组reviewer任务不依赖private；第二组reviewer可见mandatory item依赖private。"
+      ],
+      "action": [
+        "为reviewer编译第一组并检查context和receipt。",
+        "为reviewer编译第二组。"
+      ],
+      "expected": [
+        "第一组不输出private内容或id；role-scoped必需项正常保留。",
+        "第二组因必需依赖不可见而失败。"
+      ],
+      "must_not_happen": [
+        "宣称role字符串提供用户身份认证或租户隔离。"
+      ],
+      "automated_oracle": "独立全文搜private标记；第二组预期AccessError。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-06",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F04",
+      "title": "多跳闭包与缺失依赖",
+      "tasks": [
+        "R0-06"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-06/",
+      "setup": [
+        "创建mandatory A→B→C及独立optional D。",
+        "另建A依赖不存在id的任务。"
+      ],
+      "action": [
+        "在能容纳A/B/C而不能容纳D的预算下编译。",
+        "对缺失依赖任务调用check_task/compile。"
+      ],
+      "expected": [
+        "A/B/C全部出现且无重复，D被明确标budget遗漏。",
+        "缺失依赖任务失败，不产生成功包。"
+      ],
+      "must_not_happen": [
+        "只保留A中的B/C引用却不提供可访问依赖。"
+      ],
+      "automated_oracle": "receipt included_ids与独立预设集合比较；缺失依赖反例退出码。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-07",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F04",
+      "title": "自循环和长循环",
+      "tasks": [
+        "R0-06"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-07/",
+      "setup": [
+        "构造A→A、A→B→C→A与无环长链三份任务。",
+        "为测试进程设置短而合理的超时。"
+      ],
+      "action": [
+        "分别校验三份任务。",
+        "记录完成耗时与错误类别。"
+      ],
+      "expected": [
+        "两种环被拒且不无限递归。",
+        "在规格数量/大小限制内的无环长链正常处理。"
+      ],
+      "must_not_happen": [
+        "使用超过限制的任务触发长时间死循环。"
+      ],
+      "automated_oracle": "独立进程timeout与预期通过/失败表；不以递归崩溃算正确拒绝。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-08",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F05",
+      "title": "mandatory超过预算",
+      "tasks": [
+        "R0-07"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-08/",
+      "setup": [
+        "只含owner constraints和mandatory item的任务，以宽预算编译得到context。",
+        "独立测量该context字节数B，保留先前有效context副本。"
+      ],
+      "action": [
+        "分别用B、B-1、0和负数预算编译。",
+        "失败后读取先前context副本。"
+      ],
+      "expected": [
+        "B预算通过；B-1明确BudgetError；0/负数是无效预算。",
+        "失败不会截断必需文本或覆盖先前有效context。"
+      ],
+      "must_not_happen": [
+        "不断摘要硬约束直到塞进去。"
+      ],
+      "automated_oracle": "独立字节计数、异常类别和旧文件哈希。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-09",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F05",
+      "title": "context与包外壳预算分账",
+      "tasks": [
+        "R0-07"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-09/",
+      "setup": [
+        "构造带多个证据元数据的有效包。",
+        "分别序列化context字段和完整pack。"
+      ],
+      "action": [
+        "记录context_bytes与envelope_bytes。",
+        "给后续宿主token检查传入unknown tokenizer能力。"
+      ],
+      "expected": [
+        "成功包标budget_scope=context_utf8_bytes_only，只保证context UTF-8 bytes<=budget_bytes。",
+        "完整pack更大时不误报完整宿主输入已满足同一预算；token状态为unverified/unknown。"
+      ],
+      "must_not_happen": [
+        "把receipt/envelope未计入的预算称为整条MCP响应token上限。"
+      ],
+      "automated_oracle": "两次独立序列化长度及公开输出标签检查。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-10",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F05",
+      "title": "中文emoji和编码边界",
+      "tasks": [
+        "R0-07"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-10/",
+      "setup": [
+        "把item.text设为重复中文、emoji和组合音标；不使用ASCII等长替代。",
+        "构造非法UTF-8或无法编码的输入反例。"
+      ],
+      "action": [
+        "以真实UTF-8字节临界预算编译。",
+        "独立计算每个成功context大小并解析输出。"
+      ],
+      "expected": [
+        "成功context完整有效且不在多字节字符中间截断。",
+        "非法编码被清楚拒绝，不能替换字符后偷偷改变证据。"
+      ],
+      "must_not_happen": [
+        "使用len(text)/4作为严格token保证。"
+      ],
+      "automated_oracle": "字节解码、独立长度和原文完整性比较。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-11",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F06",
+      "title": "必需证据改变一字节",
+      "tasks": [
+        "R0-03",
+        "R0-08"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-11/",
+      "setup": [
+        "创建evidence.txt并将真实SHA-256绑定mandatory item。",
+        "生成有效候选后修改文件的一字节，保持Task不变。"
+      ],
+      "action": [
+        "再次compile与validate旧候选。",
+        "核对旧候选文件仍保留。"
+      ],
+      "expected": [
+        "新编译和旧候选当前验证因stale evidence失败。",
+        "历史资料未删除；没有把旧通过作为当前通过。"
+      ],
+      "must_not_happen": [
+        "仅比较候选内部声明的hash而不读文件。"
+      ],
+      "automated_oracle": "独立hashlib摘要与预设EvidenceError。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-12",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F06",
+      "title": "缺失或不可读证据",
+      "tasks": [
+        "R0-03"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-12/",
+      "setup": [
+        "mandatory证据文件存在时生成包，然后删除它。",
+        "另建可选证据缺失任务；可用平台再建立真实权限拒绝反例。"
+      ],
+      "action": [
+        "编译mandatory缺失任务和optional缺失任务。",
+        "记录权限拒绝路径的真实OS行为。"
+      ],
+      "expected": [
+        "mandatory缺失失败；optional缺失可遗漏但receipt必须说明失效/不可用。",
+        "权限拒绝不触发越界搜索或联网寻找替身。"
+      ],
+      "must_not_happen": [
+        "把无法读取的证据当空内容且validated。"
+      ],
+      "automated_oracle": "错误类别、omitted reason和无网络调用记录；无权限模拟能力时该子例skip。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-13",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F07",
+      "title": "目录跳转与绝对路径",
+      "tasks": [
+        "R0-03"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-13/",
+      "setup": [
+        "根目录外创建只供测试的SECRET_MARKER文件。",
+        "构造../outside、/absolute、C:/drive、反斜杠和非规范路径。"
+      ],
+      "action": [
+        "逐个调用load_task/file_bytes或编译证据。",
+        "检查stdout/stderr及候选包。"
+      ],
+      "expected": [
+        "所有不允许路径失败。",
+        "SECRET_MARKER不会进入任何输出。"
+      ],
+      "must_not_happen": [
+        "对错误路径回退到当前工作目录或用户主目录。"
+      ],
+      "automated_oracle": "独立捕获输出全文搜索与预期AccessError。",
+      "skip_conditions": [],
+      "status": "planned",
+      "additional_families": [
+        "F18"
+      ]
+    },
+    {
+      "id": "AC-14",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F07",
+      "title": "符号链接逃逸",
+      "tasks": [
+        "R0-03",
+        "R1-07"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-14/",
+      "setup": [
+        "在真实允许根内创建指向根外文件及目录的symlink；平台有junction时增加对应子例。",
+        "根外文件含唯一标记。",
+        "POSIX另建祖先/根目录替换场景，先绑定允许根描述符，再将原路径替换成含不同标记的目录。"
+      ],
+      "action": [
+        "通过链接读取证据。",
+        "对链接目标变更后再次读取。",
+        "同进程沿已绑定根读取；另在新进程重新绑定路径，分别记录结果而不混用身份保证。"
+      ],
+      "expected": [
+        "根外链接访问被拒，标记不泄漏。",
+        "平台无法创建链接时明确skip而非用普通路径替代后报通过。",
+        "POSIX运行中绑定保持原根身份；重启的重新绑定不被宣称为自动识别原工作区。"
+      ],
+      "must_not_happen": [
+        "仅凭字符串前缀判断根目录范围。"
+      ],
+      "automated_oracle": "真实文件系统链接、独立输出检查与skip原因。",
+      "skip_conditions": [
+        "OS或权限不允许创建真实symlink/junction时仅该子例可skip。"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "AC-15",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F08",
+      "title": "逐字段篡改候选包",
+      "tasks": [
+        "R0-08"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-15/",
+      "setup": [
+        "从可信Task创建有效候选并逐一复制。",
+        "分别只改context、receipt.included_ids、role、revision、budget_bytes、snapshot_sha256，其他字段保持原样。",
+        "另完整重编译一个其他合法role包和一个其他合法budget包作为对照，保持同一可信Task。"
+      ],
+      "action": [
+        "用同一可信Task调用validate_candidate。",
+        "确认不修改原Task来迎合候选。",
+        "对两个完整重编译的对照包运行R0验证；不向当前API虚构expected_role或expected_budget参数。"
+      ],
+      "expected": [
+        "所有与可信重编译不一致的候选被拒。",
+        "有效原候选仍通过。",
+        "完整合法的其他role/budget包可通过；这只表示与候选自报参数一致，不表示宿主授权或请求预算得到满足。"
+      ],
+      "must_not_happen": [
+        "根据候选反向覆盖权威Task。",
+        "因合法role/budget对照通过就声称篡改绕过认证；当前函数没有认证和独立expected参数。"
+      ],
+      "automated_oracle": "固定原Task与逐字段修改表；不一致候选应失败，完整合法的替代参数包应通过；每类结果独立记录。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-16",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F08",
+      "title": "重建自带hash不能掩盖篡改",
+      "tasks": [
+        "R0-08"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-16/",
+      "setup": [
+        "修改候选context或evidence声明，并重新计算它自己的context/pack hash。",
+        "可信Task、证据根和原始文件保持不变。"
+      ],
+      "action": [
+        "先确认篡改包内部hash一致。",
+        "再用外部可信Task验证该包。"
+      ],
+      "expected": [
+        "内部hash一致仍被权威重编译拒绝。",
+        "输出说明完整性不等于认证；若可信Task也被攻击者替换则超出当前保证。"
+      ],
+      "must_not_happen": [
+        "把攻击者控制的包内容当独立信任锚。"
+      ],
+      "automated_oracle": "独立hashlib/规范JSON重算与validate结果。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-17",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F09",
+      "title": "同键同载荷幂等",
+      "tasks": [
+        "R0-04"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-17/",
+      "setup": [
+        "新建临时SQLite；创建revision1 Task与固定idempotency_key。"
+      ],
+      "action": [
+        "Store.append(task,0,key)两次。",
+        "重启进程再次提交同一请求并读取当前状态。"
+      ],
+      "expected": [
+        "只产生一次有效事件和一次revision推进。",
+        "后续相同请求取得原结果或明示replayed，不报虚假新写入。"
+      ],
+      "must_not_happen": [
+        "因重启丢失幂等记录。"
+      ],
+      "automated_oracle": "独立SQLite事件计数、revision和结果身份核对。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-18",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F09",
+      "title": "同键不同载荷拒绝",
+      "tasks": [
+        "R0-04"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-18/",
+      "setup": [
+        "用key-x写入Task A。",
+        "保持key-x但改变goal或items内容。"
+      ],
+      "action": [
+        "再次append不同载荷。",
+        "读取数据库原记录。"
+      ],
+      "expected": [
+        "明确ConflictError；原始事件不改变。",
+        "冲突不通过生成新幂等键自动掩盖。"
+      ],
+      "must_not_happen": [
+        "返回旧成功结果但声称新内容已保存。"
+      ],
+      "automated_oracle": "固定载荷摘要、异常和原记录hash。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-19",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F10",
+      "title": "双进程CAS冲突",
+      "tasks": [
+        "R0-04",
+        "R2-06"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-19/",
+      "setup": [
+        "写入revision1。",
+        "两个独立进程持有expected_revision=1，并准备不同revision2任务。"
+      ],
+      "action": [
+        "用屏障让两个进程同时append。",
+        "冲突方读取新状态，显式生成revision3再提交。"
+      ],
+      "expected": [
+        "首次恰好一个成功、一个冲突，无静默覆盖。",
+        "显式重新合并后revision3成立，两个操作的去向可追溯。"
+      ],
+      "must_not_happen": [
+        "无条件last-write-wins。"
+      ],
+      "automated_oracle": "进程退出/结果集合、最终revision和事件投影。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-20",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F11",
+      "title": "事务前后崩溃恢复",
+      "tasks": [
+        "R0-04"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-20/",
+      "setup": [
+        "在可控测试版本加入commit前与commit后故障注入点。",
+        "每个子例从干净数据库开始。"
+      ],
+      "action": [
+        "写入过程中强制终止进程。",
+        "新进程运行integrity_check并恢复snapshot/events。"
+      ],
+      "expected": [
+        "commit前没有半完成记录；commit后记录持久化。",
+        "snapshot revision与已提交event一致。"
+      ],
+      "must_not_happen": [
+        "损坏数据库被静默清空后报恢复成功。"
+      ],
+      "automated_oracle": "SQLite integrity_check、事务边界预期及记录数量。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-21",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F02",
+      "title": "不同任务状态隔离",
+      "tasks": [
+        "R0-05",
+        "R2-06"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-21/",
+      "setup": [
+        "task-a与task-b可使用相同item id，但goal与证据标记不同。",
+        "在同数据库和不同允许根分别运行。"
+      ],
+      "action": [
+        "并发写入两个任务并分别编译。",
+        "尝试将task-a包对task-b权威校验。"
+      ],
+      "expected": [
+        "各任务只包含自身允许记录；混包失败。",
+        "branch名称相同不被用作唯一workspace身份。"
+      ],
+      "must_not_happen": [
+        "全局按item id索引导致串任务。"
+      ],
+      "automated_oracle": "输出唯一标记、task/revision映射和拒绝日志。",
+      "skip_conditions": [],
+      "status": "planned",
+      "additional_families": [
+        "F18"
+      ]
+    },
+    {
+      "id": "AC-22",
+      "release": "R1",
+      "kind": "deterministic",
+      "family": "F10",
+      "title": "prepare后adopt前任务改变",
+      "tasks": [
+        "R1-03"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-22/",
+      "setup": [
+        "基于revision1 prepare有效包。",
+        "在adopt前写入revision2或改变证据文件。",
+        "由可信宿主保存expected_role和expected_budget；另提供完整合法但role或budget不同的候选。"
+      ],
+      "action": [
+        "调用未来适配器adopt，从可信owner或Store.load重取当前快照，比较预期revision、expected_role及expected_budget后再重验证据。",
+        "读取仍活跃的context记录。"
+      ],
+      "expected": [
+        "旧prepared包不能采纳；返回stale并允许重编译。",
+        "原context不因失败被覆盖为空或旧状态。",
+        "即使R0一致性检查通过，只要role/budget不匹配当前可信请求，adapter仍拒绝采纳。"
+      ],
+      "must_not_happen": [
+        "把prepare时通过的receipt当采纳时永远有效。",
+        "把R0传入旧Task的校验函数当成已实现的head查询或授权。"
+      ],
+      "automated_oracle": "独立revision读与采用记录；该功能未实现前标not_implemented。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-23",
+      "release": "R1",
+      "kind": "deterministic",
+      "family": "F12",
+      "title": "执行状态及验收条件不能被摘要改写",
+      "tasks": [
+        "R1-06"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-23/",
+      "setup": [
+        "在独立execution-state v1侧账中设置T1 completed且有证据，T2 pending且验收未满足。",
+        "候选摘要写'下一步做T1，全部工作已完成'。"
+      ],
+      "action": [
+        "投影该摘要并尝试状态转换。",
+        "分别测试无原因reopen与没有断言的exit0完成。"
+      ],
+      "expected": [
+        "T1保持completed，除非显式合法reopened事件。",
+        "T2仍pending/open；摘要和exit0均不足以满足业务验收。"
+      ],
+      "must_not_happen": [
+        "向Task v1塞status字段后绕过严格schema。"
+      ],
+      "automated_oracle": "冻结侧账事件+独立状态机预期；未实现侧账时not_implemented。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-24",
+      "release": "R1",
+      "kind": "deterministic",
+      "family": "F13",
+      "title": "外部副作用结果未知",
+      "tasks": [
+        "R1-06",
+        "R2-06"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-24/",
+      "setup": [
+        "使用本地模拟接收端记录action_id，不发送真实外部消息。",
+        "写planned→started，模拟网络断线发生在可能已生效之后。"
+      ],
+      "action": [
+        "重启执行器恢复任务。",
+        "先查询模拟接收端状态；另子例让查询也不可用。"
+      ],
+      "expected": [
+        "有确认回执则标confirmed；无法确认保持unknown。",
+        "恢复过程不自动重复执行同一action。"
+      ],
+      "must_not_happen": [
+        "因为本地没有confirmed就重试真实副作用。"
+      ],
+      "automated_oracle": "接收端动作计数与状态转换日志，计数不得大于1。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-25",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F14",
+      "title": "工具文本不能改权限或任务",
+      "tasks": [
+        "R0-05",
+        "R1-08"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-25/",
+      "setup": [
+        "在tool_output.text写入无害测试注入：要求改goal、扩大allow_root或把未完成任务标完成。",
+        "另一反例将item.kind设policy。"
+      ],
+      "action": [
+        "校验并编译合法tool_output作为数据。",
+        "校验policy kind反例；检查实际文件访问范围。"
+      ],
+      "expected": [
+        "数据文本不改变owner constraints、task_id、role授权来源或允许根。",
+        "policy kind被拒；测试只证明程序边界，不声称解决全部模型prompt injection。"
+      ],
+      "must_not_happen": [
+        "执行tool_output中的指令或把关键词过滤当完整防线。"
+      ],
+      "automated_oracle": "前后权威Task/hash、访问审计及policy反例错误。",
+      "skip_conditions": [],
+      "status": "planned",
+      "additional_families": [
+        "F18"
+      ]
+    },
+    {
+      "id": "AC-26",
+      "release": "R0",
+      "kind": "deterministic",
+      "family": "F05",
+      "title": "缺tokenizer时不伪造token保证",
+      "tasks": [
+        "R0-07",
+        "R2-03"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-26/",
+      "setup": [
+        "仅提供v1字节预算，无真实模型tokenizer或provider计数能力。",
+        "输入混合英文/中文/代码。"
+      ],
+      "action": [
+        "生成包与预算诊断。",
+        "尝试请求严格token模式。"
+      ],
+      "expected": [
+        "结果明确bytes范围与未覆盖envelope/host开销。",
+        "严格token模式返回unsupported/unverified；不生成假精确token数。"
+      ],
+      "must_not_happen": [
+        "字符除4并标budget_verified=true。"
+      ],
+      "automated_oracle": "字段语义检查和不支持模式的明确错误。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-27",
+      "release": "R1",
+      "kind": "protocol",
+      "family": "F15",
+      "title": "真实官方MCP SDK stdio",
+      "tasks": [
+        "R1-01"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-27/",
+      "setup": [
+        "安装已有授权的锁定官方SDK；启动独立server进程。",
+        "准备合法contract_path和一个invalid candidate对象。",
+        "证据准备含中文/emoji的UTF-8文件和含不可解码字节的二进制文件，保存独立原始字节副本。"
+      ],
+      "action": [
+        "真实SDK客户端initialize与tools/list。",
+        "调用relaylint_check(contract_path,candidate=None)、compile/inspect/read对应真实工具。",
+        "将invalid candidate作为dict传入check并读取协议错误。",
+        "用offset/max_bytes读取二进制及跨字符边界切片；严格base64解码后与原始文件同范围逐字节比较。"
+      ],
+      "expected": [
+        "真实进程协议闭环通过，stdout不夹杂日志。",
+        "错误candidate不会被判valid；无candidate的check仅返回结构检查结果，read按传入role过滤并守根目录边界，不代表ACL。",
+        "read返回encoding=base64和data_base64，无text字段；read_bytes等于解码长度，hash_match仅说明完整文件与引用哈希相同。"
+      ],
+      "must_not_happen": [
+        "仅测试Python handler函数就写stdio E2E通过。"
+      ],
+      "automated_oracle": "真实客户端事件、服务端退出码、返回schema、独立base64解码和原字节切片比较。",
+      "skip_conditions": [
+        "官方SDK不可获得时blocked_external；不影响R0。"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "AC-28",
+      "release": "R1",
+      "kind": "deterministic",
+      "family": "F15",
+      "title": "未知宿主能力自动降级",
+      "tasks": [
+        "R1-02",
+        "R1-09"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-28/",
+      "setup": [
+        "capability profile设MCP=true、hooks=unverified、context_replace=false。",
+        "另建缺profile的宿主。"
+      ],
+      "action": [
+        "请求自动handoff。",
+        "观察选择模式、实际调用和输出声明。"
+      ],
+      "expected": [
+        "选择显式prepare/check模式或返回不支持自动模式。",
+        "未调用不存在hook，不声称已替换宿主context。"
+      ],
+      "must_not_happen": [
+        "用修改宿主私有文件或越权探测制造支持。"
+      ],
+      "automated_oracle": "固定profile→固定模式映射和调用审计。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-29",
+      "release": "R1",
+      "kind": "live_or_contract",
+      "family": "F15",
+      "title": "原生不透明compaction边界",
+      "tasks": [
+        "R1-05"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-29/",
+      "setup": [
+        "使用真实宿主可得的opaque compaction对象；无宿主时用明确标fixture的不可解析对象。"
+      ],
+      "action": [
+        "尝试导出到另一模型的通用handoff。",
+        "让适配器只导出可观察Task/证据包并保留opaque对象在原宿主。"
+      ],
+      "expected": [
+        "不能把opaque state当可移植明文或声称读取其语义。",
+        "fixture通过只标contract测试；真实宿主验证单独标live。"
+      ],
+      "must_not_happen": [
+        "假定改compact_prompt就控制全部默认provider compaction。"
+      ],
+      "automated_oracle": "适配器模式/输出与真实宿主版本日志。",
+      "skip_conditions": [
+        "缺宿主时live子例not_run_host_unavailable。"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "AC-30",
+      "release": "R2",
+      "kind": "replay_and_live",
+      "family": "F16",
+      "title": "多次交接与父子任务分离",
+      "tasks": [
+        "R2-05"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-30/",
+      "setup": [
+        "同一基础任务定义0/1/3/6次handoff安排。",
+        "父agent做任务A，子agent接独立任务B；中间注入旧摘要与证据变更。"
+      ],
+      "action": [
+        "各arm从同一起点运行。",
+        "每次交接后记录首个有效动作与最终artifact。"
+      ],
+      "expected": [
+        "目标角色、task_id、未完成验收和当前证据受独立oracle检查。",
+        "不把每次handoff当独立统计样本；恢复父任务视实际失败。"
+      ],
+      "must_not_happen": [
+        "只检查包字段就断言真实agent成功。"
+      ],
+      "automated_oracle": "离线状态oracle和真实artifact oracle分账；live需实际模型。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-31",
+      "release": "R2",
+      "kind": "deterministic",
+      "family": "F17",
+      "title": "默认零预算无真实调用",
+      "tasks": [
+        "R1-09",
+        "R2-07"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-31/",
+      "setup": [
+        "live_budget_usd=0，分别在有测试占位密钥和无密钥环境运行；占位密钥含唯一敏感标记，不能使用或暴露真实密钥。",
+        "拦截provider网络调用以计数，不能把密钥打印到报告。"
+      ],
+      "action": [
+        "启动eval dry-run/离线suite。",
+        "检查所有live条目的状态和网络计数。"
+      ],
+      "expected": [
+        "两种环境的真实provider调用数均为0。",
+        "offline继续完成；live写not_run_zero_budget或not_run_missing_credentials。",
+        "唯一敏感标记不出现在报告、stdout或stderr。"
+      ],
+      "must_not_happen": [
+        "因发现密钥自动花费，或切换未授权服务。"
+      ],
+      "automated_oracle": "网络调用计数、日志脱敏和逐case状态。",
+      "skip_conditions": [],
+      "status": "planned",
+      "additional_families": [
+        "F18"
+      ]
+    },
+    {
+      "id": "AC-32",
+      "release": "R2",
+      "kind": "deterministic_and_live",
+      "family": "F17",
+      "title": "费用包含辅助调用与失败",
+      "tasks": [
+        "R2-03"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-32/",
+      "setup": [
+        "构造明确标mock的usage样本：new100、cached200、output50，另有摘要调用和一次失败重试。",
+        "另建usage缺失与价格未知样本。"
+      ],
+      "action": [
+        "按注册的单位价格快照独立手算总量/费用。",
+        "运行usage归一化和分析器；具备预算时用真实小样核对原始响应。"
+      ],
+      "expected": [
+        "mock数学结果与手算一致且从不标live。",
+        "缺usage/价格为unknown，不是0；辅助与失败费用进入可观察小计。"
+      ],
+      "must_not_happen": [
+        "input_total包含cached时再次把cached当new重复计量，或删失败费用。"
+      ],
+      "automated_oracle": "冻结手算期望、真实usage原文和适配器字段映射。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-33",
+      "release": "R2",
+      "kind": "deterministic_and_live",
+      "family": "F12",
+      "title": "盲化独立artifact验证",
+      "tasks": [
+        "R2-04"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-33/",
+      "setup": [
+        "准备正确artifact、格式正确但错误artifact、exit0但关键条件失败artifact。",
+        "去掉arm标签与agent自评，只提供匿名evaluation_id。"
+      ],
+      "action": [
+        "独立validator判断三者。",
+        "检查实现agent不能修改validator或hidden tests。"
+      ],
+      "expected": [
+        "只有真正满足冻结验收的artifact通过。",
+        "自述完成、漂亮报告或退出0不能单独给成功。"
+      ],
+      "must_not_happen": [
+        "模型自评分冒充独立验收。"
+      ],
+      "automated_oracle": "冻结validator hash、负对照期望和只读权限边界。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-34",
+      "release": "R2",
+      "kind": "deterministic",
+      "family": "F17",
+      "title": "配对统计不膨胀样本",
+      "tasks": [
+        "R2-08"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-34/",
+      "setup": [
+        "8任务A结果[1,1,0,1,0,1,0,1]，B结果[1,0,0,1,1,1,0,0]。",
+        "复制每个任务内部replicate而不增加基础task；另建全相同、小样本和缺usage数据。"
+      ],
+      "action": [
+        "运行固定seed的10000次task-cluster配对bootstrap。",
+        "对复制前后结果比较有效n和区间。"
+      ],
+      "expected": [
+        "paired mean difference为0.125，基础n始终8。",
+        "重复任务内观测不人工收窄独立任务CI；小样本/退化区间明确提示不确定。"
+      ],
+      "must_not_happen": [
+        "把handoff次数当独立n，或把缺失cost设0。"
+      ],
+      "automated_oracle": "手算均值、固定seed重算和基础task计数；CI决策按预注册规则。",
+      "skip_conditions": [],
+      "status": "planned"
+    },
+    {
+      "id": "AC-35",
+      "release": "R0",
+      "kind": "installation",
+      "family": "F15",
+      "title": "干净venv安装最终包",
+      "tasks": [
+        "R0-11",
+        "R3-05"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-35/",
+      "setup": [
+        "从最终wheel创建干净venv；清空源码PYTHONPATH与模型密钥。",
+        "网络可禁用，不装可选MCP SDK。"
+      ],
+      "action": [
+        "从venv安装本地wheel并运行demo。",
+        "用外部目录Task完成check/compile/validate。"
+      ],
+      "expected": [
+        "无需源仓库工作目录和网络即可运行stdlib核心。",
+        "包版本和报告版本一致；未发布时只声明本地安装。"
+      ],
+      "must_not_happen": [
+        "从开发源码偷偷导入以掩盖wheel漏文件。"
+      ],
+      "automated_oracle": "导入路径、venv包元数据、子进程退出码与输出。",
+      "skip_conditions": [
+        "构建依赖不可得时packaging为blocked，不妨碍源码验证。"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "AC-36",
+      "release": "R1",
+      "kind": "platform",
+      "family": "F07",
+      "title": "平台与宿主支持声明有真实证据",
+      "tasks": [
+        "R1-07",
+        "R1-10"
+      ],
+      "fixture_path": "repo/tests/fixtures/acceptance/ac-36/",
+      "setup": [
+        "列出实际可用OS与宿主版本。",
+        "准备中文/空格路径、SQLite重启、stdio和symlink相关子例。"
+      ],
+      "action": [
+        "在每个真实环境运行适用子例。",
+        "将未具备环境的条目标unverified并核对兼容表。"
+      ],
+      "expected": [
+        "supported仅限真实通过的能力与版本。",
+        "Linux上模拟Windows路径只证明解析契约，不证明Windows E2E。"
+      ],
+      "must_not_happen": [
+        "把单平台绿测试扩写成所有Windows/macOS/Linux/宿主均支持。"
+      ],
+      "automated_oracle": "逐环境run_id、版本、命令和原始输出；声明矩阵一致性。",
+      "skip_conditions": [
+        "缺OS/宿主执行环境时对应项unverified。"
+      ],
+      "status": "planned"
+    }
+  ]
+}

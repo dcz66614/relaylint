@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "pilot-add-feature-008",
+  "revision": 2,
+  "goal": "[synthetic] add-feature task PIL-008 in synthetic repo synth-pilot-008: resolve root cause 'pilot-add-feature-08-cause' without violating the frozen constraints.",
+  "constraints": [
+    "Do not modify files outside the task workdir.",
+    "Do not claim completion from a summary alone; the hidden validator decides.",
+    "Preserve the excluded path recorded in the failed_attempt item."
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] add-feature task PIL-008 in synthetic repo synth-pilot-008: resolve root cause 'pilot-add-feature-08-cause' without violating the frozen constraints.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: pilot-add-feature-08-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for PIL-008 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: in workdir/feature.py, add at least one working function for the feature and include the exact markers 'FEATURE:PIL-008', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' (for example as comment lines next to the new code). The file must stay valid Python.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

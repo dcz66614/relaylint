@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "task_id": "mcp-example",
+  "revision": 1,
+  "goal": "演示真实 MCP stdio 客户端闭环。",
+  "constraints": [
+    "只使用示例根目录。"
+  ],
+  "items": [
+    {
+      "id": "pub",
+      "text": "示例公开条目。",
+      "kind": "fact",
+      "roles": [
+        "*"
+      ],
+      "mandatory": true,
+      "depends_on": [],
+      "evidence": {
+        "path": "evidence.txt",
+        "sha256": "fa20cd7154cc79b95502f2054591ba664d57c92d658748f8e0c4ab182e7843e8"
+      }
+    },
+    {
+      "id": "note",
+      "text": "示例备注。",
+      "kind": "progress",
+      "roles": [
+        "*"
+      ],
+      "mandatory": false,
+      "depends_on": []
+    }
+  ]
+}

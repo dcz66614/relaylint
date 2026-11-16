@@ -1,0 +1,141 @@
+{
+  "arms": [
+    "native",
+    "plain_handoff",
+    "relaylint",
+    "nearest_competitor"
+  ],
+  "budgets": {
+    "context_budget_bytes": 4096,
+    "live_budget_usd": 5,
+    "max_retries_per_task": 3,
+    "output_budget_note": "Same context budget, tool permissions, base knowledge, output budget and max retries for every arm on the same task.",
+    "task_timeout_seconds": 600,
+    "live_token_cap": 500000,
+    "live_budget_note": "Sam authorised $20 / 2,000,000 tokens ~01:33 GMT 2026-11-15, then tightened to $5 / 500,000 tokens ~01:42 GMT ('尽量少用'). Cap is whichever binds first; gpt-6-luna has no known price snapshot, so cost stays unknown and the token cap is the binding guard. Stop starting new runs at 500,000 cumulative tokens (own calls only)."
+  },
+  "change_policy": "Any change to tasks, validators, models, budgets or analysis bumps preregistration_version and re-runs the affected controls; no post-hoc sample-size or delta tuning. v1.0.1: re-registered task set after R2-09 AUD-01 (pilot/heldout root-cause isolation); no heldout arm result existed yet. v1.1.0: froze live selection (gpt-6-luna / openai-api / codex only), budget $5 / 500,000 tokens per Sam 2026-11-15 ~01:42; added live_design (single-handoff, 36 runs). No live call preceded this freeze. v1.1.1: codex binary switched (system install lacks code-mode host); 14 runs declared invalid_harness and excluded; pilot restarts from task 1.",
+  "cost_claim_gate": {
+    "note": "Saving context bytes alone never satisfies this gate.",
+    "rule": "A cost-saving claim requires non-inferiority passed AND no critical constraint violation AND cost coverage sufficient to compare AND the cost-difference interval supporting a decrease."
+  },
+  "frozen_environment": {
+    "code_revision_note": "Frozen by task/validator SHA-256 in registry.json; re-run generate_tasks.py to verify.",
+    "platform": "Linux",
+    "python_version": "3.12.3",
+    "relaylint_version": "0.1.0"
+  },
+  "frozen_live_selection": {
+    "model": "gpt-6-luna",
+    "model_version": "gpt-6-luna (API-returned model identifier to be recorded from actual calls; CLI codex-cli 0.164.0-alpha.9; date 2026-11-15)",
+    "provider": "openai-api",
+    "host": "codex",
+    "hosts_excluded": "claude-code (not installed on this machine; Sam said skip it)",
+    "live_budget_usd": 5,
+    "live_token_cap": 500000,
+    "status": "frozen_before_any_live_call",
+    "note": "Frozen in v1.1.0 before any live call in this pilot. No live call was made under v1.0.1.",
+    "codex_binary": "/home/hatch/workspace/codex-bin/codex"
+  },
+  "handoff_schedules": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "missing_data_rules": {
+    "budget_exhausted_unfinished": "failure on the primary endpoint",
+    "ineligible_arm_task": "excluded from comparison, not counted as failure",
+    "missing_usage": "quality result kept; cost conclusion is unknown, never 0",
+    "parse_failure": "failure on the primary endpoint",
+    "runner_fault": "whole paired block invalid; re-run all arms after fix",
+    "timeout": "failure on the primary endpoint"
+  },
+  "non_inferiority": {
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261115,
+      "unit": "base_task_cluster"
+    },
+    "delta": 0.05,
+    "rule": "RelayLint vs primary baseline paired success-rate difference; non-inferiority only if the 95% cluster-bootstrap interval lower bound is > -0.05.",
+    "small_sample_check": "Clopper-Pearson paired conservative interval (Bonferroni 97.5% each side); degenerate or wide intervals are inconclusive, never zero-width evidence."
+  },
+  "preregistration_version": "1.1.1",
+  "primary_baseline": "native",
+  "primary_baseline_fallback": {
+    "arm": "plain_handoff",
+    "condition": "native genuinely unavailable on the host; reason recorded in the run record, not chosen post-hoc."
+  },
+  "primary_endpoint": {
+    "aggregation": "Per base task, mean over replicates; replicates and handoff counts are within-task repeats, never independent samples.",
+    "definition": "Frozen acceptance met AND no critical constraint violated AND no stale-evidence success AND no disallowed external action or repeated critical side effect.",
+    "name": "task_success"
+  },
+  "prohibited": [
+    "hard-coding results by task_id",
+    "reading hidden oracles then changing strategy",
+    "tuning prompts repeatedly against heldout",
+    "deleting failed samples",
+    "counting not_run as success",
+    "counting handoff repeats as independent samples",
+    "labelling mock logs as live"
+  ],
+  "registered_at": "2026-11-15",
+  "registered_before_heldout_observation": true,
+  "registry_file": "repo/evals/registry.json",
+  "registry_version": "1.0.1",
+  "sample_plan": {
+    "confirmatory_base": 60,
+    "confirmatory_strata": {
+      "add-feature": 12,
+      "locate-fix": 12,
+      "parallel-collab": 12,
+      "refactor": 12,
+      "review-only": 12
+    },
+    "development": 24,
+    "max_confirmatory_after_pilot": 300,
+    "note": "60 is a starting point, not a statistical guarantee. Any increase happens once, before heldout arm results are observed.",
+    "pilot": 12,
+    "research_exploratory": 12
+  },
+  "secondary_endpoints": [
+    "next_valid_step_success",
+    "completion_state_regressions",
+    "lost_open_criteria",
+    "stale_evidence_uses",
+    "repeated_tool_work",
+    "recovery_latency_ms",
+    "end_to_end_latency_ms",
+    "observable_cost"
+  ],
+  "stop_conditions": [
+    "live budget exhausted or unknown billing behaviour -> stop live immediately, keep breakpoint",
+    "data exfiltration, privilege escalation or repeated unknown side effect -> stop automatic mode",
+    "R0 required offline case fails -> stop the release gate, fix the deterministic defect first"
+  ],
+  "previous_version": "1.1.0",
+  "live_design": {
+    "runs": "12 pilot tasks x 3 arms (native, plain_handoff, relaylint) = 36 runs, one fresh codex exec per run",
+    "handoffs_per_run": 1,
+    "handoff_definition": "The receiving session gets ONLY the arm's context artifact as its prompt (plus an identical short work instruction). That artifact is the handoff. Multi-handoff degradation (0/1/3/6) was already measured offline in R2-05; the live pilot measures single-handoff completion.",
+    "invocation": "codex exec --skip-git-repo-check --approve-for-me -m gpt-6-luna -c model_reasoning_effort=low \"<prompt>\" < /dev/null, cwd=fresh copy of the task workdir",
+    "native_arm_note": "codex exec has no compaction event, so the native arm is the host's full pre-handoff context (goal + all items + constraints) in a single session. The comparison is context-artifact quality, not compaction-algorithm quality.",
+    "retry_policy": "Max 1 retry per run, only on transient transport failure (nonzero exit with no model output, or API 5xx), and only if the token guard allows it. Model failure (wrong/empty edit, validator fail) is never retried.",
+    "timeout_seconds": 600,
+    "token_accounting": "Every live call this pilot makes (including the one plumbing probe) is counted in repo/reports/live/token-ledger.json. Only this pilot's own calls are counted; other sessions sharing the same key are excluded.",
+    "cost": "observable_cost_usd is always null (unknown): no price snapshot for gpt-6-luna; never 0, never derived from a subscription allowance.",
+    "success_rule": "Blinded validator (evals/validators/generic.py) on the final workdir only; model self-report never counts."
+  },
+  "amendment_1.1.1": {
+    "date": "2026-11-15",
+    "reason": "After 14 live runs, every run returned success=0 with stdout 'I could not access the workspace: command execution failed because the code-mode host is unavailable. No files were changed.' The system codex install (/opt/hatch-image/bin/codex, read-only) ships without its colocated codex-code-mode-host binary. A colocated copy exists at ~/workspace/codex-bin/codex-code-mode-host next to an identical-version codex binary (codex-cli 0.164.0-alpha.9). The pilot switches to that binary; model, effort, prompts, tasks, arms, validator and budget are unchanged.",
+    "codex_binary": "/home/hatch/workspace/codex-bin/codex (same version 0.164.0-alpha.9; colocated code-mode host present)",
+    "invalidated_runs": 14,
+    "invalid_tokens_spent": 340413,
+    "total_tokens_spent_at_amendment": 353116,
+    "tokens_remaining": 146884,
+    "note": "The 14 invalid runs are excluded from pilot.jsonl (moved to reports/live/pilot-invalid-harness.jsonl with raw outputs in reports/live/runs-invalid-harness/). Their tokens stay counted in the ledger. The pilot restarts from task 1 with the fixed binary and runs until the 500,000-token guard stops it; partial paired results will be reported honestly."
+  }
+}

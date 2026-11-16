@@ -1,0 +1,32 @@
+{
+  "status": "live_run_partial_guard_stopped",
+  "generated_at": "2026-11-15",
+  "preregistration": "v1.1.1",
+  "model": "gpt-6-luna",
+  "host": "codex",
+  "valid_runs": 6,
+  "valid_tasks_complete": 2,
+  "planned_runs": 36,
+  "per_arm_success": {
+    "native": "0/2",
+    "plain_handoff": "0/2",
+    "relaylint": "0/2"
+  },
+  "paired_mean_difference_relaylint_vs_native": 0.0,
+  "base_n": 2,
+  "bootstrap_95_ci": [
+    0.0,
+    0.0
+  ],
+  "conservative_interval": [
+    -0.841886116991581,
+    0.841886116991581
+  ],
+  "interpretation": "Degenerate: all six valid runs failed (0/2 per arm), zero discordant pairs. Bootstrap CI [0,0] is a zero-variance artifact; the conservative interval is [-0.84, 0.84]. Per preregistration section 10, degenerate/wide intervals are inconclusive. No non-inferiority and no comparative claim is supported.",
+  "total_tokens": 507746,
+  "token_cap": 500000,
+  "guard_overshoot_tokens": 7746,
+  "observable_cost_usd": null,
+  "cost_note": "unknown: no price snapshot for gpt-6-luna; never 0.",
+  "not_run_superseded": true
+}

@@ -1,0 +1,4 @@
+{
+  "reviewer_excludes_private": true,
+  "hidden_mandatory_dep_for_reviewer": "AccessError"
+}

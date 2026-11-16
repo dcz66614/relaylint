@@ -1,0 +1,180 @@
+{
+  "generated_at": "2026-11-15",
+  "seed": 20261115,
+  "loads": {
+    "L1_two_writers_same_revision": {
+      "winners": 1,
+      "conflicts": 1,
+      "head_revision": 1,
+      "no_lost_update": true
+    },
+    "L2_three_agents_different_tasks": {
+      "all_appended": true,
+      "head_revisions": {
+        "pilot-locate-fix-001": 1,
+        "pilot-refactor-002": 1,
+        "pilot-add-feature-003": 1
+      },
+      "task_isolation": true
+    },
+    "L3_one_task_multiwriter": {
+      "winners": 1,
+      "conflicts": 3,
+      "head_revision_after_race": 2,
+      "sequential_reappend": "appended",
+      "final_revision": 3
+    }
+  },
+  "crash_injection": {
+    "C1_after_prepare_before_adopt": {
+      "worker_killed": true,
+      "reopened": [
+        "c1"
+      ],
+      "criterion_state_after_recovery": "reopened",
+      "old_context_preserved": true
+    },
+    "C2_after_external_started": {
+      "worker_killed": true,
+      "effect_state": [
+        {
+          "action_id": "send-notify",
+          "state": "started",
+          "reentrant": false,
+          "idempotency_key": null,
+          "attempts": 1
+        }
+      ],
+      "effect_events": 2,
+      "replay_matches_current": true,
+      "auto_retried": false,
+      "unknown_handling": "effect left started/unknown; no automatic re-send; reconcile needs a receipt"
+    },
+    "C3_C4_commit_boundaries": {
+      "kill_before_commit": {
+        "worker_killed": true,
+        "integrity": "ok",
+        "head": "absent"
+      },
+      "kill_after_commit": {
+        "worker_killed": true,
+        "integrity": "ok",
+        "head_revision": 1
+      }
+    }
+  },
+  "event_log": [
+    {
+      "seq": 1,
+      "kind": "L1_two_writers_same_revision",
+      "outcomes": [
+        "appended",
+        "conflict"
+      ],
+      "exit_codes": [
+        0,
+        2
+      ]
+    },
+    {
+      "seq": 2,
+      "kind": "L2_three_agents_different_tasks",
+      "outcomes": [
+        "appended",
+        "appended",
+        "appended"
+      ]
+    },
+    {
+      "seq": 3,
+      "kind": "L3_one_task_multiwriter",
+      "outcomes": [
+        "appended",
+        "conflict",
+        "conflict",
+        "conflict"
+      ]
+    },
+    {
+      "seq": 4,
+      "kind": "C1_crash_after_prepare",
+      "worker_exit": -9,
+      "recovered": {
+        "task_id": "pilot-locate-fix-001",
+        "reopened": [
+          "c1"
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "kind": "C3_C4_commit_boundaries",
+      "kill_before_exit": -9,
+      "kill_after_exit": -9
+    }
+  ],
+  "recovery_script": {
+    "command": "python evals/recovery.py <store.db> <ledger.db>",
+    "exit_code": 0,
+    "result": {
+      "store": {
+        "path": "/tmp/concurrency-fw8tywsb/l3.db",
+        "integrity_check": "ok",
+        "tasks": [
+          {
+            "task_id": "pilot-locate-fix-001",
+            "revision": 3,
+            "snapshot_sha256": "c604af449c121a6a682440e37a9ebeb85b673a612ca8e046aa81216e1ad2b6de"
+          }
+        ],
+        "event_count": 3
+      },
+      "exactly_once_claim": false,
+      "note": "Local SQLite transactions guarantee at-most-one committed revision per CAS winner; external effects are at-least-once-unknown unless a receipt exists. No exactly-once claim is made.",
+      "ledger": {
+        "path": "/tmp/concurrency-fw8tywsb/c2.db",
+        "states": {
+          "pilot-locate-fix-001": {
+            "schema_version": 1,
+            "task_id": "pilot-locate-fix-001",
+            "revision": 1,
+            "task_digest": "00fd3891462e7ac1902125fef92d5dfbec0b0a74c6d12c6cbdc56d4c6178523f",
+            "criteria_revision": 1,
+            "owner": "owner",
+            "criteria": [
+              {
+                "criterion_id": "c1",
+                "description": "acceptance 1",
+                "evidence_scope": "workdir",
+                "authorization_origin": "owner",
+                "state": "pending",
+                "criteria_revision": 1
+              }
+            ],
+            "effects": [
+              {
+                "action_id": "send-notify",
+                "state": "started",
+                "reentrant": false,
+                "idempotency_key": null,
+                "attempts": 1
+              }
+            ]
+          }
+        },
+        "effects": [
+          {
+            "task_id": "pilot-locate-fix-001",
+            "action_id": "send-notify",
+            "state": "started",
+            "attempts": 1
+          }
+        ]
+      }
+    }
+  },
+  "guarantees": {
+    "local": "SQLite BEGIN IMMEDIATE + revision CAS: exactly one winner per revision; idempotent replay returns the stored result without a new event; integrity_check ok after kills.",
+    "external": "External effects are at-least-once-unknown without a receipt; unknown effects are never auto-retried. No exactly-once claim is made."
+  }
+}

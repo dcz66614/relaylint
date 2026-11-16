@@ -1,0 +1,29 @@
+version: 1
+mode: autonomous_local_delivery
+routine_questions: false
+default_language: zh-CN
+max_repair_attempts_per_failure: 3
+default_live_api_spend_usd: 0
+network_fallback: offline_and_record_unverified
+credentials_source: existing_authorized_environment_only
+allow_local_code_edits: true
+allow_local_test_execution: true
+allow_fixture_mutation: true
+allow_real_project_mutation: false
+allow_external_messages: false
+allow_public_release_without_existing_authorization: false
+allow_permission_bypass: false
+allow_auto_retry_unknown_external_effect: false
+on_blocked_dependency: continue_independent_tasks
+on_unknown_evidence: preserve_unknown
+on_mandatory_budget_overflow: keep_previous_context
+on_conflict: preserve_both_and_recompile
+status_values:
+  - planned
+  - implementing
+  - passed_local
+  - passed_live
+  - blocked_external
+  - blocked_local
+  - unverified
+  - skipped_not_needed

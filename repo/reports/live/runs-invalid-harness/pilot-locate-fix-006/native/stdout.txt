@@ -1,0 +1,1 @@
+I couldn’t inspect or edit the files because the command runner failed to start (`/opt/hatch-image/bin/codex-code-mode-host: No such file or directory`). No files were changed.

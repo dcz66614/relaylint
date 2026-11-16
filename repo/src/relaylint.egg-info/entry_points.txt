@@ -1,0 +1,2 @@
+[console_scripts]
+relaylint = relaylint.__main__:main

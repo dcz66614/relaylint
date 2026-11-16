@@ -1,0 +1,299 @@
+SUPERSEDED — historical test log (217 tests, R2 era, 2026-11-15). Do not use as current evidence.
+Current full-suite report: repo/reports/gate-unittest-v1.2.3.txt (FIX-R3).
+Previous report (FIX-R2 era): repo/reports/gate-unittest-v1.2.0.txt (223 tests, 1 skip).
+--- original log below (body unmodified) ---
+test_all_arms_share_contract_and_start (test_baselines.TestBaselines.test_all_arms_share_contract_and_start) ... ok
+test_competitors_recorded_not_run_never_zero (test_baselines.TestBaselines.test_competitors_recorded_not_run_never_zero) ... ok
+test_native_real_host_is_not_run_not_simulated (test_baselines.TestBaselines.test_native_real_host_is_not_run_not_simulated) ... ok
+test_plain_handoff_is_not_deliberately_weak (test_baselines.TestBaselines.test_plain_handoff_is_not_deliberately_weak) ... ok
+test_relaylint_arm_uses_real_compile (test_baselines.TestBaselines.test_relaylint_arm_uses_real_compile) ... ok
+test_budget_scope_and_envelope_accounting (test_budget.BudgetBoundaryTests.test_budget_scope_and_envelope_accounting) ... ok
+test_cjk_and_emoji_billed_per_utf8_byte_no_truncation (test_budget.BudgetBoundaryTests.test_cjk_and_emoji_billed_per_utf8_byte_no_truncation) ... ok
+test_empty_zero_negative_and_bool_budgets_invalid (test_budget.BudgetBoundaryTests.test_empty_zero_negative_and_bool_budgets_invalid) ... ok
+test_exact_budget_passes_one_byte_less_fails (test_budget.BudgetBoundaryTests.test_exact_budget_passes_one_byte_less_fails) ... ok
+test_mandatory_over_budget_keeps_prior_context (test_budget.BudgetBoundaryTests.test_mandatory_over_budget_keeps_prior_context) ... ok
+test_no_token_budget_capability (test_budget.BudgetBoundaryTests.test_no_token_budget_capability)
+v1 exposes no token counting: the pack carries no token field and ... ok
+test_optional_rows_billed_after_reserialization (test_budget.BudgetBoundaryTests.test_optional_rows_billed_after_reserialization)
+Headers, CONTRACT line, UNTRUSTED_ITEMS marker and separators are ... ok
+test_optional_selection_stops_at_budget (test_budget.BudgetBoundaryTests.test_optional_selection_stops_at_budget) ... ok
+test_receipt_bytes_equal_independent_utf8_count (test_budget.BudgetBoundaryTests.test_receipt_bytes_equal_independent_utf8_count) ... ok
+test_ac28_unverified_hooks_selects_explicit_prepare_check (test_capabilities.CapabilityTests.test_ac28_unverified_hooks_selects_explicit_prepare_check) ... ok
+test_all_five_profiles_load_and_are_explicit (test_capabilities.CapabilityTests.test_all_five_profiles_load_and_are_explicit) ... ok
+test_codex_observed_version_mismatch_is_recorded (test_capabilities.CapabilityTests.test_codex_observed_version_mismatch_is_recorded) ... ok
+test_declared_automatic_without_observed_evidence_is_rejected (test_capabilities.CapabilityTests.test_declared_automatic_without_observed_evidence_is_rejected) ... ok
+test_downgraded_or_missing_profile_never_enables_hooks (test_capabilities.CapabilityTests.test_downgraded_or_missing_profile_never_enables_hooks) ... ok
+test_missing_profile_is_explicit_only (test_capabilities.CapabilityTests.test_missing_profile_is_explicit_only) ... ok
+test_muse_identity_stays_unconfirmed (test_capabilities.CapabilityTests.test_muse_identity_stays_unconfirmed) ... ok
+test_no_profile_is_automatic_without_observed_evidence (test_capabilities.CapabilityTests.test_no_profile_is_automatic_without_observed_evidence) ... ok
+test_report_matches_profiles_on_disk (test_capabilities.CapabilityTests.test_report_matches_profiles_on_disk) ... ok
+test_config_snippet_is_array_args_and_absolute_paths (test_claude_contract.ClaudeContractTests.test_config_snippet_is_array_args_and_absolute_paths) ... ok
+test_handoff_always_uses_fresh_head (test_claude_contract.ClaudeContractTests.test_handoff_always_uses_fresh_head) ... ok
+test_handoff_delegates_to_explicit_adapter (test_claude_contract.ClaudeContractTests.test_handoff_delegates_to_explicit_adapter) ... ok
+test_hook_status_is_unverified_and_events_are_no_ops (test_claude_contract.ClaudeContractTests.test_hook_status_is_unverified_and_events_are_no_ops) ... ok
+test_no_claude_binary_on_this_machine (test_claude_contract.ClaudeContractTests.test_no_claude_binary_on_this_machine) ... ok
+test_profile_mode_is_explicit (test_claude_contract.ClaudeContractTests.test_profile_mode_is_explicit) ... ok
+test_runbook_lists_reproduction_steps (test_claude_contract.ClaudeContractTests.test_runbook_lists_reproduction_steps) ... ok
+test_budget_too_small_fails (test_cli.CliTests.test_budget_too_small_fails) ... ok
+test_check_compile_validate_loop_across_processes (test_cli.CliTests.test_check_compile_validate_loop_across_processes) ... ok
+test_commit_via_cli_and_idempotent_replay (test_cli.CliTests.test_commit_via_cli_and_idempotent_replay) ... ok
+test_demo_command (test_cli.CliTests.test_demo_command) ... ok
+test_errors_do_not_leak_outside_root_content (test_cli.CliTests.test_errors_do_not_leak_outside_root_content) ... ok
+test_help_lists_all_commands_and_flags (test_cli.CliTests.test_help_lists_all_commands_and_flags) ... ok
+test_malformed_task_fails_with_machine_readable_error (test_cli.CliTests.test_malformed_task_fails_with_machine_readable_error) ... ok
+test_missing_args_and_unknown_command_fail (test_cli.CliTests.test_missing_args_and_unknown_command_fail) ... ok
+test_serve_without_mcp_sdk_fails_cleanly (test_cli.CliTests.test_serve_without_mcp_sdk_fails_cleanly) ... ok
+test_stale_evidence_fails_validate (test_cli.CliTests.test_stale_evidence_fails_validate) ... ok
+test_stdout_is_only_specified_data (test_cli.CliTests.test_stdout_is_only_specified_data) ... ok
+test_ac29_opaque_state_is_never_exported_or_parsed (test_codex_contract.CodexContractTests.test_ac29_opaque_state_is_never_exported_or_parsed) ... ok
+test_codex_binary_version_matches_profile_observation (test_codex_contract.CodexContractTests.test_codex_binary_version_matches_profile_observation) ... ok
+test_config_snippet_cli_and_toml_agree (test_codex_contract.CodexContractTests.test_config_snippet_cli_and_toml_agree) ... ok
+test_handoff_fails_explainably_on_undersized_budget (test_codex_contract.CodexContractTests.test_handoff_fails_explainably_on_undersized_budget) ... ok
+test_hook_events_never_write_or_drop (test_codex_contract.CodexContractTests.test_hook_events_never_write_or_drop) ... ok
+test_hook_status_model_request_hooks_are_diagnostic_only (test_codex_contract.CodexContractTests.test_hook_status_model_request_hooks_are_diagnostic_only) ... ok
+test_profile_mode_is_explicit (test_codex_contract.CodexContractTests.test_profile_mode_is_explicit) ... ok
+test_runbook_lists_reproduction_steps (test_codex_contract.CodexContractTests.test_runbook_lists_reproduction_steps) ... ok
+test_acyclic_long_chain_ok (test_compiler.CompilerTests.test_acyclic_long_chain_ok) ... ok
+test_mandatory_closure_before_optional (test_compiler.CompilerTests.test_mandatory_closure_before_optional) ... ok
+test_missing_dependency_fails_without_pack (test_compiler.CompilerTests.test_missing_dependency_fails_without_pack) ... ok
+test_multi_hop_mandatory_closure_complete (test_compiler.CompilerTests.test_multi_hop_mandatory_closure_complete) ... ok
+test_optional_group_is_atomic (test_compiler.CompilerTests.test_optional_group_is_atomic) ... ok
+test_optional_invisible_dependency_omitted_not_failed (test_compiler.CompilerTests.test_optional_invisible_dependency_omitted_not_failed) ... ok
+test_quantity_limit (test_compiler.CompilerTests.test_quantity_limit) ... ok
+test_repeat_compile_identical (test_compiler.CompilerTests.test_repeat_compile_identical) ... ok
+test_self_cycle_and_long_cycle_rejected (test_compiler.CompilerTests.test_self_cycle_and_long_cycle_rejected) ... ok
+test_shared_dependency_included_once (test_compiler.CompilerTests.test_shared_dependency_included_once) ... ok
+test_shuffled_input_order_same_selection_and_context (test_compiler.CompilerTests.test_shuffled_input_order_same_selection_and_context) ... ok
+test_loads_and_crash_recovery (test_concurrency.TestConcurrency.test_loads_and_crash_recovery) ... ok
+test_binary_and_partial_utf8_reads_preserve_exact_bytes (test_core.CoreTests.test_binary_and_partial_utf8_reads_preserve_exact_bytes) ... ok
+test_bounded_evidence_read_and_role (test_core.CoreTests.test_bounded_evidence_read_and_role) ... ok
+test_claim_without_evidence_never_becomes_verified (test_core.CoreTests.test_claim_without_evidence_never_becomes_verified) ... ok
+test_concurrent_cas_has_one_winner (test_core.CoreTests.test_concurrent_cas_has_one_winner) ... ok
+test_database_snapshot_corruption_detected (test_core.CoreTests.test_database_snapshot_corruption_detected) ... ok
+test_deep_dependency_chain_uses_no_recursion (test_core.CoreTests.test_deep_dependency_chain_uses_no_recursion) ... ok
+test_determinism (test_core.CoreTests.test_determinism) ... ok
+test_duplicate_ids_unknown_dependency_and_cycle (test_core.CoreTests.test_duplicate_ids_unknown_dependency_and_cycle) ... ok
+test_exact_budget_and_one_byte_under (test_core.CoreTests.test_exact_budget_and_one_byte_under) ... ok
+test_json_duplicate_keys_and_nonfinite (test_core.CoreTests.test_json_duplicate_keys_and_nonfinite) ... ok
+test_json_excessive_integer_fails_as_validation_error (test_core.CoreTests.test_json_excessive_integer_fails_as_validation_error) ... ok
+test_mandatory_transitive_and_private_filter (test_core.CoreTests.test_mandatory_transitive_and_private_filter) ... ok
+test_nonregular_file_rejected_without_blocking (test_core.CoreTests.test_nonregular_file_rejected_without_blocking) ... ok
+test_optional_private_dependency_omitted (test_core.CoreTests.test_optional_private_dependency_omitted) ... ok
+test_path_escape_rejected (test_core.CoreTests.test_path_escape_rejected) ... ok
+test_real_mcp_stdio_round_trip (test_core.CoreTests.test_real_mcp_stdio_round_trip) ... /home/hatch/workspace/relaylint/mcp-venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+ok
+test_required_private_dependency_blocks (test_core.CoreTests.test_required_private_dependency_blocks) ... ok
+test_root_and_ancestor_replacement_cannot_escape (test_core.CoreTests.test_root_and_ancestor_replacement_cannot_escape) ... ok
+test_snapshot_change_and_file_change_invalidate_pack (test_core.CoreTests.test_snapshot_change_and_file_change_invalidate_pack) ... ok
+test_source_text_not_structural_policy (test_core.CoreTests.test_source_text_not_structural_policy) ... ok
+test_sqlite_cas_idempotency_and_integrity (test_core.CoreTests.test_sqlite_cas_idempotency_and_integrity) ... ok
+test_stale_optional_evidence_is_omitted (test_core.CoreTests.test_stale_optional_evidence_is_omitted) ... ok
+test_stale_required_evidence_blocks (test_core.CoreTests.test_stale_required_evidence_blocks) ... ok
+test_strict_types (test_core.CoreTests.test_strict_types) ... ok
+test_symlink_and_directory_escape_rejected (test_core.CoreTests.test_symlink_and_directory_escape_rejected) ... ok
+test_tampering_even_with_recomputed_hash_rejected (test_core.CoreTests.test_tampering_even_with_recomputed_hash_rejected) ... ok
+test_transaction_failure_rolls_back_event_and_snapshot (test_core.CoreTests.test_transaction_failure_rolls_back_event_and_snapshot) ... ok
+test_unknown_fields_rejected_at_all_levels (test_core.CoreTests.test_unknown_fields_rejected_at_all_levels) ... ok
+test_utf8_budget_is_bytes (test_core.CoreTests.test_utf8_budget_is_bytes) ... ok
+test_cleared_environment_demo_and_cli_loop (test_degraded_modes.DegradedModeTests.test_cleared_environment_demo_and_cli_loop) ... ok
+test_host_unavailable_falls_back_to_explicit_handoff (test_degraded_modes.DegradedModeTests.test_host_unavailable_falls_back_to_explicit_handoff) ... ok
+test_missing_sdk_serve_fails_cleanly (test_degraded_modes.DegradedModeTests.test_missing_sdk_serve_fails_cleanly) ... ok
+test_offline_path_makes_no_socket_calls (test_degraded_modes.DegradedModeTests.test_offline_path_makes_no_socket_calls) ... ok
+test_placeholder_key_never_leaks_into_outputs (test_degraded_modes.DegradedModeTests.test_placeholder_key_never_leaks_into_outputs) ... ok
+test_readonly_output_fails_with_machine_readable_error (test_degraded_modes.DegradedModeTests.test_readonly_output_fails_with_machine_readable_error) ... ok
+test_same_failure_is_retried_at_most_three_times_with_variation (test_degraded_modes.DegradedModeTests.test_same_failure_is_retried_at_most_three_times_with_variation) ... ok
+test_zero_budget_compile_is_rejected_without_any_model_call (test_degraded_modes.DegradedModeTests.test_zero_budget_compile_is_rejected_without_any_model_call) ... ok
+test_blinding_map_covers_all_tasks (test_eval_oracles.TestEvalOracles.test_blinding_map_covers_all_tasks) ... ok
+test_correct_artifact_passes (test_eval_oracles.TestEvalOracles.test_correct_artifact_passes) ... ok
+test_exit0_log_and_forged_summary_cannot_pass (test_eval_oracles.TestEvalOracles.test_exit0_log_and_forged_summary_cannot_pass) ... ok
+test_tampered_hidden_test_is_invalid_validator (test_eval_oracles.TestEvalOracles.test_tampered_hidden_test_is_invalid_validator) ... ok
+test_validator_signature_has_no_strategy_or_self_score (test_eval_oracles.TestEvalOracles.test_validator_signature_has_no_strategy_or_self_score) ... ok
+test_wrong_content_correct_format_fails (test_eval_oracles.TestEvalOracles.test_wrong_content_correct_format_fails) ... ok
+test_counts_and_families (test_eval_registry.TestEvalRegistry.test_counts_and_families) ... ok
+test_family_isolation_no_near_duplicate_goals (test_eval_registry.TestEvalRegistry.test_family_isolation_no_near_duplicate_goals) ... ok
+test_hashes_match_files_and_tasks_valid (test_eval_registry.TestEvalRegistry.test_hashes_match_files_and_tasks_valid) ... ok
+test_preregistration_frozen_fields (test_eval_registry.TestEvalRegistry.test_preregistration_frozen_fields) ... ok
+test_binary_slice_base64_matches_raw_bytes (test_evidence.EvidenceBoundaryTests.test_binary_slice_base64_matches_raw_bytes) ... ok
+test_byte_offset_slices_through_multibyte_chars (test_evidence.EvidenceBoundaryTests.test_byte_offset_slices_through_multibyte_chars) ... ok
+test_disallowed_paths_rejected (test_evidence.EvidenceBoundaryTests.test_disallowed_paths_rejected) ... ok
+test_legal_relative_paths (test_evidence.EvidenceBoundaryTests.test_legal_relative_paths) ... ok
+test_load_task_rejects_non_utf8_contract (test_evidence.EvidenceBoundaryTests.test_load_task_rejects_non_utf8_contract) ... ok
+test_missing_mandatory_evidence_fails_optional_is_omitted (test_evidence.EvidenceBoundaryTests.test_missing_mandatory_evidence_fails_optional_is_omitted) ... ok
+test_nonregular_file_rejected_without_blocking (test_evidence.EvidenceBoundaryTests.test_nonregular_file_rejected_without_blocking) ... ok
+test_one_changed_byte_invalidates (test_evidence.EvidenceBoundaryTests.test_one_changed_byte_invalidates) ... ok
+test_oversized_evidence_rejected (test_evidence.EvidenceBoundaryTests.test_oversized_evidence_rejected) ... ok
+test_pinned_root_survives_path_replacement (test_evidence.EvidenceBoundaryTests.test_pinned_root_survives_path_replacement) ... ok
+test_resolver_rereads_real_file_not_pack_hash (test_evidence.EvidenceBoundaryTests.test_resolver_rereads_real_file_not_pack_hash) ... ok
+test_symlink_escape_rejected_and_marker_never_leaks (test_evidence.EvidenceBoundaryTests.test_symlink_escape_rejected_and_marker_never_leaks) ... ok
+test_task_json_and_context_checked_as_utf8 (test_evidence.EvidenceBoundaryTests.test_task_json_and_context_checked_as_utf8) ... ok
+test_unreadable_evidence (test_evidence.EvidenceBoundaryTests.test_unreadable_evidence) ... skipped 'running as root: chmod 000 does not block reads, permission boundary cannot be exercised here'
+test_utf8_and_binary_evidence_hash_over_raw_bytes (test_evidence.EvidenceBoundaryTests.test_utf8_and_binary_evidence_hash_over_raw_bytes) ... ok
+test_ac23_summary_cannot_complete_and_exit_zero_is_not_enough (test_execution_state.ExecutionStateTests.test_ac23_summary_cannot_complete_and_exit_zero_is_not_enough) ... ok
+test_ac24_unknown_effect_never_auto_retries (test_execution_state.ExecutionStateTests.test_ac24_unknown_effect_never_auto_retries) ... ok
+test_completion_requires_verifiable_record_not_just_exit_zero (test_execution_state.ExecutionStateTests.test_completion_requires_verifiable_record_not_just_exit_zero) ... ok
+test_crash_recovery_reopens_running_never_completes_or_resets (test_execution_state.ExecutionStateTests.test_crash_recovery_reopens_running_never_completes_or_resets) ... ok
+test_effect_confirmation_requires_receipt (test_execution_state.ExecutionStateTests.test_effect_confirmation_requires_receipt) ... ok
+test_illegal_transitions_are_rejected (test_execution_state.ExecutionStateTests.test_illegal_transitions_are_rejected) ... ok
+test_initial_state_is_pending_and_task_v1_unchanged (test_execution_state.ExecutionStateTests.test_initial_state_is_pending_and_task_v1_unchanged) ... ok
+test_open_criterion_disappearing_cannot_be_completed (test_execution_state.ExecutionStateTests.test_open_criterion_disappearing_cannot_be_completed) ... ok
+test_projection_is_budgeted_in_utf8_bytes (test_execution_state.ExecutionStateTests.test_projection_is_budgeted_in_utf8_bytes) ... ok
+test_reentrant_idempotent_effect_may_be_replanned_not_re_executed (test_execution_state.ExecutionStateTests.test_reentrant_idempotent_effect_may_be_replanned_not_re_executed) ... ok
+test_snapshot_matches_schema (test_execution_state.ExecutionStateTests.test_snapshot_matches_schema) ... ok
+test_transitions_and_replay (test_execution_state.ExecutionStateTests.test_transitions_and_replay) ... ok
+test_happy_path_prepare_validate_adopt (test_explicit_handoff.ExplicitHandoffTests.test_happy_path_prepare_validate_adopt) ... ok
+test_legal_pack_for_wrong_role_or_budget_is_rejected (test_explicit_handoff.ExplicitHandoffTests.test_legal_pack_for_wrong_role_or_budget_is_rejected) ... ok
+test_owner_supplied_prepare_cannot_adopt_without_store_head (test_explicit_handoff.ExplicitHandoffTests.test_owner_supplied_prepare_cannot_adopt_without_store_head) ... ok
+test_prepare_for_mcp_returns_pack_without_claiming_adoption (test_explicit_handoff.ExplicitHandoffTests.test_prepare_for_mcp_returns_pack_without_claiming_adoption) ... ok
+test_race_evidence_change_between_prepare_and_adopt (test_explicit_handoff.ExplicitHandoffTests.test_race_evidence_change_between_prepare_and_adopt) ... ok
+test_race_revision_change_between_prepare_and_adopt (test_explicit_handoff.ExplicitHandoffTests.test_race_revision_change_between_prepare_and_adopt) ... ok
+test_two_independent_processes_happy_path (test_explicit_handoff.ExplicitHandoffTests.test_two_independent_processes_happy_path) ... ok
+test_two_independent_processes_race_is_stale (test_explicit_handoff.ExplicitHandoffTests.test_two_independent_processes_race_is_stale) ... ok
+test_mcp_compiled_pack_flows_through_adapter (test_explicit_handoff.McpExplicitHandoffTests.test_mcp_compiled_pack_flows_through_adapter) ... /home/hatch/workspace/relaylint/mcp-venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+ok
+test_export_json_keeps_unknown_fields_instead_of_dropping (test_import_export.ImportExportTests.test_export_json_keeps_unknown_fields_instead_of_dropping) ... ok
+test_jsonl_injection_and_unknown_fields_are_reported_not_dropped (test_import_export.ImportExportTests.test_jsonl_injection_and_unknown_fields_are_reported_not_dropped) ... ok
+test_jsonl_round_trip_preserves_identity_constraints_sources (test_import_export.ImportExportTests.test_jsonl_round_trip_preserves_identity_constraints_sources) ... ok
+test_markdown_injection_stays_data_and_policy_kind_rejected (test_import_export.ImportExportTests.test_markdown_injection_stays_data_and_policy_kind_rejected) ... ok
+test_markdown_round_trip_preserves_identity_constraints_sources (test_import_export.ImportExportTests.test_markdown_round_trip_preserves_identity_constraints_sources) ... ok
+test_markdown_unmapped_lines_are_reported (test_import_export.ImportExportTests.test_markdown_unmapped_lines_are_reported) ... ok
+test_missing_goal_is_partial_import_not_a_task (test_import_export.ImportExportTests.test_missing_goal_is_partial_import_not_a_task) ... ok
+test_clean_venv_install_and_external_task (test_install.InstallTests.test_clean_venv_install_and_external_task) ... ok
+test_wheel_metadata_and_entry_point (test_install.InstallTests.test_wheel_metadata_and_entry_point) ... ok
+test_cancellation_does_not_corrupt_session (test_mcp_stdio.McpStdioTests.test_cancellation_does_not_corrupt_session) ... /home/hatch/workspace/relaylint/mcp-venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+ok
+test_check_compile_inspect_read_round_trip (test_mcp_stdio.McpStdioTests.test_check_compile_inspect_read_round_trip) ... /home/hatch/workspace/relaylint/mcp-venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+ok
+test_initialize_and_list_tools (test_mcp_stdio.McpStdioTests.test_initialize_and_list_tools) ... /home/hatch/workspace/relaylint/mcp-venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type ListToolsRequest
+ok
+test_invalid_candidate_and_missing_resource_are_protocol_errors (test_mcp_stdio.McpStdioTests.test_invalid_candidate_and_missing_resource_are_protocol_errors) ... /home/hatch/workspace/relaylint/mcp-venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Tool 'relaylint_nope' not listed, no validation will be performed
+ok
+test_oversized_compile_return_and_large_read (test_mcp_stdio.McpStdioTests.test_oversized_compile_return_and_large_read) ... /home/hatch/workspace/relaylint/mcp-venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+ok
+test_read_binary_and_mid_utf8_slice_is_base64_exact (test_mcp_stdio.McpStdioTests.test_read_binary_and_mid_utf8_slice_is_base64_exact) ... /home/hatch/workspace/relaylint/mcp-venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+ok
+test_read_role_filtering_and_root_boundary (test_mcp_stdio.McpStdioTests.test_read_role_filtering_and_root_boundary) ... /home/hatch/workspace/relaylint/mcp-venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+ok
+test_stdout_is_pure_jsonrpc (test_mcp_stdio.McpStdioTests.test_stdout_is_pure_jsonrpc)
+Raw-process probe: every stdout line must parse as JSON-RPC. ... ok
+test_crlf_evidence_is_byte_significant (test_path_portability.LinuxPathTests.test_crlf_evidence_is_byte_significant) ... ok
+test_mcp_stdio_in_spaced_cjk_root (test_path_portability.LinuxPathTests.test_mcp_stdio_in_spaced_cjk_root) ... /home/hatch/workspace/relaylint/mcp-venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+ok
+test_spaced_cjk_root_compile_and_validate (test_path_portability.LinuxPathTests.test_spaced_cjk_root_compile_and_validate) ... ok
+test_sqlite_restart_in_spaced_cjk_root (test_path_portability.LinuxPathTests.test_sqlite_restart_in_spaced_cjk_root) ... ok
+test_venv_install_and_demo_in_spaced_cjk_path (test_path_portability.LinuxPathTests.test_venv_install_and_demo_in_spaced_cjk_path) ... ok
+test_canonical_relative_paths_allowed_including_cjk_and_spaces (test_path_portability.PurePathContractTests.test_canonical_relative_paths_allowed_including_cjk_and_spaces) ... ok
+test_casefold_is_filesystem_property_not_evidence_identity (test_path_portability.PurePathContractTests.test_casefold_is_filesystem_property_not_evidence_identity) ... ok
+test_dot_dotdot_empty_and_absolute_rejected (test_path_portability.PurePathContractTests.test_dot_dotdot_empty_and_absolute_rejected) ... ok
+test_windows_drive_and_backslash_paths_rejected (test_path_portability.PurePathContractTests.test_windows_drive_and_backslash_paths_rejected) ... ok
+test_aggregation_is_per_task_chain_not_per_handoff (test_replay.TestReplay.test_aggregation_is_per_task_chain_not_per_handoff) ... ok
+test_plain_summary_is_the_preregistered_negative_example (test_replay.TestReplay.test_plain_summary_is_the_preregistered_negative_example)
+Plain loses failed_attempt at 3 handoffs -> simulated agent repeats ... ok
+test_relaylint_mandatory_items_survive_6_handoffs (test_replay.TestReplay.test_relaylint_mandatory_items_survive_6_handoffs) ... ok
+test_no_future_fields_in_frozen_v1 (test_schema.SchemaContractTests.test_no_future_fields_in_frozen_v1) ... ok
+test_raw_json_parse_level_counterexamples (test_schema.SchemaContractTests.test_raw_json_parse_level_counterexamples)
+Duplicate keys, NaN and lone surrogates: rejected by parse_json/check_task. ... ok
+test_semantic_counterexamples_core_only (test_schema.SchemaContractTests.test_semantic_counterexamples_core_only)
+JSON Schema cannot express these; core must reject, schema may pass. ... ok
+test_strict_integer_gap (test_schema.SchemaContractTests.test_strict_integer_gap)
+JSON Schema 'integer' accepts 1.0; core requires type(x) is int. ... ok
+test_structural_counterexamples_rejected_by_both (test_schema.SchemaContractTests.test_structural_counterexamples_rejected_by_both)
+Cases expressible in JSON Schema: schema and core must agree (reject). ... ok
+test_valid_task_passes_both (test_schema.SchemaContractTests.test_valid_task_passes_both) ... ok
+test_ac34_base_n_stays_8_when_replicates_duplicated (test_statistics.TestStatistics.test_ac34_base_n_stays_8_when_replicates_duplicated)
+Duplicating within-task replicates must not narrow the CI or ... ok
+test_ac34_paired_mean_difference_is_0_125 (test_statistics.TestStatistics.test_ac34_paired_mean_difference_is_0_125) ... ok
+test_bootstrap_fixed_seed_reproducible (test_statistics.TestStatistics.test_bootstrap_fixed_seed_reproducible) ... ok
+test_conservative_interval_bounds_and_edges (test_statistics.TestStatistics.test_conservative_interval_bounds_and_edges) ... ok
+test_missing_cost_excluded_never_zero (test_statistics.TestStatistics.test_missing_cost_excluded_never_zero) ... ok
+test_no_live_data_gives_no_evidence (test_statistics.TestStatistics.test_no_live_data_gives_no_evidence) ... ok
+test_non_inferiority_gate (test_statistics.TestStatistics.test_non_inferiority_gate) ... ok
+test_corrupt_snapshot_detected_on_load (test_store.StoreTransactionTests.test_corrupt_snapshot_detected_on_load) ... ok
+test_expected_revision_mismatch_is_conflict (test_store.StoreTransactionTests.test_expected_revision_mismatch_is_conflict) ... ok
+test_integrity_check_after_race_and_replay (test_store.StoreTransactionTests.test_integrity_check_after_race_and_replay) ... ok
+test_post_commit_kill_does_not_lose_event (test_store.StoreTransactionTests.test_post_commit_kill_does_not_lose_event)
+Process killed with SIGKILL after a successful append: the ... ok
+test_pre_commit_fault_rolls_back (test_store.StoreTransactionTests.test_pre_commit_fault_rolls_back)
+Fault injection BEFORE commit (trigger aborts the tasks upsert): ... ok
+test_restart_persists_snapshot_and_event (test_store.StoreTransactionTests.test_restart_persists_snapshot_and_event) ... ok
+test_same_key_different_payload_conflicts_and_preserves_original (test_store.StoreTransactionTests.test_same_key_different_payload_conflicts_and_preserves_original) ... ok
+test_same_key_same_payload_no_new_event (test_store.StoreTransactionTests.test_same_key_same_payload_no_new_event) ... ok
+test_two_process_cas_race_one_winner (test_store.StoreTransactionTests.test_two_process_cas_race_one_winner) ... ok
+test_changing_authoritative_task_invalidates_old_pack (test_task_scope.TaskScopeTests.test_changing_authoritative_task_invalidates_old_pack) ... ok
+test_old_task_file_is_not_compared_with_sqlite_head (test_task_scope.TaskScopeTests.test_old_task_file_is_not_compared_with_sqlite_head)
+R0 has no automatic head connection: after revision 2 is committed, ... ok
+test_required_invisible_dependency_fails (test_task_scope.TaskScopeTests.test_required_invisible_dependency_fails) ... ok
+test_role_filtering_reviewer_and_worker (test_task_scope.TaskScopeTests.test_role_filtering_reviewer_and_worker) ... ok
+test_roles_are_host_supplied_not_authenticated (test_task_scope.TaskScopeTests.test_roles_are_host_supplied_not_authenticated)
+Any caller-chosen identifier string is accepted as a role; the ... ok
+test_same_item_id_different_tasks_do_not_cross (test_task_scope.TaskScopeTests.test_same_item_id_different_tasks_do_not_cross) ... ok
+test_tool_output_text_cannot_change_task_or_permissions (test_task_scope.TaskScopeTests.test_tool_output_text_cannot_change_task_or_permissions)
+AC-25: hostile text inside a tool_output item is data. It cannot ... ok
+test_ac32_hand_computed_total (test_usage_accounting.TestUsageAccounting.test_ac32_hand_computed_total)
+AC-32: main 2.2 + auxiliary 0.6 + failed retry 1.0 = 3.8, labelled mock. ... ok
+test_cache_write_and_openai_style_keys (test_usage_accounting.TestUsageAccounting.test_cache_write_and_openai_style_keys) ... ok
+test_cached_not_double_counted (test_usage_accounting.TestUsageAccounting.test_cached_not_double_counted) ... ok
+test_missing_price_is_unknown_not_zero (test_usage_accounting.TestUsageAccounting.test_missing_price_is_unknown_not_zero) ... ok
+test_missing_usage_is_unknown_not_zero (test_usage_accounting.TestUsageAccounting.test_missing_usage_is_unknown_not_zero) ... ok
+test_redaction_and_subscription_quota (test_usage_accounting.TestUsageAccounting.test_redaction_and_subscription_quota) ... ok
+test_sizes_keep_bytes_and_tokens_separate (test_usage_accounting.TestUsageAccounting.test_sizes_keep_bytes_and_tokens_separate) ... ok
+test_zero_usage_is_real_zero (test_usage_accounting.TestUsageAccounting.test_zero_usage_is_real_zero) ... ok
+test_body_or_evidence_tamper_with_recomputed_hash_still_rejected (test_validate.ValidateTests.test_body_or_evidence_tamper_with_recomputed_hash_still_rejected) ... ok
+test_changed_authoritative_task_or_evidence_invalidates_pack (test_validate.ValidateTests.test_changed_authoritative_task_or_evidence_invalidates_pack) ... ok
+test_hash_is_integrity_not_authentication (test_validate.ValidateTests.test_hash_is_integrity_not_authentication)
+A pack compiled from an attacker-controlled Task validates against ... ok
+test_non_dict_and_missing_fields_rejected (test_validate.ValidateTests.test_non_dict_and_missing_fields_rejected) ... ok
+test_other_legal_role_or_budget_pack_passes_r0_consistency (test_validate.ValidateTests.test_other_legal_role_or_budget_pack_passes_r0_consistency)
+Boundary control: R0 validate_candidate binds only the candidate's ... ok
+test_single_field_tampering_rejected (test_validate.ValidateTests.test_single_field_tampering_rejected) ... ok
+test_valid_pack_passes (test_validate.ValidateTests.test_valid_pack_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 217 tests in 42.561s
+
+OK (skipped=1)
+L1={'winners': 1, 'conflicts': 1, 'head_revision': 1, 'no_lost_update': True} L2={'all_appended': True, 'head_revisions': {'pilot-locate-fix-001': 1, 'pilot-refactor-002': 1, 'pilot-add-feature-003': 1}, 'task_isolation': True} L3 winners=1 conflicts=3 final_rev=3
+chains=12 summary={'relaylint_pass_at_0_handoffs': '12/12', 'relaylint_pass_at_1_handoffs': '12/12', 'relaylint_pass_at_3_handoffs': '12/12', 'relaylint_pass_at_6_handoffs': '12/12', 'plain_handoff_pass_at_0_handoffs': '12/12', 'plain_handoff_pass_at_1_handoffs': '12/12', 'plain_handoff_pass_at_3_handoffs': '0/12', 'plain_handoff_pass_at_6_handoffs': '0/12'}
+no_evidence: 0 live results; analysis.json + quality-cost.csv (header only) written

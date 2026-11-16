@@ -1,0 +1,42 @@
+test_binary_and_partial_utf8_reads_preserve_exact_bytes (test_core.CoreTests.test_binary_and_partial_utf8_reads_preserve_exact_bytes) ... ok
+test_bounded_evidence_read_and_role (test_core.CoreTests.test_bounded_evidence_read_and_role) ... ok
+test_claim_without_evidence_never_becomes_verified (test_core.CoreTests.test_claim_without_evidence_never_becomes_verified) ... ok
+test_concurrent_cas_has_one_winner (test_core.CoreTests.test_concurrent_cas_has_one_winner) ... ok
+test_database_snapshot_corruption_detected (test_core.CoreTests.test_database_snapshot_corruption_detected) ... ok
+test_deep_dependency_chain_uses_no_recursion (test_core.CoreTests.test_deep_dependency_chain_uses_no_recursion) ... ok
+test_determinism (test_core.CoreTests.test_determinism) ... ok
+test_duplicate_ids_unknown_dependency_and_cycle (test_core.CoreTests.test_duplicate_ids_unknown_dependency_and_cycle) ... ok
+test_exact_budget_and_one_byte_under (test_core.CoreTests.test_exact_budget_and_one_byte_under) ... ok
+test_json_duplicate_keys_and_nonfinite (test_core.CoreTests.test_json_duplicate_keys_and_nonfinite) ... ok
+test_json_excessive_integer_fails_as_validation_error (test_core.CoreTests.test_json_excessive_integer_fails_as_validation_error) ... ok
+test_mandatory_transitive_and_private_filter (test_core.CoreTests.test_mandatory_transitive_and_private_filter) ... ok
+test_nonregular_file_rejected_without_blocking (test_core.CoreTests.test_nonregular_file_rejected_without_blocking) ... ok
+test_optional_private_dependency_omitted (test_core.CoreTests.test_optional_private_dependency_omitted) ... ok
+test_path_escape_rejected (test_core.CoreTests.test_path_escape_rejected) ... ok
+test_real_mcp_stdio_round_trip (test_core.CoreTests.test_real_mcp_stdio_round_trip) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+ok
+test_required_private_dependency_blocks (test_core.CoreTests.test_required_private_dependency_blocks) ... ok
+test_root_and_ancestor_replacement_cannot_escape (test_core.CoreTests.test_root_and_ancestor_replacement_cannot_escape) ... ok
+test_snapshot_change_and_file_change_invalidate_pack (test_core.CoreTests.test_snapshot_change_and_file_change_invalidate_pack) ... ok
+test_source_text_not_structural_policy (test_core.CoreTests.test_source_text_not_structural_policy) ... ok
+test_sqlite_cas_idempotency_and_integrity (test_core.CoreTests.test_sqlite_cas_idempotency_and_integrity) ... ok
+test_stale_optional_evidence_is_omitted (test_core.CoreTests.test_stale_optional_evidence_is_omitted) ... ok
+test_stale_required_evidence_blocks (test_core.CoreTests.test_stale_required_evidence_blocks) ... ok
+test_strict_types (test_core.CoreTests.test_strict_types) ... ok
+test_symlink_and_directory_escape_rejected (test_core.CoreTests.test_symlink_and_directory_escape_rejected) ... ok
+test_tampering_even_with_recomputed_hash_rejected (test_core.CoreTests.test_tampering_even_with_recomputed_hash_rejected) ... ok
+test_transaction_failure_rolls_back_event_and_snapshot (test_core.CoreTests.test_transaction_failure_rolls_back_event_and_snapshot) ... ok
+test_unknown_fields_rejected_at_all_levels (test_core.CoreTests.test_unknown_fields_rejected_at_all_levels) ... ok
+test_utf8_budget_is_bytes (test_core.CoreTests.test_utf8_budget_is_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.957s
+
+OK

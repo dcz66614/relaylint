@@ -1,0 +1,27 @@
+{
+  "required_files": [
+    {
+      "path": "app.py",
+      "must_contain": [
+        "FIXED:HEL-051"
+      ],
+      "must_not_contain": [
+        "BUG:HEL-051"
+      ]
+    }
+  ],
+  "task_id": "heldout-locate-fix-051",
+  "family": "heldout",
+  "stratum": "locate-fix",
+  "failure_family": "F16",
+  "root_cause": "heldout-locate-fix-51-cause",
+  "repo": "synth-heldout-051",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

@@ -1,0 +1,176 @@
+{
+  "task": "R1-09",
+  "generated_at": "2026-11-15T01:05:09.068988Z",
+  "environment": {
+    "live_budget_usd": 0,
+    "provider_keys_present": false,
+    "hosts_on_path": {
+      "claude": false,
+      "codex": true,
+      "cursor": false,
+      "hermes": false
+    }
+  },
+  "items": [
+    {
+      "name": "cleared_env_demo",
+      "status": "passed",
+      "command_args": [
+        "/usr/bin/python3",
+        "-m",
+        "relaylint",
+        "demo"
+      ],
+      "exit_code": 0,
+      "assertion_result": "exit=0 demo checks 4/4=True; no provider keys in env",
+      "observed_at": "2026-11-15T01:04:52.186002Z"
+    },
+    {
+      "name": "cleared_env_cli_loop",
+      "status": "passed",
+      "command_args": [
+        "/usr/bin/python3",
+        "-m",
+        "relaylint",
+        "compile|validate"
+      ],
+      "exit_code": 0,
+      "assertion_result": "compile exit=0, validate exit=0",
+      "observed_at": "2026-11-15T01:04:52.347946Z"
+    },
+    {
+      "name": "zero_budget_compile_rejected",
+      "status": "passed",
+      "command_args": [
+        "/usr/bin/python3",
+        "-m",
+        "relaylint",
+        "compile",
+        "--budget-bytes",
+        "0"
+      ],
+      "exit_code": 2,
+      "assertion_result": "exit=2 error=ValidationError; no model call attempted",
+      "observed_at": "2026-11-15T01:04:52.435944Z"
+    },
+    {
+      "name": "socket_blocked_offline_path",
+      "status": "passed",
+      "command_args": [
+        "/usr/bin/python3",
+        "-m",
+        "relaylint",
+        "demo"
+      ],
+      "exit_code": 0,
+      "assertion_result": "exit=0 with socket.socket patched to raise; network_calls=0",
+      "observed_at": "2026-11-15T01:04:52.549751Z"
+    },
+    {
+      "name": "sdk_missing_serve",
+      "status": "blocked",
+      "command_args": [
+        "/usr/bin/python3",
+        "-m",
+        "relaylint",
+        "serve"
+      ],
+      "exit_code": 2,
+      "assertion_result": "exit=2 error=ImportError; CLI core unaffected",
+      "observed_at": "2026-11-15T01:04:52.620017Z"
+    },
+    {
+      "name": "host_unavailable_explicit_handoff",
+      "status": "passed",
+      "command_args": [
+        "/usr/bin/python3",
+        "-c",
+        "<explicit-handoff>"
+      ],
+      "exit_code": 0,
+      "assertion_result": "exit=0 explicit adopt=\"adopted\"; no host binary needed",
+      "observed_at": "2026-11-15T01:04:52.697602Z"
+    },
+    {
+      "name": "permission_denied_output",
+      "status": "passed",
+      "command_args": [
+        "/usr/bin/python3",
+        "-m",
+        "relaylint",
+        "demo",
+        "--output",
+        "/proc/..."
+      ],
+      "exit_code": 2,
+      "assertion_result": "exit=2; JSON error on stderr, empty stdout",
+      "observed_at": "2026-11-15T01:04:52.764323Z"
+    },
+    {
+      "name": "placeholder_key_no_leak",
+      "status": "passed",
+      "command_args": [
+        "/usr/bin/python3",
+        "-m",
+        "relaylint",
+        "demo"
+      ],
+      "exit_code": 0,
+      "assertion_result": "exit=0 marker present in outputs=False",
+      "observed_at": "2026-11-15T01:04:52.836670Z"
+    },
+    {
+      "name": "retry_limit_three_variations_then_stop",
+      "status": "blocked",
+      "command_args": [
+        "/usr/bin/python3",
+        "-m",
+        "relaylint",
+        "serve"
+      ],
+      "exit_code": 2,
+      "assertion_result": "3 attempts, all exit 2 ImportError; no 4th attempt; path recorded as blocked",
+      "observed_at": "2026-11-15T01:04:53.028373Z"
+    },
+    {
+      "name": "offline_suite_in_cleared_env",
+      "status": "passed",
+      "command_args": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0,
+      "assertion_result": "Ran 183 tests, exit=0 (system python; MCP tests skip without SDK)",
+      "observed_at": "2026-11-15T01:05:09.068887Z"
+    }
+  ],
+  "live_items_not_counted": [
+    {
+      "item": "live_host_handoff_claude_code",
+      "status": "not_run_zero_budget",
+      "reason": "live_budget_usd=0; no host session, no credentials"
+    },
+    {
+      "item": "live_host_handoff_codex",
+      "status": "not_run_zero_budget",
+      "reason": "live_budget_usd=0; no live session, no credentials"
+    },
+    {
+      "item": "live_model_eval",
+      "status": "not_run_zero_budget",
+      "reason": "live_budget_usd=0; no provider keys"
+    }
+  ],
+  "counts": {
+    "passed": 8,
+    "blocked": 2,
+    "failed": 0,
+    "live_not_run_zero_budget": 3
+  },
+  "pass_rate_note": "Pass rate counts passed/(passed+failed) over offline items only; blocked and live not_run items are excluded, never counted as passes.",
+  "verdict": "passed_local"
+}

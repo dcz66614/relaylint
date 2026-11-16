@@ -1,0 +1,24 @@
+{
+  "demo": "offline synthetic fixture; no LLM quality or token-savings measurement",
+  "checks": {
+    "valid_pack": true,
+    "tamper_rejected": true,
+    "undersized_budget_rejected": true,
+    "stale_evidence_rejected": true
+  },
+  "event": {
+    "event_id": 1,
+    "task_id": "demo",
+    "revision": 1,
+    "snapshot_sha256": "25f83cb539664864f10d55bcdbd10a03043069f14ea312a9070217546a12f2f6"
+  },
+  "context_bytes": 838,
+  "budget_bytes": 1400,
+  "budget_scope": "context_utf8_bytes_only",
+  "omitted": [
+    {
+      "id": "verbose-log",
+      "reason": "budget"
+    }
+  ]
+}

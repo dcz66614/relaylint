@@ -1,0 +1,1 @@
+I couldn’t access the workspace: the command runner failed to start because `/opt/hatch-image/bin/codex-code-mode-host` is missing. No files were changed.

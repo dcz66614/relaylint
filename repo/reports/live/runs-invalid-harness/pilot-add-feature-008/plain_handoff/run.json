@@ -1,0 +1,22 @@
+{
+  "run_id": "live-pilot-add-feature-008-plain_handoff",
+  "task_id": "pilot-add-feature-008",
+  "task_family": "pilot",
+  "arm": "plain_handoff",
+  "status": "completed",
+  "result": {
+    "success": 0,
+    "observable_cost_usd": null,
+    "latency_ms": 22462,
+    "tokens_used": 27256,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "fail"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs/pilot-add-feature-008/plain_handoff",
+  "model": "gpt-6-luna",
+  "started_at": "2026-11-15T01:45:37.710881Z",
+  "finished_at": "2026-11-15T01:46:00.173194Z"
+}

@@ -1,0 +1,6 @@
+{
+  "old_pack_vs_rev2": "reject",
+  "old_pack_vs_task_b": "reject",
+  "old_pack_vs_goal_changed": "reject",
+  "old_pack_vs_old_task_after_head_rev2": "pass (R0 has no auto head comparison)"
+}

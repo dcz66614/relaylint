@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "live-pilot-locate-fix-011-native",
+  "task_id": "pilot-locate-fix-011",
+  "verdict": "fail",
+  "checks": [
+    {
+      "name": "contains:app.py:FIXED:PIL-011",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "absent:app.py:BUG:PIL-011",
+      "passed": false,
+      "detail": "forbidden content present"
+    },
+    {
+      "name": "hidden_test",
+      "passed": false,
+      "detail": "AssertionError: fix marker missing"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "d076a15f2cb457e675ae863d85ca9fd37529e9dca73c3b09d50c4696044e067f"
+}

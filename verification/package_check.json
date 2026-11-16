@@ -1,0 +1,12 @@
+{
+  "json_parse": "PASS",
+  "python_syntax": "PASS",
+  "task_dag": "PASS",
+  "source_ids_unique": true,
+  "reference_source_hashes": "PASS",
+  "excluded_raw_third_party_text": true,
+  "excluded_qa_images_and_pdfs": true,
+  "tasks": 38,
+  "sources": 104,
+  "note": "Package integrity and syntax; not a live host or model-performance test."
+}

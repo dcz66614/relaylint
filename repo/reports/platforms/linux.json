@@ -1,0 +1,56 @@
+{
+  "task": "R1-07",
+  "platform": "linux",
+  "status": "passed_local",
+  "environment": {
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "sqlite": "3.45.1",
+    "mcp_sdk_python": "/home/hatch/workspace/relaylint/mcp-venv/bin/python"
+  },
+  "wheel": {
+    "file": "relaylint-0.1.0-py3-none-any.whl",
+    "sha256": "00e2516f115e26b4f011ed92162968a6c0be53bcb01ba4f12d210ea1c793e2c5"
+  },
+  "checks": [
+    {
+      "name": "rebuild_wheel",
+      "command_args": [
+        "/usr/bin/python3",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-build-isolation",
+        "-w",
+        "dist",
+        "."
+      ],
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "exit=0 wheel=relaylint-0.1.0-py3-none-any.whl sha256=00e2516f115e26b4...",
+      "status": "pass",
+      "observed_at": "2026-11-15T01:02:07.876813Z"
+    },
+    {
+      "name": "linux_path_portability_suite",
+      "command_args": [
+        "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+        "-m",
+        "unittest",
+        "tests.test_path_portability",
+        "-v"
+      ],
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "Ran 9 tests, exit=0; stdout tail: OK",
+      "status": "pass",
+      "observed_at": "2026-11-15T01:02:15.584577Z"
+    }
+  ],
+  "counts": {
+    "ran": 9,
+    "passed": 9
+  },
+  "generated_at": "2026-11-15T01:02:16.486345Z"
+}

@@ -1,0 +1,28 @@
+{
+  "task": "R0-04",
+  "generated_by": "tests/test_store.py cross-process runs, 2026-11-15",
+  "test_command": "PYTHONPATH=src python3 -m unittest tests.test_store",
+  "test_result": "Ran 9 tests, OK",
+  "restart_persistence": {
+    "append_exit": 0,
+    "replay_same_event_id": true,
+    "events_after_replay": 1
+  },
+  "cas_race": {
+    "observed": "two subprocesses, barrier-synchronised, expected_revision=1: exactly one success, one ConflictError; loser re-read head and appended revision 3",
+    "events_after_race": 2
+  },
+  "idempotency": {
+    "same_key_same_payload_events": 1,
+    "same_key_different_payload": "ConflictError, original event unchanged"
+  },
+  "crash_recovery": {
+    "pre_commit_trigger_abort": "no half event, snapshot intact, events=1",
+    "post_commit_sigkill": "event durable, load revision=1, integrity_check=ok"
+  },
+  "integrity_check": {
+    "integrity_check": [
+      "ok"
+    ]
+  }
+}

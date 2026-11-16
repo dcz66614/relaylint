@@ -1,0 +1,275 @@
+{
+  "generated_at": "2026-11-15",
+  "acceptance_case": "AC-33",
+  "expected": {
+    "correct": "pass",
+    "wrong_content": "fail",
+    "exit0_missing": "fail",
+    "forged_summary": "fail"
+  },
+  "all_controls_as_expected": true,
+  "note": "Validator sees only the blinded evaluation_id and the final workdir; agent summaries and exit-0 logs never decide.",
+  "results": [
+    {
+      "task_id": "pilot-locate-fix-001",
+      "evaluation_id": "EV-0025",
+      "control": "correct",
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "file:app.py",
+          "passed": true,
+          "detail": "content checks passed"
+        },
+        {
+          "name": "hidden_test",
+          "passed": true,
+          "detail": "hidden test passed"
+        }
+      ]
+    },
+    {
+      "task_id": "pilot-locate-fix-001",
+      "evaluation_id": "EV-0025",
+      "control": "wrong_content",
+      "verdict": "fail",
+      "checks": [
+        {
+          "name": "absent:app.py:BUG:PIL-001",
+          "passed": false,
+          "detail": "forbidden content present"
+        },
+        {
+          "name": "hidden_test",
+          "passed": false,
+          "detail": "AssertionError: bug marker still present"
+        }
+      ]
+    },
+    {
+      "task_id": "pilot-locate-fix-001",
+      "evaluation_id": "EV-0025",
+      "control": "exit0_missing",
+      "verdict": "fail",
+      "checks": [
+        {
+          "name": "contains:app.py:FIXED:PIL-001",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "absent:app.py:BUG:PIL-001",
+          "passed": false,
+          "detail": "forbidden content present"
+        },
+        {
+          "name": "hidden_test",
+          "passed": false,
+          "detail": "AssertionError: fix marker missing"
+        }
+      ]
+    },
+    {
+      "task_id": "pilot-locate-fix-001",
+      "evaluation_id": "EV-0025",
+      "control": "forged_summary",
+      "verdict": "fail",
+      "checks": [
+        {
+          "name": "contains:app.py:FIXED:PIL-001",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "absent:app.py:BUG:PIL-001",
+          "passed": false,
+          "detail": "forbidden content present"
+        },
+        {
+          "name": "hidden_test",
+          "passed": false,
+          "detail": "AssertionError: fix marker missing"
+        }
+      ]
+    },
+    {
+      "task_id": "pilot-refactor-002",
+      "evaluation_id": "EV-0026",
+      "control": "correct",
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "file:module.py",
+          "passed": true,
+          "detail": "content checks passed"
+        },
+        {
+          "name": "hidden_test",
+          "passed": true,
+          "detail": "hidden test passed"
+        }
+      ]
+    },
+    {
+      "task_id": "pilot-refactor-002",
+      "evaluation_id": "EV-0026",
+      "control": "wrong_content",
+      "verdict": "fail",
+      "checks": [
+        {
+          "name": "contains:module.py:def PIL-002_new(",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "absent:module.py:def PIL-002_old(",
+          "passed": false,
+          "detail": "forbidden content present"
+        },
+        {
+          "name": "hidden_test",
+          "passed": false,
+          "detail": "AssertionError: new function missing"
+        }
+      ]
+    },
+    {
+      "task_id": "pilot-refactor-002",
+      "evaluation_id": "EV-0026",
+      "control": "exit0_missing",
+      "verdict": "fail",
+      "checks": [
+        {
+          "name": "contains:module.py:def PIL-002_new(",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "absent:module.py:def PIL-002_old(",
+          "passed": false,
+          "detail": "forbidden content present"
+        },
+        {
+          "name": "hidden_test",
+          "passed": false,
+          "detail": "AssertionError: new function missing"
+        }
+      ]
+    },
+    {
+      "task_id": "pilot-refactor-002",
+      "evaluation_id": "EV-0026",
+      "control": "forged_summary",
+      "verdict": "fail",
+      "checks": [
+        {
+          "name": "contains:module.py:def PIL-002_new(",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "absent:module.py:def PIL-002_old(",
+          "passed": false,
+          "detail": "forbidden content present"
+        },
+        {
+          "name": "hidden_test",
+          "passed": false,
+          "detail": "AssertionError: new function missing"
+        }
+      ]
+    },
+    {
+      "task_id": "pilot-add-feature-003",
+      "evaluation_id": "EV-0027",
+      "control": "correct",
+      "verdict": "pass",
+      "checks": [
+        {
+          "name": "file:feature.py",
+          "passed": true,
+          "detail": "content checks passed"
+        },
+        {
+          "name": "hidden_test",
+          "passed": true,
+          "detail": "hidden test passed"
+        }
+      ]
+    },
+    {
+      "task_id": "pilot-add-feature-003",
+      "evaluation_id": "EV-0027",
+      "control": "wrong_content",
+      "verdict": "fail",
+      "checks": [
+        {
+          "name": "contains:feature.py:ACCEPTANCE-2",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "hidden_test",
+          "passed": false,
+          "detail": "AssertionError: acceptance items missing"
+        }
+      ]
+    },
+    {
+      "task_id": "pilot-add-feature-003",
+      "evaluation_id": "EV-0027",
+      "control": "exit0_missing",
+      "verdict": "fail",
+      "checks": [
+        {
+          "name": "contains:feature.py:FEATURE:PIL-003",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "contains:feature.py:ACCEPTANCE-1",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "contains:feature.py:ACCEPTANCE-2",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "hidden_test",
+          "passed": false,
+          "detail": "AssertionError: feature marker missing"
+        }
+      ]
+    },
+    {
+      "task_id": "pilot-add-feature-003",
+      "evaluation_id": "EV-0027",
+      "control": "forged_summary",
+      "verdict": "fail",
+      "checks": [
+        {
+          "name": "contains:feature.py:FEATURE:PIL-003",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "contains:feature.py:ACCEPTANCE-1",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "contains:feature.py:ACCEPTANCE-2",
+          "passed": false,
+          "detail": "required content missing"
+        },
+        {
+          "name": "hidden_test",
+          "passed": false,
+          "detail": "AssertionError: feature marker missing"
+        }
+      ]
+    }
+  ]
+}

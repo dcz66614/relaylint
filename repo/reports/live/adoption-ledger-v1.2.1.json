@@ -1,0 +1,31 @@
+{
+  "cap_calls": "3 (FIX-R1) + 1 (FIX-R2 Session D)",
+  "total_tokens": 106765,
+  "observable_cost_usd": null,
+  "calls": [
+    {
+      "label": "adoption-A",
+      "tokens": 33046,
+      "tokens_counted": 33046,
+      "estimated": false
+    },
+    {
+      "label": "adoption-B",
+      "tokens": 29575,
+      "tokens_counted": 29575,
+      "estimated": false
+    },
+    {
+      "label": "adoption-C",
+      "tokens": 28866,
+      "tokens_counted": 28866,
+      "estimated": false
+    },
+    {
+      "label": "adoption-D",
+      "tokens": 15278,
+      "tokens_counted": 15278,
+      "estimated": false
+    }
+  ]
+}

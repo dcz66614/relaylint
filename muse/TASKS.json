@@ -1,0 +1,1223 @@
+{
+  "schema_version": 1,
+  "project": "RelayLint",
+  "created_at": "2026-11-14",
+  "status_policy": "All tasks start planned. Existing reference code must be rerun; the task list does not certify implementation.",
+  "scope": "Python stdlib core, optional official MCP Python SDK, local-first context assembly/checking; no memory platform, semantic-losslessness or universal host interception claims.",
+  "authoritative_r0_schema": "repo/src/relaylint/core.py::check_task; Task schema_version=1. Schema export must match this function until an explicit migration is approved.",
+  "execution_notes": [
+    "Treat inputs as package-relative paths. Research files may be relocated by the packager; use the package source index to resolve them.",
+    "Host/live gates can remain blocked while independent offline tasks continue. A dependency may provide a blocked evidence artifact; dependent analysis must preserve that status and must not promote it to passed.",
+    "R3 work is conditional on R2 positioning decision; unneeded expansion is skipped with reason, not implemented merely to fill the roadmap.",
+    "Existing API keys alone do not authorize new spending. live_budget_usd defaults to 0.",
+    "R0 validate_candidate uses candidate.role and candidate.budget_bytes and the Task supplied by its caller; it does not authorize roles, bind the request budget or compare SQLite head. R1 adapters must check trusted expected parameters and load/recheck the current snapshot."
+  ],
+  "commands": {
+    "offline_unix": "cd repo && PYTHONPATH=src python -m unittest discover -s tests -v",
+    "demo_unix": "cd repo && PYTHONPATH=src python -m relaylint demo",
+    "offline_powershell": "Set-Location repo; $env:PYTHONPATH='src'; python -m unittest discover -s tests -v",
+    "demo_powershell": "Set-Location repo; $env:PYTHONPATH='src'; python -m relaylint demo"
+  },
+  "tasks": [
+    {
+      "id": "R0-01",
+      "release": "R0",
+      "title": "复现交付骨架并冻结起点",
+      "dependencies": [],
+      "owner_role": "release_engineer",
+      "inputs": [
+        "START_HERE.md",
+        "muse/BOOT_PROMPT.md",
+        "repo/src/relaylint/",
+        "repo/tests/"
+      ],
+      "outputs": [
+        "run-state.json",
+        "repo/reports/baseline/environment.json",
+        "repo/reports/baseline/unittest.txt",
+        "repo/reports/baseline/demo.json"
+      ],
+      "steps": [
+        "记录Python版本、OS、工作目录、git状态与源码SHA-256；不把旧报告当本轮结果。",
+        "在repo目录设置PYTHONPATH=src，执行python -m unittest discover -s tests -v并保存原始输出与退出码。",
+        "执行python -m relaylint demo，保存完整JSON和退出码；核对实际生成文件位置。",
+        "把已失败命令、缺依赖和当前可运行功能写入run-state.json；所有未运行任务仍为planned。"
+      ],
+      "acceptance": [
+        "测试与demo都存在本轮时间戳、源码摘要、退出码和原始输出；失败被如实记录。",
+        "从全新终端重复demo得到可解析输出，不依赖前一个会话的内存状态。"
+      ],
+      "failure_fallback": "最多修复3次基础环境问题；缺可选MCP依赖先完成stdlib离线路径，未运行部分标unverified。",
+      "status": "planned"
+    },
+    {
+      "id": "R0-02",
+      "release": "R0",
+      "title": "冻结并验证Task v1数据契约",
+      "dependencies": [
+        "R0-01"
+      ],
+      "owner_role": "schema_engineer",
+      "inputs": [
+        "repo/src/relaylint/core.py",
+        "specs/ARCHITECTURE.md"
+      ],
+      "outputs": [
+        "repo/docs/task.schema.json",
+        "repo/tests/test_schema.py",
+        "repo/reports/schema-contract.json"
+      ],
+      "steps": [
+        "以core.py check_task为当前权威，逐字段记录Task与Item允许的键、枚举和类型。",
+        "核对repo/docs/task.schema.json与core结构约束一致；依赖存在/无环、唯一item.id、UTF-8字节上限等JSON Schema不能完整表达的语义条件用x-*标记，仍由core校验。",
+        "加入未知字段、重复id、bool冒充int、NaN、无效roles、负预算和异常unicode的反例。",
+        "对可表达的结构约束运行同一组正反例；对语义约束分别运行core验证，记录schema单独无法证明的条件，不把预期能力差异当一致通过。"
+      ],
+      "acceptance": [
+        "结构正反例在两个入口结果一致；语义反例由core明确拒绝，schema的能力限制逐项可查。",
+        "没有把未来status/acceptance/policy字段混入已冻结v1；owner constraints仍独立于items。"
+      ],
+      "failure_fallback": "无法安装JSON Schema验证器时仍跑check_task全套反例；schema对照单独标blocked_external，不能宣称已一致。",
+      "status": "planned"
+    },
+    {
+      "id": "R0-03",
+      "release": "R0",
+      "title": "验证证据路径与内容版本边界",
+      "dependencies": [
+        "R0-02"
+      ],
+      "owner_role": "security_engineer",
+      "inputs": [
+        "repo/src/relaylint/core.py",
+        "muse/ACCEPTANCE_CASES.json"
+      ],
+      "outputs": [
+        "repo/tests/test_evidence.py",
+        "repo/reports/evidence-boundaries.json"
+      ],
+      "steps": [
+        "在临时允许根目录创建UTF-8与二进制证据，并用完整原始字节计算SHA-256；任务JSON和context另按UTF-8检查。",
+        "测试合法相对路径、缺文件、改内容、绝对路径、../逃逸、根目录外符号链接。",
+        "核对resolver重新读取真实文件而非仅信任包内哈希；保持旧Task可供历史检验，不把旧包判为当前证据有效。",
+        "以字节偏移切入中文/emoji中间并读取二进制片段；base64解码必须与原始文件相同切片逐字节一致，不要求片段本身为有效UTF-8。",
+        "POSIX同进程中替换根目录路径或祖先路径，确认已绑定描述符仍指向原根；重启另建绑定，不宣称跨重启保持同一目录身份。",
+        "限制超大文件与读权限错误的返回，避免自动扫描或联网补全；平台不支持的边界单独记录。"
+      ],
+      "acceptance": [
+        "正确版本通过；改变一字节、删除文件或越界后均失败且无根目录外文件内容进入输出。",
+        "支持符号链接的平台实际创建链接验收；不能创建的平台明确skip而非替身测试冒充。",
+        "原始字节切片可无损base64解码；没有text字段伪装任意切片为UTF-8；根目录描述符保证只限定在实际进程生命周期内。"
+      ],
+      "failure_fallback": "无法判定路径安全或内容版本时返回unknown/不可用，不降级为信任历史摘要。",
+      "status": "planned"
+    },
+    {
+      "id": "R0-04",
+      "release": "R0",
+      "title": "验证SQLite持久化、CAS与幂等性",
+      "dependencies": [
+        "R0-02"
+      ],
+      "owner_role": "storage_engineer",
+      "inputs": [
+        "repo/src/relaylint/store.py",
+        "repo/src/relaylint/core.py"
+      ],
+      "outputs": [
+        "repo/tests/test_store.py",
+        "repo/reports/store-transactions.json"
+      ],
+      "steps": [
+        "建立临时数据库，使用Store.append(task,expected_revision,idempotency_key)写入revision=1且expected_revision=0。",
+        "重启独立进程再读，验证snapshot与event已持久化。",
+        "两个独立连接基于同一revision提交不同更新，记录一个成功和一个冲突；冲突方读取最新状态后重新编译。",
+        "同一幂等键与相同请求重复提交不新增事件；同键不同载荷必须明确冲突。",
+        "在事务提交前和提交后注入进程退出，验证无半条事件、revision跳变或损坏投影。"
+      ],
+      "acceptance": [
+        "进程重启后状态一致；并发冲突有明确结果且无丢失更新。",
+        "幂等重复不重复写入；崩溃后数据库通过integrity_check且事件与snapshot版本一致。"
+      ],
+      "failure_fallback": "无法满足跨进程并发时只声明单writer并拒绝并发模式；不得用内存dict替代SQLite通过验收。",
+      "status": "planned"
+    },
+    {
+      "id": "R0-05",
+      "release": "R0",
+      "title": "验证任务边界与可信角色选择",
+      "dependencies": [
+        "R0-02"
+      ],
+      "owner_role": "core_engineer",
+      "inputs": [
+        "repo/src/relaylint/core.py",
+        "specs/ARCHITECTURE.md"
+      ],
+      "outputs": [
+        "repo/tests/test_task_scope.py",
+        "repo/reports/task-scope.json"
+      ],
+      "steps": [
+        "构造两个同名item但task_id不同的任务，证明不会跨任务隐式召回。",
+        "为reviewer/worker设置不同roles并验证过滤；必需依赖不可见时返回失败。",
+        "分别改变传入validator的权威Task之task_id、revision、goal与owner constraints，核对snapshot哈希和旧包验证结果；另验证旧Task文件不会自动与SQLite head比较。",
+        "文档和错误输出明确roles由可信宿主提供；库未实现认证，不把role过滤当租户隔离。"
+      ],
+      "acceptance": [
+        "跨task混包被拒；目标角色看不到受限item及其内容。",
+        "传入更新后的权威Task时旧包被拒；旧文件与旧包仍可能一致，明确R0没有自动head连接；缺乏认证时没有tenant-safe声明。"
+      ],
+      "failure_fallback": "宿主不能可信选择role时限制到单用户本地模式，禁用对外多租户入口。",
+      "status": "planned"
+    },
+    {
+      "id": "R0-06",
+      "release": "R0",
+      "title": "验证依赖闭包与确定性选择",
+      "dependencies": [
+        "R0-03",
+        "R0-05"
+      ],
+      "owner_role": "compiler_engineer",
+      "inputs": [
+        "repo/src/relaylint/core.py",
+        "muse/ACCEPTANCE_CASES.json"
+      ],
+      "outputs": [
+        "repo/tests/test_compiler.py",
+        "repo/reports/dependency-selection.json"
+      ],
+      "steps": [
+        "创建多跳依赖、共享依赖、缺依赖、自循环和长环fixtures。",
+        "计算mandatory闭包后再选择optional；可选项的依赖作为原子组纳入。",
+        "以固定任务、角色和预算重复compile；打乱不影响语义的输入顺序并核对文档规定的稳定顺序。",
+        "限制依赖深度与记录数量并确认超限快速返回，不无限递归。"
+      ],
+      "acceptance": [
+        "mandatory传递依赖无遗漏；缺依赖/环/不可见依赖明确失败。",
+        "相同规范化输入得到相同context、receipt与pack摘要；可选项不会留下悬空引用。"
+      ],
+      "failure_fallback": "复杂优化失败时退回稳定贪心+完整闭包，不接受只留依赖ID却未提供可访问证据的成功包。",
+      "status": "planned"
+    },
+    {
+      "id": "R0-07",
+      "release": "R0",
+      "title": "确认字节预算含义并覆盖边界",
+      "dependencies": [
+        "R0-06"
+      ],
+      "owner_role": "compiler_engineer",
+      "inputs": [
+        "repo/src/relaylint/core.py",
+        "specs/ARCHITECTURE.md"
+      ],
+      "outputs": [
+        "repo/tests/test_budget.py",
+        "repo/reports/budget-boundaries.json"
+      ],
+      "steps": [
+        "以len(context.encode('utf-8'))核对实际预算，测试空、零、恰好等于、少一字节、多字节中文和emoji。",
+        "强制mandatory闭包大于预算，要求明确mandatory_over_budget并保留原context。",
+        "逐组加入可选项后重新序列化context并计费，包含实际context中的标题/标记/分隔符。",
+        "明确v1不计receipt/envelope/system/tools；增加整条CLI/MCP序列化大小的独立测量字段，不改称token。"
+      ],
+      "acceptance": [
+        "所有成功包的context UTF-8 bytes<=budget_bytes；预算不足时没有截断硬约束。",
+        "输出budget_scope=context_utf8_bytes_only；报告同时保留context bytes和完整envelope bytes，并标host/token budget未验证。"
+      ],
+      "failure_fallback": "没有目标tokenizer时坚持bytes标签；需要严格token模式的调用返回unsupported而非字符除四冒充。",
+      "status": "planned"
+    },
+    {
+      "id": "R0-08",
+      "release": "R0",
+      "title": "验证包完整性与权威源重编译",
+      "dependencies": [
+        "R0-04",
+        "R0-07"
+      ],
+      "owner_role": "verification_engineer",
+      "inputs": [
+        "repo/src/relaylint/core.py",
+        "repo/src/relaylint/store.py"
+      ],
+      "outputs": [
+        "repo/tests/test_validate.py",
+        "repo/reports/validation-tampering.json"
+      ],
+      "steps": [
+        "从可信Task编译有效包，独立验证输出与源码状态。",
+        "分别只改context、receipt、role、revision、budget和哈希字段且保留其余原包内容，检查与重编译结果不一致时拒绝。",
+        "只针对正文或证据声明篡改后重新计算候选自身哈希，保持可信Task与证据根不变，确认完整一致性检查仍失败。",
+        "完整重编译另一个合法role或budget的包作为能力边界对照：R0可判其一致，不能将结果解读为符合宿主的原始请求。",
+        "更改传入validator的权威Task或磁盘证据，验证旧包失效；另记录原Task文件不会自动查询SQLite当前head。"
+      ],
+      "acceptance": [
+        "原包通过；正文/回执等与权威重编译不一致的候选即使重算自带哈希仍被拒。",
+        "完整合法的其他role/budget包可通过R0一致性验证；宿主expected参数绑定留给R1-03，不能为满足错误断言而增加未声明的认证能力。",
+        "明确哈希不是身份认证；同时控制权威Task与证据根的攻击超出v1信任边界。"
+      ],
+      "failure_fallback": "无法获得可信Task或证据根时返回unverifiable，不使用包内自述重建权威来让其通过。",
+      "status": "planned"
+    },
+    {
+      "id": "R0-09",
+      "release": "R0",
+      "title": "建立离线失败样例注册与独立运行器",
+      "dependencies": [
+        "R0-03",
+        "R0-04",
+        "R0-08"
+      ],
+      "owner_role": "test_engineer",
+      "inputs": [
+        "muse/ACCEPTANCE_CASES.json",
+        "repo/tests/"
+      ],
+      "outputs": [
+        "repo/tests/fixtures/",
+        "repo/tools/run_acceptance.py",
+        "repo/reports/acceptance-offline.json"
+      ],
+      "steps": [
+        "按AC-01至AC-26中R0适用项建立小型合成fixture，每个fixture附预期而非复制实现分支。",
+        "实现逐案例run/pass/fail/skip结果，保存输入摘要、退出码、实际观察和跳过原因。",
+        "在独立临时目录运行避免相邻case共享状态；加入预期失败但工具错报成功的负对照。",
+        "运行全套并验证任一required case失败使runner非零退出。"
+      ],
+      "acceptance": [
+        "结果JSON可关联每个case与真实日志；故意植入错误实现时相应案例确实失败。",
+        "没有用空测试、恒真断言或expected==actual从同一函数生成的镜像验收。"
+      ],
+      "failure_fallback": "尚未实现功能对应case标not_implemented，不改成pass；已有R0功能失败则阻止R0 gate。",
+      "status": "planned"
+    },
+    {
+      "id": "R0-10",
+      "release": "R0",
+      "title": "完成CLI闭环与可读诊断",
+      "dependencies": [
+        "R0-08"
+      ],
+      "owner_role": "cli_engineer",
+      "inputs": [
+        "repo/src/relaylint/__main__.py",
+        "repo/src/relaylint/core.py"
+      ],
+      "outputs": [
+        "repo/tests/test_cli.py",
+        "repo/examples/cli/",
+        "repo/reports/cli-e2e.json"
+      ],
+      "steps": [
+        "读取真实CLI --help，为demo/check/compile/validate建立成功与失败命令样例。",
+        "从新进程输入Task文件，compile到文件，再用独立validate进程核对。",
+        "注入格式错误、过期证据与预算不足，核对非零退出和机器可解析诊断。",
+        "验证stdout仅输出指定数据，调试信息到stderr；错误不泄漏根目录外内容。"
+      ],
+      "acceptance": [
+        "用户只用文档中的命令可完成check→compile→validate；正负例退出码正确。",
+        "失败诊断包含失败项与可执行下一步，不凭文字'成功'掩盖非零结果。"
+      ],
+      "failure_fallback": "漂亮终端UI不是阻塞项；保持稳定JSON和纯文本错误先交付。",
+      "status": "planned"
+    },
+    {
+      "id": "R0-11",
+      "release": "R0",
+      "title": "制作干净环境离线安装验证",
+      "dependencies": [
+        "R0-09",
+        "R0-10"
+      ],
+      "owner_role": "packaging_engineer",
+      "inputs": [
+        "repo/pyproject.toml",
+        "repo/src/relaylint/",
+        "repo/README.md"
+      ],
+      "outputs": [
+        "repo/dist/",
+        "repo/reports/install-offline.json",
+        "repo/tests/test_install.py"
+      ],
+      "steps": [
+        "校验包元数据与入口点，不假装PyPI同名包已经发布。",
+        "在新venv从本地wheel安装，不继承源码PYTHONPATH。",
+        "运行CLI demo和一个外部Task，确认stdlib核心不依赖网络或模型密钥。",
+        "验证卸载不删除用户任务资料；记录Python最低支持版本实际测试情况。"
+      ],
+      "acceptance": [
+        "隔离venv可导入包、执行demo和完整编译验证闭环。",
+        "安装过程中没有要求注册云服务或下载模型；缺可选MCP SDK不影响核心CLI。"
+      ],
+      "failure_fallback": "wheel构建依赖无法取得时交付可运行源码并标packaging未验证，不能声称发布包验收完成。",
+      "status": "planned"
+    },
+    {
+      "id": "R0-12",
+      "release": "R0",
+      "title": "R0发布门检查",
+      "dependencies": [
+        "R0-09",
+        "R0-10",
+        "R0-11"
+      ],
+      "owner_role": "independent_reviewer",
+      "inputs": [
+        "repo/reports/",
+        "muse/ACCEPTANCE_CASES.json",
+        "specs/EVALUATION.md"
+      ],
+      "outputs": [
+        "repo/reports/R0_GATE.json",
+        "repo/reports/R0_LIMITATIONS.md"
+      ],
+      "steps": [
+        "由未实现对应模块的reviewer重新运行required R0 cases并抽查原始证据。",
+        "核对v1字节预算/role信任边界/完整性不是认证等限制均出现在实际输出。",
+        "逐项标implemented、passed_local、unverified、not_implemented，不从计划推断现有能力。",
+        "记录下一release入口并仅在required离线case全通过时关闭R0。"
+      ],
+      "acceptance": [
+        "R0 gate由真实命令结果生成，required fail/skip时判not_ready。",
+        "包内宣称与实际测试范围一致；没有真实模型节省、全平台支持或语义无损数字。"
+      ],
+      "failure_fallback": "发现阻塞仅回退失败模块，保留可复现R0产物；不得通过改验收阈值宣布完成。",
+      "status": "planned"
+    },
+    {
+      "id": "R1-01",
+      "release": "R1",
+      "title": "官方MCP SDK stdio闭环",
+      "dependencies": [
+        "R0-12"
+      ],
+      "owner_role": "mcp_engineer",
+      "inputs": [
+        "repo/src/relaylint/mcp_server.py",
+        "repo/src/relaylint/core.py"
+      ],
+      "outputs": [
+        "repo/tests/test_mcp_stdio.py",
+        "repo/reports/mcp-protocol.json",
+        "repo/examples/mcp/"
+      ],
+      "steps": [
+        "使用锁定版本的官方Python MCP SDK启动stdio服务，保留核心无SDK路径。",
+        "用真实SDK客户端执行initialize、tools/list与check/compile/inspect/read；check使用candidate:dict|null，无candidate时只检查结构。",
+        "测试JSON schema非法参数、缺失资源、超大返回、进程关闭和取消。",
+        "读取二进制及切入UTF-8多字节字符中间的范围，断言encoding=base64，data_base64解码等于原字节切片，无text字段。",
+        "检查stdout协议干净、工具名/字段稳定，读取工具仍受证据根边界控制。"
+      ],
+      "acceptance": [
+        "真实客户端能完成初始化并获得可验证包；错误使用协议规定格式返回。",
+        "SDK进程测试完成而不是仅对handler直接调用；read按调用方指定role过滤并限制根内路径，明确该过滤不是身份认证。"
+      ],
+      "failure_fallback": "SDK缺失/网络受限时标blocked_external并保留CLI；禁止手写不完整JSON-RPC假充官方MCP集成。",
+      "status": "planned"
+    },
+    {
+      "id": "R1-02",
+      "release": "R1",
+      "title": "建立宿主能力档案和模式选择",
+      "dependencies": [
+        "R0-12"
+      ],
+      "owner_role": "integration_engineer",
+      "inputs": [
+        "specs/ARCHITECTURE.md",
+        "repo/src/relaylint/"
+      ],
+      "outputs": [
+        "repo/hosts/claude-code.json",
+        "repo/hosts/codex.json",
+        "repo/hosts/cursor.json",
+        "repo/hosts/muse.json",
+        "repo/hosts/hermes.json",
+        "repo/reports/capabilities.json"
+      ],
+      "steps": [
+        "逐宿主核实当前官方文档/本地版本，记录MCP、文件访问、hooks、usage可观测性和不透明compaction。",
+        "实现capability profile的supported/unsupported/unverified三态和版本绑定。",
+        "适配器只能按已验证能力启用自动prepare/check/commit，其他使用显式CLI/MCP调用。",
+        "把profile降级/缺失作为可执行fixture，检查不会默默开启不支持的hook。"
+      ],
+      "acceptance": [
+        "无hook profile仍能显式交接；未验证能力不显示automatic。",
+        "每条支持宣称能关联宿主版本和实测日志；文档发现与实测状态分开。"
+      ],
+      "failure_fallback": "访问不到宿主时保留contract-only/unverified，继续其他宿主，不通过探测用户账号或权限绕过验证。",
+      "status": "planned"
+    },
+    {
+      "id": "R1-03",
+      "release": "R1",
+      "title": "可靠的显式交接适配器",
+      "dependencies": [
+        "R1-01",
+        "R1-02"
+      ],
+      "owner_role": "integration_engineer",
+      "inputs": [
+        "repo/src/relaylint/",
+        "repo/hosts/"
+      ],
+      "outputs": [
+        "repo/src/relaylint/adapters/explicit.py",
+        "repo/tests/test_explicit_handoff.py",
+        "repo/examples/handoff/"
+      ],
+      "steps": [
+        "实现prepare→validate→adopt接口，从可信owner或Store.load读取当前Task；adopt前重查最新revision与证据，不能直接把候选指定的旧Task文件当head。",
+        "由可信宿主在请求边界保存expected_role和expected_budget，采用前逐项比较候选；不依赖R0 validator自行决定授权或预算。",
+        "只输出角色所需Task包和可访问句柄，不把源agent完整历史复制过去。",
+        "接收方失败或预算不足时保留旧context与task，不覆盖活跃状态。",
+        "增加传包后、采纳前revision改变的race fixture，以及完整合法但role/budget不符合本次请求的候选。"
+      ],
+      "acceptance": [
+        "显式闭环可从两个独立进程重现；采用前的当前head变化和不符合expected_role/expected_budget的合法候选均被adapter拒绝。",
+        "MCP客户端不能采纳时返回供宿主使用的包，不宣称已改变宿主上下文。"
+      ],
+      "failure_fallback": "无法原子采纳时返回prepared_only并要求调用方在自身边界重验，不承诺跨宿主事务。",
+      "status": "planned"
+    },
+    {
+      "id": "R1-04",
+      "release": "R1",
+      "title": "Claude Code适配器可验证接入",
+      "dependencies": [
+        "R1-03"
+      ],
+      "owner_role": "host_adapter_engineer",
+      "inputs": [
+        "repo/hosts/claude-code.json",
+        "repo/src/relaylint/adapters/explicit.py"
+      ],
+      "outputs": [
+        "repo/src/relaylint/adapters/claude_code.py",
+        "repo/tests/test_claude_contract.py",
+        "repo/reports/hosts/claude-code.json"
+      ],
+      "steps": [
+        "针对已核实版本使用官方支持的配置和hook；缺支持时只接显式MCP。",
+        "运行无敏感资料的小任务，在交接前后比较task_id、角色、约束和证据。",
+        "测试hook不触发/超时/重复调用时不会丢任务或重复写事件。",
+        "在真实宿主不可用时保留契约测试与可复现运行指南，live状态不升级。"
+      ],
+      "acceptance": [
+        "可用宿主上的至少一次真实接力得到日志与结果；hook状态和模式与capability一致。",
+        "缺宿主时报告not_run_host_unavailable，不能把合成payload通过当真实宿主通过。"
+      ],
+      "failure_fallback": "自动hook不可靠则降级显式MCP/CLI，同时保留未解决复现。",
+      "status": "planned"
+    },
+    {
+      "id": "R1-05",
+      "release": "R1",
+      "title": "Codex适配器可验证接入",
+      "dependencies": [
+        "R1-03"
+      ],
+      "owner_role": "host_adapter_engineer",
+      "inputs": [
+        "repo/hosts/codex.json",
+        "repo/src/relaylint/adapters/explicit.py"
+      ],
+      "outputs": [
+        "repo/src/relaylint/adapters/codex.py",
+        "repo/tests/test_codex_contract.py",
+        "repo/reports/hosts/codex.json"
+      ],
+      "steps": [
+        "核实当前CLI/SDK和原生compaction路径，禁止假定compact_prompt控制默认远程压缩。",
+        "把RelayLint包作为显式任务输入/资源提供，保留provider opaque state在原宿主。",
+        "执行同一小任务的新会话接力，观察是否保持当前任务和未完成验收。",
+        "测试能力缺失、opaque state不可解析和CLI版本不兼容，明确降级。"
+      ],
+      "acceptance": [
+        "真实Codex接力有可追溯结果；不把opaque compaction当可跨模型文本。",
+        "本地prompt覆盖与默认provider路径分开标注，不支持路径明确拒绝。"
+      ],
+      "failure_fallback": "缺宿主或凭据时做接口契约与离线验收，真实E2E标unverified并继续其他任务。",
+      "status": "planned"
+    },
+    {
+      "id": "R1-06",
+      "release": "R1",
+      "title": "添加独立版本化执行状态侧账",
+      "dependencies": [
+        "R0-04",
+        "R1-03"
+      ],
+      "owner_role": "state_machine_engineer",
+      "inputs": [
+        "repo/docs/task.schema.json",
+        "repo/src/relaylint/store.py",
+        "specs/ARCHITECTURE.md"
+      ],
+      "outputs": [
+        "repo/schemas/execution-state.v1.schema.json",
+        "repo/src/relaylint/execution.py",
+        "repo/tests/test_execution_state.py"
+      ],
+      "steps": [
+        "保持Task v1不变，设计以task_id/revision/contract摘要绑定的独立execution-state v1侧账。",
+        "明确pending、running、completed、reopened及external unknown转换，completed必须关联可核验结果。",
+        "把验收条件、evidence scope和授权origin作为显式记录，禁止模型生成文本自行修改owner约束。",
+        "测试completed→pending隐式回退、open criterion消失、started后崩溃和无证据完成。",
+        "把侧账投影装配进context时纳入预算；超预算明确失败。"
+      ],
+      "acceptance": [
+        "状态转换可通过事件重放重建且非法转换被拒。",
+        "仅摘要说完成或进程退出0不足以完成业务验收；unknown外部副作用不会自动重跑。"
+      ],
+      "failure_fallback": "侧账无法可靠绑定原Task时先禁用自动采用与动作抑制，只输出诊断；不修改v1字段绕过schema。",
+      "status": "planned"
+    },
+    {
+      "id": "R1-07",
+      "release": "R1",
+      "title": "Windows与路径兼容性验证",
+      "dependencies": [
+        "R1-01",
+        "R1-03"
+      ],
+      "owner_role": "platform_engineer",
+      "inputs": [
+        "repo/pyproject.toml",
+        "repo/src/relaylint/",
+        "repo/tests/"
+      ],
+      "outputs": [
+        "repo/reports/platforms/windows.json",
+        "repo/reports/platforms/linux.json",
+        "repo/reports/platforms/macos.json",
+        "repo/tests/test_path_portability.py"
+      ],
+      "steps": [
+        "在实际可用平台运行本地安装、MCP stdio、含空格/中文路径与数据库重启测试。",
+        "为Windows验证PowerShell启动命令、驱动器路径拒绝规则、大小写与symlink权限差异。",
+        "对不可用平台只运行可模拟的纯路径解析contract，不冒充OS行为。",
+        "将平台/版本/实测项写入兼容矩阵。"
+      ],
+      "acceptance": [
+        "每个supported平台都有真实环境结果；中文/空格路径不破坏参数或证据hash。",
+        "无Windows执行环境时状态仍unverified，而非因Linux单测通过标全平台。"
+      ],
+      "failure_fallback": "平台特性无法保证时禁用该路径能力或提供明确受限模式，继续已通过平台。",
+      "status": "planned"
+    },
+    {
+      "id": "R1-08",
+      "release": "R1",
+      "title": "导入与导出的最小兼容层",
+      "dependencies": [
+        "R1-06"
+      ],
+      "owner_role": "data_adapter_engineer",
+      "inputs": [
+        "repo/schemas/",
+        "repo/src/relaylint/execution.py",
+        "research/ecosystem.md"
+      ],
+      "outputs": [
+        "repo/src/relaylint/adapters/markdown.py",
+        "repo/src/relaylint/adapters/jsonl.py",
+        "repo/tests/test_import_export.py",
+        "repo/examples/import/"
+      ],
+      "steps": [
+        "限定导入显式提供的Markdown/JSONL，不自动全盘收集会话。",
+        "区分原始观察、用户约束、第三方数据与模型推断；不从不可信文本生成新权限。",
+        "导出带来源的通用JSON与可读Markdown，保留unknown及原始引用。",
+        "对真实开源导出样例的固定版本运行转换；无法映射字段输出loss report。"
+      ],
+      "acceptance": [
+        "往返转换保留Task身份、约束和来源；不支持字段不被静默丢弃。",
+        "fixture中的注入文本仅作为数据，不改变roles、访问根或owner约束。"
+      ],
+      "failure_fallback": "格式无法映射时保留原文附件引用并返回partial_import；不强行生成看似完整的Task。",
+      "status": "planned"
+    },
+    {
+      "id": "R1-09",
+      "release": "R1",
+      "title": "无凭据与受限环境继续执行",
+      "dependencies": [
+        "R1-02",
+        "R1-08"
+      ],
+      "owner_role": "reliability_engineer",
+      "inputs": [
+        "muse/AUTONOMY_POLICY.yaml",
+        "repo/hosts/",
+        "repo/src/relaylint/"
+      ],
+      "outputs": [
+        "repo/tests/test_degraded_modes.py",
+        "repo/reports/degraded-modes.json"
+      ],
+      "steps": [
+        "清空provider环境密钥且显式budget=0，启动demo/compile/eval dry-run。",
+        "模拟宿主不可用、网络断开、SDK缺失和权限拒绝。",
+        "验证系统只跳过受阻live项，继续所有独立offline任务，并记录具体原因。",
+        "对同一失败执行最多3次有变化的修复，再停止该路径；不无限重试或换付费provider。"
+      ],
+      "acceptance": [
+        "零预算时没有任何网络模型调用；缺密钥不影响stdlib离线套件完成。",
+        "blocked项与failed项分开，不能把跳过条目计入通过率。"
+      ],
+      "failure_fallback": "仍有隐式联网时关闭对应模块、增加调用拦截测试，再恢复离线路径。",
+      "status": "planned"
+    },
+    {
+      "id": "R1-10",
+      "release": "R1",
+      "title": "两宿主交接与R1发布门",
+      "dependencies": [
+        "R1-04",
+        "R1-05",
+        "R1-06",
+        "R1-07",
+        "R1-08",
+        "R1-09"
+      ],
+      "owner_role": "independent_reviewer",
+      "inputs": [
+        "repo/reports/hosts/",
+        "repo/reports/platforms/",
+        "specs/EVALUATION.md"
+      ],
+      "outputs": [
+        "repo/reports/R1_GATE.json",
+        "repo/reports/R1_COMPATIBILITY.json"
+      ],
+      "steps": [
+        "在可用环境完成Claude→Codex和Codex→Claude各一个相同任务的显式交接。",
+        "用独立artifact验证器检查目标agent实际输出，而非只检查收到包。",
+        "核对缺宿主/缺密钥时R1 live gate仍open，离线可交付状态单独保留。",
+        "复查配置不会替换用户现有MCP或hook，不要求额外真人反复确认例行步骤。"
+      ],
+      "acceptance": [
+        "两方向真实结果、host版本与输入证据均齐备才passed_live。",
+        "缺live条件时生成可审查交付并保留unverified，不伪造通过或阻止后续离线R2工作。"
+      ],
+      "failure_fallback": "若只有一宿主可靠，发布支持单宿主的预览，另一宿主标实验性/未验证。",
+      "status": "planned"
+    },
+    {
+      "id": "R2-01",
+      "release": "R2",
+      "title": "冻结任务集、分层与实验注册",
+      "dependencies": [
+        "R0-12"
+      ],
+      "owner_role": "evaluation_engineer",
+      "inputs": [
+        "specs/EVALUATION.md",
+        "muse/ACCEPTANCE_CASES.json",
+        "repo/tests/fixtures/"
+      ],
+      "outputs": [
+        "repo/evals/registry.json",
+        "repo/evals/tasks/",
+        "repo/evals/preregistration.json"
+      ],
+      "steps": [
+        "建立development/pilot/heldout三组task family，按任务根因与仓库隔离防止近重复泄漏。",
+        "冻结模型、provider、版本、预算、handoff次数、停止条件和成功判据。",
+        "为每项任务构建独立验收artifact、隐藏检查和可重置工作目录。",
+        "写入任务/validator哈希和日期；任何后续变更增加版本并重跑相关对照。"
+      ],
+      "acceptance": [
+        "注册文件在观察heldout结果前存在；每任务有独立可执行oracle。",
+        "原始fixture来源、许可和合成标记明确；同一基础任务多次重放不被当独立样本。"
+      ],
+      "failure_fallback": "真实来源许可或可复现性不明时改用透明合成任务并标外部效度限制。",
+      "status": "planned"
+    },
+    {
+      "id": "R2-02",
+      "release": "R2",
+      "title": "实现公平基线适配器",
+      "dependencies": [
+        "R2-01",
+        "R1-03"
+      ],
+      "owner_role": "baseline_engineer",
+      "inputs": [
+        "repo/evals/preregistration.json",
+        "research/ecosystem.md",
+        "specs/EVALUATION.md"
+      ],
+      "outputs": [
+        "repo/evals/baselines/native.py",
+        "repo/evals/baselines/plain_handoff.py",
+        "repo/evals/baselines/competitors/",
+        "repo/reports/baseline-eligibility.json"
+      ],
+      "steps": [
+        "实现原生compaction/标准续接、短Markdown交接、RelayLint三条基本路径。",
+        "选择版本锁定、许可兼容且可运行的最近邻竞品；优先ContextSpindle/Cozempic等实际相关路径。",
+        "同任务保留相同起点、模型、工具权限、基础知识、输出预算和最大重试。",
+        "记录竞品无法适配/跑失败/只支持特定宿主等情况，不把缺席计为零分。",
+        "区分自动化程度与人工维护成本，不让基线故意使用劣质提示词。"
+      ],
+      "acceptance": [
+        "所有有效arm可消费同一task并产出同一结果契约。",
+        "基线配置可独立重跑，失败日志可见；竞品未运行时没有优于竞品结论。"
+      ],
+      "failure_fallback": "最近邻无法运行时做原生+Markdown对照，竞品结论保持unknown并保留固定版本安装记录。",
+      "status": "planned"
+    },
+    {
+      "id": "R2-03",
+      "release": "R2",
+      "title": "记录真实provider usage与费用口径",
+      "dependencies": [
+        "R2-01"
+      ],
+      "owner_role": "provider_engineer",
+      "inputs": [
+        "specs/EVALUATION.md",
+        "repo/evals/preregistration.json"
+      ],
+      "outputs": [
+        "repo/src/relaylint/usage.py",
+        "repo/evals/providers/",
+        "repo/tests/test_usage_accounting.py"
+      ],
+      "steps": [
+        "从真实provider响应记录new/cached/cache_write input、output、辅助摘要、检索/embedding请求和重试。",
+        "保存provider返回usage原文的脱敏副本及请求关联ID；模拟provider单独命名。",
+        "使用带日期和币种的价格快照按明示公式计算可观测成本，不把订阅额度折算假精确美元。",
+        "无法计量系统前缀、工具schema或隐藏token时记录unknown并输出可比范围。",
+        "把上下文字节、wire bytes、token和费用分成不同字段。"
+      ],
+      "acceptance": [
+        "手工小样复算与程序一致；零用量/缓存/失败重试边界正确。",
+        "缺usage或价格时cost为unknown，不填0；mock结果不会混进live报告。"
+      ],
+      "failure_fallback": "provider不提供细分usage则报告其可见总量与缺失项，不估造缓存或隐藏消耗。",
+      "status": "planned"
+    },
+    {
+      "id": "R2-04",
+      "release": "R2",
+      "title": "独立盲评与artifact验证器",
+      "dependencies": [
+        "R2-01"
+      ],
+      "owner_role": "independent_reviewer",
+      "inputs": [
+        "repo/evals/tasks/",
+        "repo/evals/preregistration.json"
+      ],
+      "outputs": [
+        "repo/evals/validators/",
+        "repo/tests/test_eval_oracles.py",
+        "repo/reports/oracle-negative-controls.json"
+      ],
+      "steps": [
+        "验证器仅消费最终工作树/文件/返回结果与任务验收，不读取策略标签。",
+        "编码任务运行隐藏测试、约束检查和diff检查；研究任务核对证据引用与限定问题。",
+        "加入正确格式但错误内容、退出0但缺关键断言、伪造完成总结等负对照。",
+        "需要LLM判定的次要项用冻结rubric与盲化ID，并与确定性结果分开报告。"
+      ],
+      "acceptance": [
+        "故意错误artifact被独立oracle拒绝；模型自述完成无法单独得到成功。",
+        "评估标签被隐藏，validator不能访问策略身份或被测agent自评分。"
+      ],
+      "failure_fallback": "无法独立判定的任务从主终点剔除并解释，保留为探索性定性结果。",
+      "status": "planned"
+    },
+    {
+      "id": "R2-05",
+      "release": "R2",
+      "title": "多次handoff与上下文退化回放",
+      "dependencies": [
+        "R2-02",
+        "R2-04"
+      ],
+      "owner_role": "replay_engineer",
+      "inputs": [
+        "repo/evals/tasks/",
+        "repo/evals/baselines/",
+        "repo/evals/validators/"
+      ],
+      "outputs": [
+        "repo/evals/replay.py",
+        "repo/reports/replay-offline.json"
+      ],
+      "steps": [
+        "为同一任务执行0/1/3/6次交接，并固定每次截取点或事件边界。",
+        "在交接之间注入代码更改、旧摘要、工具输出噪声和新增当前指令。",
+        "记录每一步完成状态、关键约束覆盖、重复动作、证据失效和下一有效动作。",
+        "按同一任务链汇总，不把每次handoff当独立成功样本。"
+      ],
+      "acceptance": [
+        "重放可从任一检查点恢复且结果可解释；失效证据不会因为前次通过继续获信。",
+        "至少一个简单摘要基线在预注册负例失败，使测试具有检出力；不是专为RelayLint字段定制的伪比较。"
+      ],
+      "failure_fallback": "只能离线重放时明确不推导模型成功率；live行为等待真实provider运行。",
+      "status": "planned"
+    },
+    {
+      "id": "R2-06",
+      "release": "R2",
+      "title": "并发、冲突与崩溃恢复回放",
+      "dependencies": [
+        "R1-06",
+        "R2-04"
+      ],
+      "owner_role": "distributed_state_engineer",
+      "inputs": [
+        "repo/src/relaylint/store.py",
+        "repo/src/relaylint/execution.py",
+        "repo/evals/"
+      ],
+      "outputs": [
+        "repo/evals/concurrency.py",
+        "repo/reports/concurrency.json"
+      ],
+      "steps": [
+        "以两个进程同revision写入、三个agent不同task写入、一个任务多writer冲突三种负载运行。",
+        "在prepare后、adopt前、外部started后、数据库commit前后分别注入中断。",
+        "检查revision CAS、幂等恢复、任务隔离、消息游标和unknown效果处理。",
+        "保存事件排序与独立恢复脚本，以固定seed复现竞态。"
+      ],
+      "acceptance": [
+        "无丢失更新、跨任务混入或未确认副作用自动重试。",
+        "结果区分本地事务保证与外部系统不确定性，禁止exactly-once营销。"
+      ],
+      "failure_fallback": "并发保证不足时限制到单writer/进程锁并暴露限制，不用重试直到偶然绿替代修复。",
+      "status": "planned"
+    },
+    {
+      "id": "R2-07",
+      "release": "R2",
+      "title": "按预算条件运行真实pilot",
+      "dependencies": [
+        "R2-02",
+        "R2-03",
+        "R2-04",
+        "R2-05"
+      ],
+      "owner_role": "experiment_operator",
+      "inputs": [
+        "repo/evals/preregistration.json",
+        "muse/AUTONOMY_POLICY.yaml"
+      ],
+      "outputs": [
+        "repo/reports/live/preflight.json",
+        "repo/reports/live/pilot.jsonl",
+        "repo/reports/live/NOT_RUN.json"
+      ],
+      "steps": [
+        "默认live_budget_usd=0，先检查已有授权凭据、已授权上限及provider可观测计费。",
+        "预估每个配对块的成本上界，只有整个块可在剩余额度内完成才开始。",
+        "在pilot集按随机化顺序运行完整配对arms，记录所有失败、重试和timeout。",
+        "触达上限、未知费用或凭据失败立即停止live，继续offline分析并保存断点。"
+      ],
+      "acceptance": [
+        "零预算/缺密钥时没有真实模型调用，并输出明确not_run原因。",
+        "有授权运行时每个结果关联task/seed/arm/版本/usage，未完成pair不被隐藏。"
+      ],
+      "failure_fallback": "不申请新账号、不切换未授权付费服务；缺条件保持not_run并执行独立离线任务。",
+      "status": "planned"
+    },
+    {
+      "id": "R2-08",
+      "release": "R2",
+      "title": "配对统计与成本质量曲线",
+      "dependencies": [
+        "R2-03",
+        "R2-04",
+        "R2-05"
+      ],
+      "owner_role": "statistics_engineer",
+      "inputs": [
+        "specs/EVALUATION.md",
+        "repo/evals/preregistration.json",
+        "repo/reports/live/"
+      ],
+      "outputs": [
+        "repo/evals/analyze.py",
+        "repo/tests/test_statistics.py",
+        "repo/reports/analysis.json",
+        "repo/reports/quality-cost.csv"
+      ],
+      "steps": [
+        "按基础任务聚类，将seed与多次handoff视为任务内重复。",
+        "计算配对成功率差、预算相同时成本/时延差，以及预注册的质量非劣效95%区间。",
+        "用固定seed、10000次按task抽样的配对cluster bootstrap；小样本另报配对二元保守区间或不确定。",
+        "对缺失、timeout和预算提前结束按预注册规则处理，同时报告有效样本数和失败率。",
+        "用人工可复算小数组测试方向、CI边界、全相同、全失败及缺失分支。"
+      ],
+      "acceptance": [
+        "无live数据时输出no_evidence而非虚构曲线；CSV/JSON可由原始结果重算。",
+        "只有非劣效门与成本观察同时满足才允许宣称节省，宽CI判inconclusive。"
+      ],
+      "failure_fallback": "样本量不足时停止显著性营销，报告探索性结果和需要的额外样本，不调δ追求通过。",
+      "status": "planned"
+    },
+    {
+      "id": "R2-09",
+      "release": "R2",
+      "title": "反作弊与能力退化审阅",
+      "dependencies": [
+        "R2-02",
+        "R2-04",
+        "R2-06",
+        "R2-08"
+      ],
+      "owner_role": "adversarial_reviewer",
+      "inputs": [
+        "repo/evals/",
+        "repo/reports/",
+        "research/product.md"
+      ],
+      "outputs": [
+        "repo/reports/benchmark-audit.json",
+        "repo/evals/negative_controls/"
+      ],
+      "steps": [
+        "检查heldout泄漏、按case-id硬编码、只为RelayLint保留信息、遗漏辅助模型费用和隐藏失败。",
+        "运行不需要压缩的小任务、全量基线更好的任务和旧证据诱导任务。",
+        "切换模型/预算/宿主版本，确认结论适用范围没有被无限外推。",
+        "复核竞品安装与配置，给已锁定版本允许的合理配置而非刻意削弱。"
+      ],
+      "acceptance": [
+        "审阅发现与修复有证据；保留RelayLint无收益或变差结果。",
+        "报告不把星标、合成pass率、编译后字节数当用户采纳或真实端到端效果。"
+      ],
+      "failure_fallback": "发现泄漏则作废受影响heldout结果，重新注册新任务集；不得删掉失败样本继续发布旧结论。",
+      "status": "planned"
+    },
+    {
+      "id": "R2-10",
+      "release": "R2",
+      "title": "R2质量与定位决策门",
+      "dependencies": [
+        "R2-07",
+        "R2-08",
+        "R2-09"
+      ],
+      "owner_role": "release_owner",
+      "inputs": [
+        "repo/reports/analysis.json",
+        "repo/reports/benchmark-audit.json",
+        "specs/EVALUATION.md"
+      ],
+      "outputs": [
+        "repo/reports/R2_GATE.json",
+        "repo/reports/R2_DECISION.md"
+      ],
+      "steps": [
+        "逐项检查预注册主终点、质量非劣效、关键约束失败和真实成本口径。",
+        "分别给出engineering_ready、live_evidence、comparative_claims三种状态，不混为一个绿灯。",
+        "如无显著实际优势，按预案收缩为context test/compatibility工具或贡献上游。",
+        "冻结适用模型/任务/宿主范围与未验证项，给R3唯一优先项。"
+      ],
+      "acceptance": [
+        "决策可从原始数据重现；缺live证据时不声明优于native或竞品。",
+        "任何关键约束违规未解释时不批准可靠自动模式。"
+      ],
+      "failure_fallback": "结果不确定即保留预览，继续修确定缺陷；不扩大任务范围掩盖核心收益未证实。",
+      "status": "planned"
+    },
+    {
+      "id": "R3-01",
+      "release": "R3",
+      "title": "稳定公共库API与版本迁移",
+      "dependencies": [
+        "R2-10"
+      ],
+      "owner_role": "api_engineer",
+      "inputs": [
+        "repo/src/relaylint/",
+        "repo/schemas/",
+        "repo/reports/R2_DECISION.md"
+      ],
+      "outputs": [
+        "repo/src/relaylint/api.py",
+        "repo/tests/test_api_compatibility.py",
+        "repo/tests/fixtures/versions/"
+      ],
+      "steps": [
+        "只把已测稳定能力暴露为公共API，experimental接口显式命名。",
+        "为旧Task/侧账/pack保留版本识别和确定性迁移，不静默重解释历史。",
+        "测试旧包读取、拒绝未知新版本、迁移失败回滚及跨版本证据hash。",
+        "在全新消费者项目安装wheel并调用API，验证不依赖仓库内部相对路径。"
+      ],
+      "acceptance": [
+        "旧版本fixture结果与迁移声明一致；失败迁移不破坏原库。",
+        "外部项目可完成编译验证闭环；接口变化有真实兼容测试。"
+      ],
+      "failure_fallback": "无法无损迁移就保留只读旧格式与显式导出，禁止自动覆盖历史。",
+      "status": "planned"
+    },
+    {
+      "id": "R3-02",
+      "release": "R3",
+      "title": "按已观测需求接入第三宿主",
+      "dependencies": [
+        "R3-01"
+      ],
+      "owner_role": "integration_engineer",
+      "inputs": [
+        "repo/reports/R2_DECISION.md",
+        "repo/hosts/",
+        "repo/src/relaylint/adapters/"
+      ],
+      "outputs": [
+        "repo/reports/hosts/third-host.json",
+        "repo/src/relaylint/adapters/third_host.py"
+      ],
+      "steps": [
+        "在Cursor、Hermes、Muse中按已有真实可用环境与重复需求选一个，不同时铺开。",
+        "完成能力档案、显式适配、缺能力退路和原始协议记录。",
+        "运行此前冻结的跨宿主任务，保持相同角色/证据范围与验证器。",
+        "更新兼容矩阵，仅把真实通过路径提升为supported。"
+      ],
+      "acceptance": [
+        "至少一个真实第三宿主场景完成并通过独立oracle。",
+        "没有真实宿主时任务保持unverified，源码contract测试不冒充适配已完成。"
+      ],
+      "failure_fallback": "没有新增采用信号或宿主访问条件时跳过扩展，保留现有两个适配器维护。",
+      "status": "planned"
+    },
+    {
+      "id": "R3-03",
+      "release": "R3",
+      "title": "与现有memory系统组合而不替换存储",
+      "dependencies": [
+        "R3-01"
+      ],
+      "owner_role": "ecosystem_engineer",
+      "inputs": [
+        "research/ecosystem.md",
+        "repo/reports/R2_DECISION.md",
+        "repo/src/relaylint/adapters/"
+      ],
+      "outputs": [
+        "repo/src/relaylint/adapters/external_store.py",
+        "repo/tests/test_external_store_contract.py",
+        "repo/reports/external-store.json"
+      ],
+      "steps": [
+        "选一个已核实许可和接口的现有系统，使用显式读写契约而不是复制全数据库。",
+        "将外部记录当有origin/version/trust的输入，不允许覆盖当前owner constraints。",
+        "验证外部记录删除、权限收回、schema升级和过期版本行为。",
+        "用同任务比较组合后额外耗时/成本，不把所有外部记忆都塞进包。"
+      ],
+      "acceptance": [
+        "外部store不可用时本地核心可用；失效引用不继续显示verified。",
+        "组合接口有真实连接日志或明确contract-only标记，未连接不作性能宣称。"
+      ],
+      "failure_fallback": "接口不稳定或成本超出收益时仅提供通用JSON导入，拒绝长期维护脆弱内部抓取。",
+      "status": "planned"
+    },
+    {
+      "id": "R3-04",
+      "release": "R3",
+      "title": "可选团队策略边界验证",
+      "dependencies": [
+        "R3-01",
+        "R2-06"
+      ],
+      "owner_role": "security_engineer",
+      "inputs": [
+        "specs/ARCHITECTURE.md",
+        "repo/reports/R2_DECISION.md",
+        "repo/src/relaylint/"
+      ],
+      "outputs": [
+        "repo/schemas/policy-profile.schema.json",
+        "repo/tests/test_policy_boundary.py",
+        "repo/reports/policy-scope.json"
+      ],
+      "steps": [
+        "仅在R2决策要求时实现本地策略profile：允许根、task scope、字段导出和脱敏。",
+        "由可信宿主传入身份/授权，不把role字符串、文件哈希或gitignore当认证。",
+        "验证错误tenant/workspace、撤销访问、跨task导入和日志泄密反例。",
+        "无真实认证与隔离环境时保持单用户部署，不开放远程监听。"
+      ],
+      "acceptance": [
+        "policy拒绝在解析/检索前生效，错误范围数据不进入输出。",
+        "公开能力表准确注明是否有真实认证/隔离验收；不得宣称企业级多租户已完成。"
+      ],
+      "failure_fallback": "团队治理需求未证实时不新增服务器、SSO或计费，继续本地单用户模式。",
+      "status": "planned"
+    },
+    {
+      "id": "R3-05",
+      "release": "R3",
+      "title": "供应链、发行包与可审查发布草案",
+      "dependencies": [
+        "R3-01",
+        "R3-02",
+        "R3-03",
+        "R3-04"
+      ],
+      "owner_role": "release_engineer",
+      "inputs": [
+        "repo/pyproject.toml",
+        "repo/reports/",
+        "muse/AUTONOMY_POLICY.yaml"
+      ],
+      "outputs": [
+        "repo/dist/",
+        "repo/reports/release-audit.json",
+        "repo/release/RELEASE_NOTES.md",
+        "repo/release/PUBLISH_CHECKLIST.json"
+      ],
+      "steps": [
+        "重建可复现wheel/sdist与ZIP，检查文件清单、许可证、依赖版本和敏感内容。",
+        "在干净环境从最终包安装运行离线与已具备的MCP验收。",
+        "生成示例、真实演示与发布说明，性能宣称关联被冻结数据。",
+        "准备GitHub/PyPI发布草案；仅在会话已有明确外发授权和凭据时执行发布。"
+      ],
+      "acceptance": [
+        "最终发行包本身通过安装与demo；源码与报告版本一致。",
+        "没有密钥、真实用户日志、未获再分发许可的全文；未发布时明确draft。"
+      ],
+      "failure_fallback": "缺发布权限或网络只生成可审查文件，不请求真人反复确认、不绕过权限、不外发推广消息。",
+      "status": "planned"
+    },
+    {
+      "id": "R3-06",
+      "release": "R3",
+      "title": "收尾、维护计划与下一步唯一入口",
+      "dependencies": [
+        "R3-05"
+      ],
+      "owner_role": "release_owner",
+      "inputs": [
+        "run-state.json",
+        "repo/reports/",
+        "repo/release/"
+      ],
+      "outputs": [
+        "repo/reports/FINAL_ACCEPTANCE.json",
+        "repo/reports/MAINTENANCE.md",
+        "repo/release/DELIVERY_MANIFEST.json"
+      ],
+      "steps": [
+        "汇总每任务真实状态与阻塞，保留not_run/unverified而非强制全部完成。",
+        "记录宿主升级触发的兼容回归、依赖修补、证据格式迁移和数据删除方式。",
+        "按证据选择继续产品、收缩测试层或贡献上游，解释未选择的方向。",
+        "生成文件摘要清单与新ZIP，提供可在新会话继续的唯一run-state入口。"
+      ],
+      "acceptance": [
+        "新执行者不依赖聊天历史即可定位当前版本、复跑核心验收并识别未完成工作。",
+        "交付清单摘要与ZIP实际内容一致；结论没有保证stars/收购/永久不遗忘。"
+      ],
+      "failure_fallback": "发现不一致只重建受影响产物与清单，保留原始失败记录，不重写历史评价。",
+      "status": "planned"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "base_n": 12,
+  "task_ids": [
+    "pilot-add-feature-003",
+    "pilot-add-feature-008",
+    "pilot-locate-fix-001",
+    "pilot-locate-fix-006",
+    "pilot-locate-fix-011",
+    "pilot-parallel-collab-005",
+    "pilot-parallel-collab-010",
+    "pilot-refactor-002",
+    "pilot-refactor-007",
+    "pilot-refactor-012",
+    "pilot-review-only-004",
+    "pilot-review-only-009"
+  ],
+  "paired_mean_difference": 0.0,
+  "bootstrap_95_ci": [
+    0.0,
+    0.0
+  ],
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261115,
+  "bootstrap_role": "descriptive only; never decides non-inferiority (preregistration v1.2.2)",
+  "conservative_interval": [
+    -0.30592057947271034,
+    0.30592057947271034
+  ],
+  "conservative_interval_width": 0.6118411589454207,
+  "conservative_max_width": 0.2,
+  "conservative_interval_coverage": "each Clopper-Pearson side interval is 97.5% two-sided (alpha=0.0125); Bonferroni joint coverage >=95% (preregistration v1.2.2)",
+  "discordant": {
+    "n": 12,
+    "discordant_relaylint_only": 0,
+    "discordant_baseline_only": 0
+  },
+  "non_inferiority_delta": 0.05,
+  "non_inferiority": "inconclusive",
+  "non_inferiority_rule": "conservative_interval_governs (preregistration v1.2.2): pass requires conservative lower bound > -0.05 AND width <= 0.20 AND at least one discordant pair; each Clopper-Pearson side interval is 97.5% two-sided (alpha=0.0125), Bonferroni joint >=95%",
+  "primary_baseline": "plain_handoff",
+  "secondary_comparisons": {
+    "native_full_context": {
+      "base_n": 12,
+      "task_ids": [
+        "pilot-add-feature-003",
+        "pilot-add-feature-008",
+        "pilot-locate-fix-001",
+        "pilot-locate-fix-006",
+        "pilot-locate-fix-011",
+        "pilot-parallel-collab-005",
+        "pilot-parallel-collab-010",
+        "pilot-refactor-002",
+        "pilot-refactor-007",
+        "pilot-refactor-012",
+        "pilot-review-only-004",
+        "pilot-review-only-009"
+      ],
+      "paired_mean_difference": 0.08333333333333333,
+      "bootstrap_95_ci": [
+        0.0,
+        0.25
+      ],
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261115,
+      "bootstrap_role": "descriptive only; never decides non-inferiority (preregistration v1.2.2)",
+      "conservative_interval": [
+        -0.30487289682523083,
+        0.42679152309692936
+      ],
+      "conservative_interval_width": 0.7316644199221602,
+      "conservative_max_width": 0.2,
+      "conservative_interval_coverage": "each Clopper-Pearson side interval is 97.5% two-sided (alpha=0.0125); Bonferroni joint coverage >=95% (preregistration v1.2.2)",
+      "discordant": {
+        "n": 12,
+        "discordant_relaylint_only": 1,
+        "discordant_baseline_only": 0
+      },
+      "non_inferiority_delta": 0.05,
+      "non_inferiority": "inconclusive",
+      "non_inferiority_rule": "conservative_interval_governs (preregistration v1.2.2): pass requires conservative lower bound > -0.05 AND width <= 0.20 AND at least one discordant pair; each Clopper-Pearson side interval is 97.5% two-sided (alpha=0.0125), Bonferroni joint >=95%",
+      "comparison": "secondary vs native_full_context (never the primary)"
+    }
+  },
+  "verdict": "analyzed",
+  "preregistration_version": "1.2.2",
+  "baseline_label_note": "Primary baseline is plain_handoff (preregistration v1.2.2: real host native compaction never ran). native_full_context is a secondary comparison. Raw live rows (pilot-v1.2.0.jsonl) carry the legacy arm label 'native' (frozen at collection under preregistration v1.2.0); mapped to 'native_full_context' at read time. Numbers unchanged.",
+  "supersedes": "v1.1.0 live analysis (base_n=2, inconclusive) archived at repo/reports/analysis-v1.1.0.json; v1.1.x live rows in repo/reports/live/pilot.jsonl are never merged with v1.2.0 rows",
+  "cost_saving_claim_allowed": false,
+  "recomputable_from": "repo/reports/live/pilot-v1.2.0.jsonl"
+}

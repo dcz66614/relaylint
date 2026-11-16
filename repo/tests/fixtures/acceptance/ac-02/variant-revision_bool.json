@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "task_id": "task-acceptance",
+  "revision": true,
+  "goal": "修复测试样例并保持当前任务约束。",
+  "constraints": [
+    "只使用测试允许根目录。",
+    "不得把未满足的验收声明为完成。"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "a",
+      "kind": "fact",
+      "roles": [
+        "*"
+      ],
+      "mandatory": false,
+      "depends_on": []
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "task": "R0-03",
+  "generated_by": "tests/test_evidence.py, run 2026-11-15",
+  "test_command": "PYTHONPATH=src python3 -m unittest tests.test_evidence",
+  "test_result": "Ran 15 tests, OK (skipped=1)",
+  "boundaries": [
+    {
+      "case": "utf8_evidence",
+      "result": "pass",
+      "detail": "UTF-8 evidence with CJK/emoji compiles; SHA-256 over raw bytes; receipt status hash_match"
+    },
+    {
+      "case": "binary_evidence",
+      "result": "pass",
+      "detail": "bytes 0..255 and NUL-containing binary evidence hash over raw bytes"
+    },
+    {
+      "case": "legal_relative_path",
+      "result": "pass",
+      "detail": "sub/deep.txt inside root compiles"
+    },
+    {
+      "case": "missing_mandatory_evidence",
+      "result": "pass",
+      "detail": "EvidenceError on compile"
+    },
+    {
+      "case": "missing_optional_evidence",
+      "result": "pass",
+      "detail": "omitted with reason evidence_unavailable_or_stale"
+    },
+    {
+      "case": "one_changed_byte",
+      "result": "pass",
+      "detail": "single flipped bit -> EvidenceError on compile and on validate of old pack"
+    },
+    {
+      "case": "disallowed_paths",
+      "result": "pass",
+      "detail": "../secret, /etc/passwd, C:/secret, dir/../secret, backslash, a//b, ./prefix, trailing slash all rejected (AccessError/ValidationError)"
+    },
+    {
+      "case": "symlink_escape_file_and_dir",
+      "result": "pass",
+      "detail": "file and directory symlinks to outside root rejected; SECRET_MARKER_OUTSIDE_ROOT never enters output"
+    },
+    {
+      "case": "byte_offset_mid_cjk_emoji",
+      "result": "pass",
+      "detail": "read_item offsets 2 (inside U+901A) and 5 (inside U+1F4CB) return exact raw bytes via base64; no text field"
+    },
+    {
+      "case": "base64_slice_reassembly",
+      "result": "pass",
+      "detail": "3-byte slices reassembled byte-identical to original; binary 250..256 slice exact"
+    },
+    {
+      "case": "pinned_root_path_replacement",
+      "result": "pass",
+      "detail": "WorkspaceRoot fd keeps original root after path swapped to symlink; fresh binding through symlinked path refused; direct bind of replacement dir reads new content; closed root raises EvidenceError; guarantee is process-lifetime only"
+    },
+    {
+      "case": "oversized_evidence",
+      "result": "pass",
+      "detail": "16777217-byte file rejected (limit 16777216)"
+    },
+    {
+      "case": "unreadable_evidence_chmod000",
+      "result": "skip",
+      "detail": "test session runs as root (uid 0); chmod 000 does not block reads, boundary cannot be exercised on this machine; recorded as skip, not pass"
+    },
+    {
+      "case": "fifo_nonregular",
+      "result": "pass",
+      "detail": "FIFO rejected without blocking"
+    },
+    {
+      "case": "resolver_rereads_real_file",
+      "result": "pass",
+      "detail": "validate re-reads disk evidence; forged content rejected even though pack hash unchanged; restoring original bytes restores validity (history checkable)"
+    },
+    {
+      "case": "non_utf8_contract",
+      "result": "pass",
+      "detail": "load_task rejects non-UTF-8 contract bytes"
+    }
+  ],
+  "limits": [
+    "pinned-root identity holds only for the lifetime of the bound process; restart rebinds and does not prove same directory identity",
+    "permission-denied boundary not exercised (root user); see skip above"
+  ]
+}

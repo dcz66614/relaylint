@@ -1,0 +1,22 @@
+{
+  "run_id": "live-pilot-locate-fix-001-native",
+  "task_id": "pilot-locate-fix-001",
+  "task_family": "pilot",
+  "arm": "native",
+  "status": "completed",
+  "result": {
+    "success": 0,
+    "observable_cost_usd": null,
+    "latency_ms": 20870,
+    "tokens_used": 26855,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "fail"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs/pilot-locate-fix-001/native",
+  "model": "gpt-6-luna",
+  "started_at": "2026-11-15T01:46:26.601754Z",
+  "finished_at": "2026-11-15T01:46:47.471971Z"
+}

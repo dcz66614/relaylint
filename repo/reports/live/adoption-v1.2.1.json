@@ -1,0 +1,158 @@
+{
+  "task": "FIX-R1 P1-05",
+  "title": "Real Codex adoption via RelayLint MCP (prepare -> validate -> adopt)",
+  "date": "2026-11-15",
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.3",
+    "mcp_sdk_version": "1.29.0",
+    "mcp_python": "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+    "codex": "codex-cli 0.164.0-alpha.9",
+    "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+    "model": "gpt-6-luna",
+    "model_reasoning_effort": "low",
+    "server_command": [
+      "<mcp-venv>/bin/python",
+      "tools/mcp_log_wrapper.py",
+      "--root",
+      "<repo>/reports/live/adoption-v1.2.1/work",
+      "--log",
+      "<repo>/reports/live/adoption-v1.2.1/mcp-traffic.jsonl"
+    ],
+    "server_env": {
+      "PYTHONPATH": "<repo>/src"
+    },
+    "registration": "codex mcp add relaylint (global); removed again after the runs; ~/.codex/config.toml restored byte-identical to the pre-run backup"
+  },
+  "demo_task": {
+    "task_id": "demo",
+    "revision": 1,
+    "snapshot_sha256": "25f83cb539664864f10d55bcdbd10a03043069f14ea312a9070217546a12f2f6",
+    "role": "builder",
+    "budget_bytes": 4096,
+    "pack_sha256": "0b4bceeed1e2fea5248c7ca161b220cf8d31b31eeefd3b9b30bb5c14d12694b8",
+    "context_bytes": 838,
+    "included_ids": [
+      "resume",
+      "test-observation"
+    ],
+    "omitted": [
+      {
+        "id": "verbose-log",
+        "reason": "budget"
+      }
+    ],
+    "not_visible_to_role": [
+      "reviewer-private"
+    ],
+    "files": {
+      "task": "repo/reports/live/adoption-v1.2.1/work/task.json",
+      "evidence": "repo/reports/live/adoption-v1.2.1/work/evidence.txt"
+    }
+  },
+  "sessions": [
+    {
+      "id": "A",
+      "purpose": "MCP tools work: check/compile/inspect/read; pack returned by the server",
+      "calls": 1,
+      "tokens_used": 33046,
+      "exit_code": 0,
+      "seconds": 51.5,
+      "log": "repo/reports/live/adoption-v1.2.1/session-a.log",
+      "tool_calls": [
+        "relaylint_check(structure)",
+        "relaylint_compile(builder, 4096)",
+        "relaylint_inspect(builder)",
+        "relaylint_read(test-observation)"
+      ],
+      "result": "All 4 calls returned results (traffic log, session segment 0). Printed values match the locally compiled reference pack exactly: task_id demo, revision 1, snapshot_sha256 25f83cb5..., context_bytes 838, pack_sha256 0b4bceee..., included [resume, test-observation].",
+      "finding": "The model's manual copy of the pack to pack-from-mcp.json has a 1-field transcription error (resume evidence item_id written as 'test-observation' instead of 'resume'). The pack receipt caught it: CLI validate of the copy fails with 'candidate does not match current contract, evidence, or render', while the server-returned pack validates true. Session B therefore uses the server-returned pack (reference-pack.json), not the typo'd copy."
+    },
+    {
+      "id": "B",
+      "purpose": "Adopt: validate the pack via MCP, then perform one verifiable action",
+      "calls": 1,
+      "tokens_used": 29575,
+      "exit_code": 0,
+      "seconds": 30.9,
+      "log": "repo/reports/live/adoption-v1.2.1/session-b.log",
+      "tool_calls": [
+        "relaylint_check(candidate=<full pack>)"
+      ],
+      "result": "Tool returned valid=true (traffic log, session segment 1). The model then wrote adoption-result.txt with exactly the four required lines (task_id demo, revision 1, snapshot_sha256 25f83cb5..., resume_decision 'Inspect the current patch before the next change.'). File sha256 afdf96d2d2c049da31eb117a7eb34ab3812870e59e1d4c9fcaa512e2fec37a15.",
+      "independent_check": "CLI validate of reference-pack.json: valid=true (after evidence restore)."
+    },
+    {
+      "id": "C",
+      "purpose": "Stale evidence: the same pack must be rejected after evidence.txt was appended (23 bytes: \"MUTATED FOR STALE TEST\" + newline; original 42 bytes, mutated SHA-256 38bb6aad...)",
+      "calls": 1,
+      "tokens_used": 28866,
+      "exit_code": 0,
+      "seconds": 28.9,
+      "log": "repo/reports/live/adoption-v1.2.1/session-c.log",
+      "tool_calls": [
+        "relaylint_check(candidate=<stale pack>)"
+      ],
+      "mutation": "work/evidence.txt appended 'MUTATED FOR STALE TEST' (sha c9d33b15... -> 38bb6aad...); restored to original bytes afterwards (sha c9d33b15... verified).",
+      "result": "Tool returned isError=true: 'Error executing tool relaylint_check: evidence hash mismatch'. The model reported the error verbatim and wrote no file. adoption-result.txt sha256 unchanged (afdf96d2..., identical to the session-B snapshot)."
+    },
+    {
+      "id": "D",
+      "purpose": "True single-byte stale evidence (FIX-R2, final review R2 P2-04): the same pack must be rejected after exactly one evidence byte changes",
+      "calls": 1,
+      "tokens_used": 15278,
+      "exit_code": 0,
+      "seconds": 32.3,
+      "log": "repo/reports/live/adoption-v1.2.1/session-d.log",
+      "tool_calls": [
+        "relaylint_check(candidate=<stale pack>)"
+      ],
+      "mutation": "work/evidence.txt byte 15 changed '2' -> '3' (file stays 42 bytes; sha c9d33b15... -> a00b61c2...); restored to original bytes afterwards (sha c9d33b15... verified).",
+      "result": "Tool returned isError=true: 'Error executing tool relaylint_check: evidence hash mismatch'. The model reported the error verbatim and wrote no file. adoption-result.txt sha256 unchanged (afdf96d2..., identical to the session-B snapshot)."
+    }
+  ],
+  "token_ledger": "repo/reports/live/adoption-ledger-v1.2.1.json",
+  "total_tokens": 106765,
+  "total_calls": 4,
+  "call_budget": "3 calls max (FIX-R1 authorisation) + 1 extra call (FIX-R2 authorisation, Session D true single-byte test); token estimate for Session D was ~30,000, actual 15,278. Total 106,765 tokens (33,046 + 29,575 + 28,866 + 15,278). Call count respected; tokens reported as observed.",
+  "observable_cost_usd": null,
+  "cost_note": "unknown (no price snapshot for gpt-6-luna); never 0.",
+  "verdict": "passed_live",
+  "scope": "Codex adoption via RelayLint MCP is live-verified on Linux with the demo task: prepare (compile) -> validate (candidate check) -> adopt (validated pack drives a verifiable file action) -> stale rejection (evidence change diagnosed, no action taken). Claude Code remains blocked_external (not installed on this machine; needs Sam's PC). Hooks (SessionStart/PreCompact/PostCompact) remain unverified; the default provider compaction path was not exercised.",
+  "evidence_files": {
+    "traffic_log": "repo/reports/live/adoption-v1.2.1/mcp-traffic.jsonl (34 lines after Session D; was 27 lines after Sessions A-C)",
+    "local_wrapper_test": "repo/reports/live/adoption-v1.2.1/mcp-traffic-localtest.jsonl",
+    "reference_pack": "repo/reports/live/adoption-v1.2.1/reference-pack.json",
+    "model_pack_copy": "repo/reports/live/adoption-v1.2.1/pack-from-mcp.json (contains the 1-field transcription error; see session A finding)",
+    "adoption_result": "repo/reports/live/adoption-v1.2.1/adoption-result.txt (+ repo/reports/live/adoption-v1.2.1/adoption-result-session-b.txt snapshot)",
+    "session_logs": [
+      "repo/reports/live/adoption-v1.2.1/session-a.log",
+      "repo/reports/live/adoption-v1.2.1/session-b.log",
+      "repo/reports/live/adoption-v1.2.1/session-c.log",
+      "repo/reports/live/adoption-v1.2.1/session-a.err",
+      "repo/reports/live/adoption-v1.2.1/session-b.err",
+      "repo/reports/live/adoption-v1.2.1/session-c.err",
+      "repo/reports/live/adoption-v1.2.1/session-d.log",
+      "repo/reports/live/adoption-v1.2.1/session-d.err"
+    ]
+  },
+  "wrapper": "repo/tools/mcp_log_wrapper.py (stdio tee; logs every JSON-RPC line with direction + timestamp; never modifies traffic)",
+  "corrections": [
+    {
+      "date": "2026-11-15",
+      "reason": "Final review R2 P2-04: the Session C description said \"one evidence byte changes\" but the mutation was a 23-byte append, not a 1-byte change.",
+      "field": "sessions[2].purpose",
+      "was": "Stale evidence: the same pack must be rejected after one evidence byte changes",
+      "now": "Stale evidence: the same pack must be rejected after evidence.txt was appended (23 bytes: \"MUTATED FOR STALE TEST\" + newline; original 42 bytes, mutated SHA-256 38bb6aad...)",
+      "follow_up": "A true single-byte mutation live test was run as Session D (FIX-R2, appended to this record)."
+    },
+    {
+      "date": "2026-11-15",
+      "reason": "Final review R3 P2-R3-04: the review container could not check ~/.codex/config.toml and the report was read as if the file were on the owner PC. Clarification: the file lives on the execution VM (this machine, /home/hatch/.codex/config.toml), not on Sam's PC; the reviewer container simply does not have it.",
+      "field": "environment.registration (config.toml location)",
+      "was": "MCP registration removed; ~/.codex/config.toml restored byte-identical to the pre-run backup (SHA-256 a520165e...) — location not stated, read by the reviewer as the owner PC.",
+      "now": "Same restoration claim, location clarified: execution VM (/home/hatch/.codex/config.toml). FIX-R3 re-verified on the execution VM at 2026-11-15T23:01:38Z: SHA-256 a520165efbaf49bfe0f064bc5b4d6456547661b885c31fda3fddfd969b8490d5, matching the FIX-R2 recorded restored value; file mtime 2026-11-15 22:29 UTC (untouched since the Session D restore; FIX-R3 made no Codex calls).",
+      "follow_up": "A reviewer without access to the execution VM still cannot check this file directly; the claim is verifiable only on the execution VM."
+    }
+  ]
+}

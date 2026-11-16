@@ -1,0 +1,87 @@
+{
+  "task": "R1-04",
+  "host": "claude-code",
+  "live_status": "not_run_host_unavailable",
+  "live_reason": "No Claude Code binary on this machine (which claude: not found); no live host session has run. Contract tests only.",
+  "local_observations": {
+    "which_claude": {
+      "exit_code": 1,
+      "result": "not found on PATH"
+    }
+  },
+  "profile_mode": "explicit",
+  "hook_status": {
+    "host": "claude-code",
+    "mode": "explicit",
+    "hooks": {
+      "SessionStart": {
+        "state": "unverified",
+        "action": "none",
+        "reason": "documented in C02 but no live host run in R1"
+      },
+      "PreCompact": {
+        "state": "unverified",
+        "action": "none",
+        "reason": "documented in C02 but no live host run in R1"
+      },
+      "PostCompact": {
+        "state": "unverified",
+        "action": "none",
+        "reason": "documented in C02 but no live host run in R1"
+      }
+    },
+    "note": "Hooks are observe-only for this adapter; a missing, duplicate or timed-out hook never changes task state."
+  },
+  "config_snippet": {
+    "host": "claude-code",
+    "mode": "explicit",
+    "transport": "stdio",
+    "command": "/usr/bin/python3.12",
+    "args": [
+      "-m",
+      "relaylint",
+      "serve",
+      "--root",
+      "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo/examples/cli"
+    ],
+    "env": {
+      "PYTHONIOENCODING": "utf-8"
+    },
+    "cli_equivalent": [
+      "claude",
+      "mcp",
+      "add",
+      "--transport",
+      "stdio",
+      "relaylint",
+      "--",
+      "/usr/bin/python3.12",
+      "-m",
+      "relaylint",
+      "serve",
+      "--root",
+      "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo/examples/cli"
+    ],
+    "note": "additionalContext is append-only; this config adds an MCP server, it does not replace host context."
+  },
+  "runbook": "Claude Code live runbook (NOT RUN in R1 -- reproduce on a machine with Claude Code):\n1. Record versions: `claude --version`, OS, Python, `pip show mcp`, RelayLint commit.\n2. Register: `claude mcp add --transport stdio relaylint -- <venv-python> -m relaylint serve --root <demo-root>`\n   (use config_snippet() output; args as an array, never shell-joined).\n3. In Claude Code, run relaylint_check on a demo task (structure only), then\n   relaylint_compile for role worker, then relaylint_inspect; confirm the pack\n   appears in the observable input path and is not truncated.\n4. Start a new session; hand it the pack and ask for one automatically\n   verifiable action; check task_id/role/constraints/evidence with the\n   independent validator (not the agent's self-report).\n5. Change one evidence byte, re-run relaylint_check: expect a concrete stale\n   diagnosis. Re-collect evidence before continuing.\n6. Force mandatory-over-budget: expect an explainable failure, no silent drop.\n7. Kill the server mid-session and restart: the Store must still load the head.\n8. Record hook behaviour: SessionStart / PreCompact / PostCompact delivery,\n   timeout and duplicate delivery; a missed hook must not drop the task.\nOnly after steps 1-8 pass on the real host may live status leave not_run.\n",
+  "contract_tests": {
+    "command_args": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "tests.test_claude_contract",
+      "tests.test_codex_contract",
+      "-v"
+    ],
+    "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+    "exit_code": 0,
+    "assertion_result": "Ran 15 contract tests, exit 0",
+    "evidence_tail": [
+      "Ran 15 tests in 0.070s",
+      "",
+      "OK"
+    ]
+  },
+  "generated_at": "2026-11-15T00:58:07.264914Z"
+}

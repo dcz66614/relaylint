@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] refactor task PIL-012 in synthetic repo synth-pilot-012: resolve root cause 'pilot-refactor-12-cause' without violating the frozen constraints.
+[fact] goal: [synthetic] refactor task PIL-012 in synthetic repo synth-pilot-012: resolve root cause 'pilot-refactor-12-cause' without violating the frozen constraints.
+[failed_attempt] excluded: Excluded path already tried and failed: pilot-refactor-12-cause-naive-fix
+[tool_output] evidence: Starter evidence for PIL-012 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: Acceptance for this task — check before finishing: in workdir/module.py, rename the function 'PIL-012_old' to 'PIL-012_new' (same body and behaviour) and remove every occurrence of 'PIL-012_old', so the file defines 'def PIL-012_new(' and no longer defines 'def PIL-012_old('; do not modify frozen.py — it must still contain 'DO-NOT-TOUCH'.

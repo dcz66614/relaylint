@@ -1,0 +1,103 @@
+{
+  "host": "claude-code",
+  "product": "Claude Code (local CLI)",
+  "version_binding": {
+    "doc_checked_at": "2026-11-14",
+    "doc_version": null,
+    "observed_version": null,
+    "note": "No Claude Code binary on this machine; no live session run."
+  },
+  "documentation": {
+    "mcp_stdio": {
+      "state": "supported",
+      "source": "https://code.claude.com/docs/en/mcp",
+      "note": "Local stdio, remote HTTP; `claude mcp add`."
+    },
+    "cli": {
+      "state": "supported",
+      "source": "https://code.claude.com/docs/en/cli-reference",
+      "note": "Interactive, -p print mode, session resume."
+    },
+    "lifecycle_hooks": {
+      "state": "supported",
+      "source": "https://code.claude.com/docs/en/hooks",
+      "note": "SessionStart, PreCompact, PostCompact, tool events; additionalContext append."
+    },
+    "context_inject": {
+      "state": "supported",
+      "source": "https://code.claude.com/docs/en/hooks",
+      "note": "additionalContext appends context; not a full replace. Oversized text may become file+preview."
+    },
+    "context_replace": {
+      "state": "unsupported",
+      "source": "https://code.claude.com/docs/en/hooks",
+      "note": "additionalContext is append-only; no documented full-context replace."
+    },
+    "usage_observable": {
+      "state": "unverified",
+      "source": null,
+      "note": "No documented RelayLint-visible usage API relied on."
+    },
+    "opaque_compaction": {
+      "state": "supported",
+      "source": "https://code.claude.com/docs/en/hooks",
+      "note": "Host-controlled compaction; PreCompact/PostCompact events exist, semantics differ."
+    },
+    "enforce_gate": {
+      "state": "unverified",
+      "source": null,
+      "note": "Hooks may fail open; gate enforcement must be verified live, not assumed."
+    }
+  },
+  "observed": {
+    "mcp_stdio": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; nothing observed live."
+    },
+    "cli": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; nothing observed live."
+    },
+    "lifecycle_hooks": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; nothing observed live."
+    },
+    "context_inject": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; nothing observed live."
+    },
+    "context_replace": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; nothing observed live."
+    },
+    "usage_observable": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; nothing observed live."
+    },
+    "opaque_compaction": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; nothing observed live."
+    },
+    "enforce_gate": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; nothing observed live."
+    }
+  },
+  "local_observations": [
+    {
+      "command": "which claude",
+      "observed_at": "2026-11-15T00:54:23Z",
+      "exit_code": 1,
+      "result": "binary not found on PATH; no version observed"
+    }
+  ],
+  "mode": "explicit"
+}

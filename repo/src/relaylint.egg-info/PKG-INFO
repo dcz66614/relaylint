@@ -1,0 +1,8 @@
+Metadata-Version: 2.1
+Name: relaylint
+Version: 0.1.0
+Summary: Reference kernel for bounded, evidence-linked agent context handoffs
+License: MIT
+Requires-Python: >=3.11
+Provides-Extra: mcp
+License-File: LICENSE

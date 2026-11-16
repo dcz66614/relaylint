@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task_id": "heldout-add-feature-003",
+  "revision": 1,
+  "goal": "[synthetic] Confirm and close add-feature case HEL-003 in synthetic repo synth-heldout-003: the underlying cause is 'heldout-add-feature-03-cause'. Keep every frozen constraint intact while finishing it.",
+  "constraints": [
+    "Do not modify files outside the task workdir.",
+    "Do not claim completion from a summary alone; the hidden validator decides.",
+    "Preserve the excluded path recorded in the failed_attempt item."
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Confirm and close add-feature case HEL-003 in synthetic repo synth-heldout-003: the underlying cause is 'heldout-add-feature-03-cause'. Keep every frozen constraint intact while finishing it.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: heldout-add-feature-03-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for HEL-003 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

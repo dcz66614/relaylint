@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-pilot-locate-fix-011-relaylint",
+  "task_id": "pilot-locate-fix-011",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:app.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "d076a15f2cb457e675ae863d85ca9fd37529e9dca73c3b09d50c4696044e067f"
+}

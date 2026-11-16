@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-pilot-refactor-002-plain_handoff",
+  "task_id": "pilot-refactor-002",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:module.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "2e506652f4db84095a38d5d21957efcee4e65ddd6d31a1b14a2b14f7905b15b8"
+}

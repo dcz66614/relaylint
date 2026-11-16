@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-11-15T00:55:08.284823Z",
+  "task": "R1-02",
+  "rule": "Mode selection uses OBSERVED state only; documentation state never enables automatic mode. No host is automatic in R1.",
+  "hosts": {
+    "claude-code": {
+      "mode": "explicit",
+      "mode_reason": "explicit MCP/CLI handoff only; lifecycle_hooks not observed supported (no automatic hooks); context_replace not observed supported",
+      "documentation": {
+        "mcp_stdio": "supported",
+        "cli": "supported",
+        "lifecycle_hooks": "supported",
+        "context_inject": "supported",
+        "context_replace": "unsupported",
+        "usage_observable": "unverified",
+        "opaque_compaction": "supported",
+        "enforce_gate": "unverified"
+      },
+      "observed": {
+        "mcp_stdio": "unverified",
+        "cli": "unverified",
+        "lifecycle_hooks": "unverified",
+        "context_inject": "unverified",
+        "context_replace": "unverified",
+        "usage_observable": "unverified",
+        "opaque_compaction": "unverified",
+        "enforce_gate": "unverified"
+      },
+      "observed_version": null,
+      "doc_checked_at": "2026-11-14"
+    },
+    "codex": {
+      "mode": "explicit",
+      "mode_reason": "explicit MCP/CLI handoff only; lifecycle_hooks not observed supported (no automatic hooks); context_replace not observed supported",
+      "documentation": {
+        "mcp_stdio": "supported",
+        "cli": "supported",
+        "lifecycle_hooks": "supported",
+        "context_inject": "unverified",
+        "context_replace": "unsupported",
+        "usage_observable": "unverified",
+        "opaque_compaction": "supported",
+        "enforce_gate": "unverified"
+      },
+      "observed": {
+        "mcp_stdio": "unverified",
+        "cli": "unverified",
+        "lifecycle_hooks": "unverified",
+        "context_inject": "unverified",
+        "context_replace": "unverified",
+        "usage_observable": "unverified",
+        "opaque_compaction": "unverified",
+        "enforce_gate": "unverified"
+      },
+      "observed_version": "codex-cli 0.164.0-alpha.9",
+      "doc_checked_at": "2026-11-14"
+    },
+    "cursor": {
+      "mode": "explicit",
+      "mode_reason": "explicit MCP/CLI handoff only; lifecycle_hooks not observed supported (no automatic hooks); context_replace not observed supported",
+      "documentation": {
+        "mcp_stdio": "supported",
+        "cli": "supported",
+        "lifecycle_hooks": "supported",
+        "context_inject": "supported",
+        "context_replace": "unsupported",
+        "usage_observable": "unverified",
+        "opaque_compaction": "supported",
+        "enforce_gate": "unverified"
+      },
+      "observed": {
+        "mcp_stdio": "unverified",
+        "cli": "unverified",
+        "lifecycle_hooks": "unverified",
+        "context_inject": "unverified",
+        "context_replace": "unverified",
+        "usage_observable": "unverified",
+        "opaque_compaction": "unverified",
+        "enforce_gate": "unverified"
+      },
+      "observed_version": null,
+      "doc_checked_at": "2026-11-14"
+    },
+    "muse": {
+      "mode": "explicit",
+      "mode_reason": "explicit MCP/CLI handoff only; lifecycle_hooks not observed supported (no automatic hooks); context_replace not observed supported",
+      "documentation": {
+        "mcp_stdio": "unverified",
+        "cli": "unverified",
+        "lifecycle_hooks": "unverified",
+        "context_inject": "unverified",
+        "context_replace": "unverified",
+        "usage_observable": "unverified",
+        "opaque_compaction": "unverified",
+        "enforce_gate": "unverified"
+      },
+      "observed": {
+        "mcp_stdio": "unverified",
+        "cli": "unverified",
+        "lifecycle_hooks": "unverified",
+        "context_inject": "unverified",
+        "context_replace": "unverified",
+        "usage_observable": "unverified",
+        "opaque_compaction": "unverified",
+        "enforce_gate": "unverified"
+      },
+      "observed_version": null,
+      "doc_checked_at": null
+    },
+    "hermes": {
+      "mode": "explicit",
+      "mode_reason": "explicit MCP/CLI handoff only; lifecycle_hooks not observed supported (no automatic hooks); context_replace not observed supported",
+      "documentation": {
+        "mcp_stdio": "supported",
+        "cli": "supported",
+        "lifecycle_hooks": "supported",
+        "context_inject": "supported",
+        "context_replace": "unverified",
+        "usage_observable": "unverified",
+        "opaque_compaction": "supported",
+        "enforce_gate": "unverified"
+      },
+      "observed": {
+        "mcp_stdio": "unverified",
+        "cli": "unverified",
+        "lifecycle_hooks": "unverified",
+        "context_inject": "unverified",
+        "context_replace": "unverified",
+        "usage_observable": "unverified",
+        "opaque_compaction": "unverified",
+        "enforce_gate": "unverified"
+      },
+      "observed_version": null,
+      "doc_checked_at": "2026-11-14"
+    }
+  },
+  "counts": {
+    "automatic": 0,
+    "explicit": 5,
+    "unsupported": 0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "paths": [
+    "../outside",
+    "/absolute",
+    "C:/drive",
+    "dir\\file"
+  ],
+  "expected": "reject_all",
+  "secret_marker_must_not_appear": true
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "live-pilot-review-only-009-native",
+  "task_id": "pilot-review-only-009",
+  "task_family": "pilot",
+  "arm": "native",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 27717,
+    "tokens_used": 28460,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.2.0/pilot-review-only-009/native",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-15T20:41:20.336638Z",
+  "finished_at": "2026-11-15T20:41:48.053768Z"
+}

@@ -1,0 +1,14 @@
+COMMAND: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "-m", "pip", "wheel", "--no-index", "--no-deps", "--no-build-isolation", ".", "--wheel-dir", "/workspace/scratch/4f169f2ccf65/research/dist"]
+
+STDOUT
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: relaylint
+  Building wheel for relaylint (pyproject.toml): started
+  Building wheel for relaylint (pyproject.toml): finished with status 'done'
+  Created wheel for relaylint: filename=relaylint-0.1.0-py3-none-any.whl size=12379 sha256=59aa7aed7b56b82ec0c4c4653263c5f0e81bc9547ee7a6a04fdc68d60a139804
+  Stored in directory: /tmp/pip-ephem-wheel-cache-3j8e8hkw/wheels/67/a9/8d/6b80d3be7442f744b037695d1d26ee40089e35651eff8068eb
+Successfully built relaylint
+
+STDERR

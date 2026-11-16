@@ -1,0 +1,103 @@
+{
+  "host": "cursor",
+  "product": "Cursor IDE Agent (and Cursor Cloud Agent, separate surface)",
+  "version_binding": {
+    "doc_checked_at": "2026-11-14",
+    "doc_version": null,
+    "observed_version": null,
+    "note": "No Cursor binary on this machine; Cloud Agent is a separate surface and is not implied by IDE docs."
+  },
+  "documentation": {
+    "mcp_stdio": {
+      "state": "supported",
+      "source": "https://cursor.com/docs/mcp",
+      "note": "stdio, SSE, Streamable HTTP; project/user mcp.json."
+    },
+    "cli": {
+      "state": "supported",
+      "source": "https://cursor.com/docs/cli/overview",
+      "note": "Standalone Cursor CLI with interactive and print modes."
+    },
+    "lifecycle_hooks": {
+      "state": "supported",
+      "source": "https://cursor.com/docs/hooks",
+      "note": "sessionStart can inject; preCompact is observe-only; tool events. Cloud hooks differ from IDE."
+    },
+    "context_inject": {
+      "state": "supported",
+      "source": "https://cursor.com/docs/hooks",
+      "note": "sessionStart can contribute initial context; not a blocking start gate."
+    },
+    "context_replace": {
+      "state": "unsupported",
+      "source": "https://cursor.com/docs/hooks",
+      "note": "preCompact is observe-only; cannot take over compaction."
+    },
+    "usage_observable": {
+      "state": "unverified",
+      "source": null,
+      "note": "No documented RelayLint-visible usage API relied on."
+    },
+    "opaque_compaction": {
+      "state": "supported",
+      "source": "https://cursor.com/docs/hooks",
+      "note": "Host compaction opaque; afterAgentThought exposes only client-chosen event text."
+    },
+    "enforce_gate": {
+      "state": "unverified",
+      "source": null,
+      "note": "sessionStart is not a forceable blocking gate; enforcement unverified."
+    }
+  },
+  "observed": {
+    "mcp_stdio": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; IDE and Cloud surfaces not conflated."
+    },
+    "cli": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; IDE and Cloud surfaces not conflated."
+    },
+    "lifecycle_hooks": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; IDE and Cloud surfaces not conflated."
+    },
+    "context_inject": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; IDE and Cloud surfaces not conflated."
+    },
+    "context_replace": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; IDE and Cloud surfaces not conflated."
+    },
+    "usage_observable": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; IDE and Cloud surfaces not conflated."
+    },
+    "opaque_compaction": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; IDE and Cloud surfaces not conflated."
+    },
+    "enforce_gate": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; IDE and Cloud surfaces not conflated."
+    }
+  },
+  "local_observations": [
+    {
+      "command": "which cursor",
+      "observed_at": "2026-11-15T00:54:23Z",
+      "exit_code": 1,
+      "result": "binary not found on PATH; no version observed"
+    }
+  ],
+  "mode": "explicit"
+}

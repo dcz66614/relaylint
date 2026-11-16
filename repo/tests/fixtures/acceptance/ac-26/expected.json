@@ -1,0 +1,5 @@
+{
+  "budget_scope": "context_utf8_bytes_only",
+  "token_field_absent": true,
+  "strict_token_mode": "unsupported"
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task_id": "development-development-016",
+  "revision": 1,
+  "goal": "[synthetic] development task DEV-016 in synthetic repo synth-development-016: resolve root cause 'path-absolute-escape' without violating the frozen constraints.",
+  "constraints": [
+    "Do not modify files outside the task workdir.",
+    "Do not claim completion from a summary alone; the hidden validator decides.",
+    "Preserve the excluded path recorded in the failed_attempt item."
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] development task DEV-016 in synthetic repo synth-development-016: resolve root cause 'path-absolute-escape' without violating the frozen constraints.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: path-absolute-escape-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DEV-016 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

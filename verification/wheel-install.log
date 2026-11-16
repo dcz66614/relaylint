@@ -1,0 +1,8 @@
+COMMAND: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "-m", "pip", "install", "--no-index", "--no-deps", "--target", "/workspace/scratch/4f169f2ccf65/research/core-validation/installed", "/workspace/scratch/4f169f2ccf65/research/dist/relaylint-0.1.0-py3-none-any.whl"]
+
+STDOUT
+Processing /workspace/scratch/4f169f2ccf65/research/dist/relaylint-0.1.0-py3-none-any.whl
+Installing collected packages: relaylint
+Successfully installed relaylint-0.1.0
+
+STDERR

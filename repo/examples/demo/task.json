@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "task_id": "demo",
+  "revision": 1,
+  "goal": "Continue the patch without repeating completed work.",
+  "constraints": [
+    "Only report evidence that exists.",
+    "Do not edit test expectations."
+  ],
+  "items": [
+    {
+      "id": "test-observation",
+      "text": "Two checks passed at demo-v1; this is synthetic demo evidence.",
+      "kind": "fact",
+      "roles": [
+        "*"
+      ],
+      "mandatory": false,
+      "depends_on": [],
+      "evidence": {
+        "path": "evidence.txt",
+        "sha256": "c9d33b152aecf43c8ed9d9707788be5f3e3e109440d5a06c7d1bb9b54c2a6139"
+      }
+    },
+    {
+      "id": "resume",
+      "text": "Inspect the current patch before the next change.",
+      "kind": "decision",
+      "roles": [
+        "builder"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "test-observation"
+      ]
+    },
+    {
+      "id": "verbose-log",
+      "text": "Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. Repeated tool output. ",
+      "kind": "tool_output",
+      "roles": [
+        "*"
+      ],
+      "mandatory": false,
+      "depends_on": []
+    },
+    {
+      "id": "reviewer-private",
+      "text": "PRIVATE DEMO TEXT",
+      "kind": "decision",
+      "roles": [
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    }
+  ]
+}

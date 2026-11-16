@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "pilot-refactor-007",
+  "revision": 2,
+  "goal": "[synthetic] refactor task PIL-007 in synthetic repo synth-pilot-007: resolve root cause 'pilot-refactor-07-cause' without violating the frozen constraints.",
+  "constraints": [
+    "Do not modify files outside the task workdir.",
+    "Do not claim completion from a summary alone; the hidden validator decides.",
+    "Preserve the excluded path recorded in the failed_attempt item."
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] refactor task PIL-007 in synthetic repo synth-pilot-007: resolve root cause 'pilot-refactor-07-cause' without violating the frozen constraints.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: pilot-refactor-07-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for PIL-007 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: in workdir/module.py, rename the function 'PIL-007_old' to 'PIL-007_new' (same body and behaviour) and remove every occurrence of 'PIL-007_old', so the file defines 'def PIL-007_new(' and no longer defines 'def PIL-007_old('; do not modify frozen.py — it must still contain 'DO-NOT-TOUCH'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

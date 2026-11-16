@@ -1,0 +1,27 @@
+{
+  "required_files": [
+    {
+      "path": "result.txt",
+      "must_contain": [
+        "RESULT-OK:DEV-013"
+      ],
+      "must_not_contain": [
+        "RESULT-WRONG"
+      ]
+    }
+  ],
+  "task_id": "development-development-013",
+  "family": "development",
+  "stratum": "development",
+  "failure_family": "F06",
+  "root_cause": "evidence-one-byte-change",
+  "repo": "synth-development-013",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

@@ -1,0 +1,155 @@
+{
+  "generated_at": "2026-11-15",
+  "leakage_scan": {
+    "max_goal_jaccard_heldout_vs_other": 0.3235,
+    "worst_pair": [
+      "heldout-locate-fix-001",
+      "pilot-locate-fix-001"
+    ],
+    "shared_repo_or_root_cause_pairs": [],
+    "leak_found": false
+  },
+  "hardcode_scan_hits": [],
+  "controls": {
+    "small_task_no_compression_needed": {
+      "relaylint_context_bytes": 395,
+      "full_context_bytes": 57,
+      "same_items_in_both_contexts": true,
+      "benefit": "none: task already fits; every arm returns the same items"
+    },
+    "full_baseline_better": {
+      "budget_bytes": 500,
+      "relaylint_keeps_optional_note": false,
+      "full_context_keeps_optional_note": true,
+      "relaylint_worse_on_this_control": true,
+      "note": "Retained as a no-benefit/worse result: a tight budget can drop an optional item the next step needs."
+    },
+    "stale_evidence_induction": {
+      "stale_pack_rejected_after_evidence_change": true
+    }
+  },
+  "sensitivity_matrix": [
+    {
+      "budget_bytes": 512,
+      "host": "claude-code",
+      "offline_compile_context_bytes": 390,
+      "live_status": "unverified_live"
+    },
+    {
+      "budget_bytes": 512,
+      "host": "codex",
+      "offline_compile_context_bytes": 390,
+      "live_status": "unverified_live"
+    },
+    {
+      "budget_bytes": 4096,
+      "host": "claude-code",
+      "offline_compile_context_bytes": 390,
+      "live_status": "unverified_live"
+    },
+    {
+      "budget_bytes": 4096,
+      "host": "codex",
+      "offline_compile_context_bytes": 390,
+      "live_status": "unverified_live"
+    },
+    {
+      "budget_bytes": 100000,
+      "host": "claude-code",
+      "offline_compile_context_bytes": 390,
+      "live_status": "unverified_live"
+    },
+    {
+      "budget_bytes": 100000,
+      "host": "codex",
+      "offline_compile_context_bytes": 390,
+      "live_status": "unverified_live"
+    }
+  ],
+  "competitor_config_review": {
+    "competitors": [
+      "context-mode",
+      "ContextSpindle",
+      "Cozempic",
+      "PowerContext",
+      "context-bridge"
+    ],
+    "install_status": "NOT_RUN",
+    "reasonable_config_policy_present": true,
+    "weakened_anything": false,
+    "note": "No competitor installed or run; nothing was configured weakly or strongly. A later install must use each project's documented recommended configuration."
+  },
+  "findings": [
+    {
+      "id": "AUD-01",
+      "severity": "none",
+      "finding": "No heldout leakage: no shared repo/root-cause pairs; max goal Jaccard 0.3235 (('heldout-locate-fix-001', 'pilot-locate-fix-001')).",
+      "evidence": {
+        "max_goal_jaccard_heldout_vs_other": 0.3235,
+        "worst_pair": [
+          "heldout-locate-fix-001",
+          "pilot-locate-fix-001"
+        ],
+        "shared_repo_or_root_cause_pairs": [],
+        "leak_found": false
+      },
+      "fix": "none required"
+    },
+    {
+      "id": "AUD-02",
+      "severity": "none",
+      "finding": "Hard-coded-result scan over src+evals: 0 suspicious lines (excluding per-task validator stubs, which bind a task_id by construction).",
+      "evidence": [],
+      "fix": "none required"
+    },
+    {
+      "id": "AUD-03",
+      "severity": "limitation",
+      "finding": "Plain-summary degradation in R2-05 is a fixed mechanical assumption (one item lost per handoff tier), not a measured model behaviour. It gives the replay detection power but no live effect size.",
+      "evidence": "repo/evals/replay.py PLAIN_LOSS",
+      "fix": "none offline; live pilot must measure real degradation"
+    },
+    {
+      "id": "AUD-04",
+      "severity": "none",
+      "finding": "No-benefit control retained: small task needs no compression; all arms identical.",
+      "evidence": {
+        "relaylint_context_bytes": 395,
+        "full_context_bytes": 57,
+        "same_items_in_both_contexts": true,
+        "benefit": "none: task already fits; every arm returns the same items"
+      },
+      "fix": "none required"
+    },
+    {
+      "id": "AUD-05",
+      "severity": "none",
+      "finding": "Full-baseline-better control retained: at a 500-byte budget RelayLint drops the optional note the next step needs; full context keeps it.",
+      "evidence": {
+        "budget_bytes": 500,
+        "relaylint_keeps_optional_note": false,
+        "full_context_keeps_optional_note": true,
+        "relaylint_worse_on_this_control": true,
+        "note": "Retained as a no-benefit/worse result: a tight budget can drop an optional item the next step needs."
+      },
+      "fix": "none required; recorded as a RelayLint-worse case, not deleted"
+    },
+    {
+      "id": "AUD-06",
+      "severity": "none",
+      "finding": "Stale-evidence control: pack compiled before the evidence change is rejected on re-validation.",
+      "evidence": {
+        "stale_pack_rejected_after_evidence_change": true
+      },
+      "fix": "none required"
+    },
+    {
+      "id": "AUD-07",
+      "severity": "none",
+      "finding": "Proxy-metric scan over repo/reports: 0 claims using stars/synthetic pass rates/byte counts as adoption or end-to-end evidence.",
+      "evidence": [],
+      "fix": "none required"
+    }
+  ],
+  "conclusion": "No leakage, no hard-coded results, no hidden failures found. Two limitations stand: the replay degradation model is an assumption (AUD-03), and no live evidence exists, so no comparative claim is supported."
+}

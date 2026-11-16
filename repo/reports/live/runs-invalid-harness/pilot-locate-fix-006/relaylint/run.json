@@ -1,0 +1,22 @@
+{
+  "run_id": "live-pilot-locate-fix-006-relaylint",
+  "task_id": "pilot-locate-fix-006",
+  "task_family": "pilot",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 0,
+    "observable_cost_usd": null,
+    "latency_ms": 18864,
+    "tokens_used": 27558,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "fail"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs/pilot-locate-fix-006/relaylint",
+  "model": "gpt-6-luna",
+  "started_at": "2026-11-15T01:48:10.866312Z",
+  "finished_at": "2026-11-15T01:48:29.729930Z"
+}

@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "generated_at": "2026-11-15T20:42:49.421204Z",
+  "preregistration_version": "1.2.0",
+  "runs_attempted": 36,
+  "runs_completed": 36,
+  "runs_failed_timeout": 0,
+  "runs_failed_transport": 0,
+  "per_arm": {
+    "native": {
+      "runs": 12,
+      "success": 11
+    },
+    "plain_handoff": {
+      "runs": 12,
+      "success": 12
+    },
+    "relaylint": {
+      "runs": 12,
+      "success": 12
+    }
+  },
+  "paired_mean_difference_relaylint_minus_native": 0.08333333333333333,
+  "base_n": 12,
+  "total_tokens": 931430,
+  "token_cap": 1000000,
+  "guard_triggered": false,
+  "live_model_calls_made": 37,
+  "observable_cost_usd": null,
+  "cost_note": "unknown: no price snapshot for gpt-6-luna; never 0",
+  "results_file": "repo/reports/live/pilot-v1.2.0.jsonl",
+  "ledger_file": "repo/reports/live/token-ledger-v1.2.0.json",
+  "runs_dir": "repo/reports/live/runs-v1.2.0/",
+  "analysis_file": "repo/reports/analysis-v1.2.0.json",
+  "note": "Full 36-run pilot finished under the cap. The single failure is pilot-locate-fix-006 native: FIXED marker added but the trailing '# BUG:PIL-006' comment was left on the return line; both other arms on the same task removed it. No invalid_harness runs in v1.2.0."
+}

@@ -1,0 +1,9 @@
+{
+  "included": [
+    "a",
+    "b",
+    "c"
+  ],
+  "omitted_d": "budget",
+  "missing_dep": "reject"
+}

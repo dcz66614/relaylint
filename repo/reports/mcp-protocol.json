@@ -1,0 +1,205 @@
+{
+  "task": "R1-01",
+  "generated_at": "2026-11-15T00:53:58.946352Z",
+  "environment": {
+    "os": "posix",
+    "python": "3.12.3",
+    "mcp_sdk_version": "1.29.0",
+    "mcp_python": "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+    "server_command": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "-m",
+      "relaylint",
+      "serve",
+      "<root>"
+    ]
+  },
+  "verdict": "passed_local",
+  "note": "Real official-SDK stdio loop on localhost; no network model call, no host session. SDK installed 2026-11-15T00:48:20Z..00:48:43Z via pip install \"mcp==1.29.0\" in an isolated venv (exit 0).",
+  "steps": [
+    {
+      "name": "sdk_available",
+      "command_args": [
+        "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+        "-c",
+        "import mcp"
+      ],
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "mcp==1.29.0 importable under /home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:55.451315Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "initialize_and_list_tools",
+      "command_args": [
+        "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+        "-m",
+        "relaylint",
+        "serve",
+        "--root",
+        "/tmp/tmp4y79v5pe"
+      ],
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "tools=['relaylint_check', 'relaylint_compile', 'relaylint_inspect', 'relaylint_read']",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:56.539689Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "check_structure_only",
+      "command_args": null,
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "valid_structure=True",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:56.545844Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "compile_and_validate",
+      "command_args": null,
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "context_bytes=953",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:56.553302Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "check_valid_candidate",
+      "command_args": null,
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "valid=true",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:56.561029Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "invalid_candidate_protocol_error",
+      "command_args": null,
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "tampered candidate returned isError=true",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:56.568769Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "missing_resource_protocol_error",
+      "command_args": null,
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "missing contract returned isError=true",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:56.571097Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "mid_utf8_slice_base64_exact",
+      "command_args": null,
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "offset=6 decoded==original slice, no text field",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:56.576380Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "binary_slice_base64_exact",
+      "command_args": null,
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "250..350 decoded==original bytes",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:56.580829Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "read_role_filtering",
+      "command_args": null,
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "reviewer read of worker-only item returned isError=true",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:56.585377Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "oversized_compile_return",
+      "command_args": null,
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "context_bytes=201064",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:56.596459Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "cancellation_does_not_corrupt_session",
+      "command_args": null,
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "cancelled call raised CancelledError; session still usable",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:56.601125Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "stdout_pure_jsonrpc",
+      "command_args": [
+        "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+        "-m",
+        "relaylint",
+        "serve",
+        "--root",
+        "/tmp/tmp4y79v5pe"
+      ],
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "initialize + tools/list answered; every stdout line valid JSON-RPC 2.0",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:57.406665Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "server_clean_shutdown_on_stdin_eof",
+      "command_args": [
+        "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+        "-m",
+        "relaylint",
+        "serve",
+        "--root",
+        "/tmp/tmp4y79v5pe"
+      ],
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "exit_code=0",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:57.520525Z",
+      "scope": "live_local_sdk"
+    },
+    {
+      "name": "example_client_end_to_end",
+      "command_args": [
+        "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+        "examples/mcp/client.py",
+        "--root",
+        "examples/mcp"
+      ],
+      "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+      "exit_code": 0,
+      "assertion_result": "exit_code=0 tools=['relaylint_check', 'relaylint_compile', 'relaylint_inspect', 'relaylint_read']",
+      "status": "pass",
+      "observed_at": "2026-11-15T00:53:58.946316Z",
+      "scope": "live_local_sdk"
+    }
+  ],
+  "counts": {
+    "pass": 15,
+    "fail": 0
+  }
+}

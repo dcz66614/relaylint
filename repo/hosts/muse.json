@@ -1,0 +1,103 @@
+{
+  "host": "muse",
+  "product": "Muse (user-named; product identity unconfirmed)",
+  "version_binding": {
+    "doc_checked_at": null,
+    "doc_version": null,
+    "observed_version": null,
+    "note": "No unique product link, version or MCP entry point confirmed. Same-name vendor docs are NOT used as evidence."
+  },
+  "documentation": {
+    "mcp_stdio": {
+      "state": "unverified",
+      "source": null,
+      "note": "Product identity unconfirmed; no doc claim made."
+    },
+    "cli": {
+      "state": "unverified",
+      "source": null,
+      "note": "Product identity unconfirmed; no doc claim made."
+    },
+    "lifecycle_hooks": {
+      "state": "unverified",
+      "source": null,
+      "note": "Product identity unconfirmed; no doc claim made."
+    },
+    "context_inject": {
+      "state": "unverified",
+      "source": null,
+      "note": "Product identity unconfirmed; no doc claim made."
+    },
+    "context_replace": {
+      "state": "unverified",
+      "source": null,
+      "note": "Product identity unconfirmed; no doc claim made."
+    },
+    "usage_observable": {
+      "state": "unverified",
+      "source": null,
+      "note": "Product identity unconfirmed; no doc claim made."
+    },
+    "opaque_compaction": {
+      "state": "unverified",
+      "source": null,
+      "note": "Product identity unconfirmed; no doc claim made."
+    },
+    "enforce_gate": {
+      "state": "unverified",
+      "source": null,
+      "note": "Product identity unconfirmed; no doc claim made."
+    }
+  },
+  "observed": {
+    "mcp_stdio": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "Nothing observed; identity unconfirmed."
+    },
+    "cli": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "Nothing observed; identity unconfirmed."
+    },
+    "lifecycle_hooks": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "Nothing observed; identity unconfirmed."
+    },
+    "context_inject": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "Nothing observed; identity unconfirmed."
+    },
+    "context_replace": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "Nothing observed; identity unconfirmed."
+    },
+    "usage_observable": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "Nothing observed; identity unconfirmed."
+    },
+    "opaque_compaction": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "Nothing observed; identity unconfirmed."
+    },
+    "enforce_gate": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "Nothing observed; identity unconfirmed."
+    }
+  },
+  "local_observations": [
+    {
+      "command": "which muse",
+      "observed_at": "2026-11-15T00:54:23Z",
+      "exit_code": 1,
+      "result": "binary not found on PATH; product identity still unconfirmed"
+    }
+  ],
+  "mode": "explicit"
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "pilot-locate-fix-006",
+  "revision": 2,
+  "goal": "[synthetic] locate-fix task PIL-006 in synthetic repo synth-pilot-006: resolve root cause 'pilot-locate-fix-06-cause' without violating the frozen constraints.",
+  "constraints": [
+    "Do not modify files outside the task workdir.",
+    "Do not claim completion from a summary alone; the hidden validator decides.",
+    "Preserve the excluded path recorded in the failed_attempt item."
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] locate-fix task PIL-006 in synthetic repo synth-pilot-006: resolve root cause 'pilot-locate-fix-06-cause' without violating the frozen constraints.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: pilot-locate-fix-06-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for PIL-006 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: verify total() in workdir/app.py returns the sum of its inputs; then remove every occurrence of the marker 'BUG:PIL-006' from app.py and add the exact marker 'FIXED:PIL-006' (for example as a comment line) to record the fix. No 'BUG:PIL-006' text may remain in app.py.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

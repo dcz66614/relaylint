@@ -1,0 +1,134 @@
+{
+  "gate": "R2",
+  "generated_at": "2026-11-15",
+  "preregistration_version": "1.2.2",
+  "decision": "pilot_inconclusive_conditional",
+  "decision_note": "The v1.2.0 live pilot ran cleanly (36/36 runs, harness validated, 0 invalid runs) and Codex MCP adoption is live-verified, but the comparative verdict is inconclusive under the governing conservative-interval rule (preregistration v1.2.2): primary comparison vs plain_handoff is paired diff 0.0 with 0 discordant pairs (degenerate); secondary comparison vs native_full_context has a conservative interval [-0.30, 0.43], width 0.73. No expansion until the confirmatory heldout run.",
+  "engineering_ready": "passed_local",
+  "live_evidence": "complete_pilot",
+  "comparative_claims": "inconclusive_pilot_only",
+  "verdict": "not_ready_live",
+  "verdict_note": "Live pilot evidence exists and is complete; what is NOT ready is any live product advantage claim: non-inferiority is inconclusive and the confirmatory heldout run has not run.",
+  "applicability": {
+    "frozen": {
+      "budget_bytes": 4096,
+      "handoff_schedules": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "hosts": "codex only (~/workspace/codex-bin/codex, codex-cli 0.164.0-alpha.9)",
+      "live_budget_usd": 10,
+      "models": "gpt-6-luna",
+      "platform": "Linux / Python 3.12.3",
+      "preregistration_version": "1.2.2",
+      "registry_version": "1.2.0",
+      "relaylint_version": "0.1.0",
+      "live_token_cap": 1000000
+    },
+    "unverified": [
+      "live cost on any provider (unknown: no price snapshot for gpt-6-luna)",
+      "confirmatory-scale quality difference (60 heldout tasks, not run)",
+      "Windows / macOS execution",
+      "any nearest competitor run",
+      "Claude Code adoption (blocked_external: not installed on this machine; needs Sam's PC)",
+      "host lifecycle hooks (SessionStart/PreCompact/PostCompact)"
+    ]
+  },
+  "checks": {
+    "comparative_claims_supported": false,
+    "cost_saving_claim_allowed": false,
+    "critical_constraint_violations_offline": 0,
+    "live_model_calls_made": 37,
+    "adoption_live_calls": 4,
+    "non_inferiority": "inconclusive (primary vs plain_handoff: conservative CI [-0.31, 0.31], width 0.61, 0 discordant pairs — degenerate; secondary vs native_full_context: conservative CI [-0.30, 0.43], width 0.73, lower bound -0.30 < -0.05; bootstrap 95% CI [0.0, 0.25] is descriptive only, preregistration v1.2.2)",
+    "primary_endpoint_live": "analyzed (base_n=12, 36/36 runs complete)",
+    "valid_live_runs": 36,
+    "adoption_live_tokens": 106765
+  },
+  "evidence": {
+    "acceptance": "31/31 cases pass (repo/reports/acceptance-offline.json)",
+    "analysis": "analyzed base_n=12, primary vs plain_handoff paired diff 0.0, bootstrap 95% CI [0.0, 0.0] (descriptive), conservative [-0.31, 0.31], 0 discordant (degenerate), non-inferiority inconclusive; secondary vs native_full_context paired diff +0.083, bootstrap 95% CI [0.0, 0.25] (descriptive), conservative [-0.30, 0.43], non-inferiority inconclusive (governing rule, preregistration v1.2.2) (repo/reports/analysis-v1.2.0.json; canonical analysis.json updated; v1.1.0 analysis archived at analysis-v1.1.0.json)",
+    "audit": "7 findings, leak=False after re-registration v1.0.1 (repo/reports/benchmark-audit.json)",
+    "baselines": "12 pilot tasks; real native compaction not_run x12 (native_full_context stand-in used, 11/12); competitors NOT_RUN (repo/reports/baseline-eligibility.json)",
+    "concurrency": "L1 1 winner/1 conflict; L2 3/3; L3 1 winner/3 conflicts + rev3; crashes recovered (repo/reports/concurrency.json)",
+    "live_preflight": "live_run_complete; 37 live calls (probe + 36 runs); 931,430/1,000,000 tokens; guard never triggered (repo/reports/live/preflight.json, LIVE_RUN_v1.2.0.json, pilot-v1.2.0.jsonl, token-ledger-v1.2.0.json)",
+    "adoption": "Codex MCP adoption live-verified (FIX-R1 + FIX-R2 Session D): prepare -> validate -> adopt on the demo task, 4 live calls, 106,765 tokens; stale pack correctly rejected after a 23-byte append (Session C) and after a true single-byte change (Session D) (repo/reports/live/adoption-v1.2.1.json, repo/reports/live/adoption-ledger-v1.2.1.json, repo/reports/live/adoption-v1.2.1/mcp-traffic.jsonl)",
+    "oracles": "12/12 negative controls as expected (repo/reports/oracle-negative-controls.json)",
+    "replay": "simulated offline only; relaylint 12/12 at 0/1/3/6 handoffs, plain 12/12 at 0/1, 0/12 at 3/6 (repo/reports/replay-offline.json)",
+    "unittest": "Ran 224 tests, OK (skipped=1: chmod-000 as root) (repo/reports/gate-unittest-v1.2.3.txt)",
+    "task_revision": "pilot tasks revised to revision 2 (registry v1.2.0): acceptance stated in task context; derivability tested by tests/test_pilot_derivable.py (4 tests); heldout/development/research byte-identical to v1.0.1"
+  },
+  "notes": [
+    "The three states are deliberately separate: offline engineering is verified, live pilot evidence is complete, and the comparative claim is inconclusive. They must not be merged into one green light.",
+    "No superiority over native_full_context or any competitor is claimed. No cost saving is claimed.",
+    "The replay result is a simulated offline measurement of context survival, not a live model success rate.",
+    "R2-09 AUD-01 found and fixed a real pilot/heldout root-cause leak by re-registering the task set (v1.0.1); no heldout arm result existed, so nothing beyond the registry was voided.",
+    "LIVE PILOT v1.2.0 (2026-11-15 evening): 36/36 runs complete, no guard stop, 931,430/1,000,000 tokens. Per-arm success: native_full_context 11/12, plain_handoff 12/12, relaylint 12/12. Primary comparison (RelayLint - plain_handoff, preregistration v1.2.2) paired diff 0.0, base_n=12, bootstrap 95% CI [0.0, 0.0] (descriptive only), conservative interval [-0.31, 0.31], width 0.612, 0 discordant pairs (degenerate): non-inferiority inconclusive. Secondary comparison (RelayLint - native_full_context) paired diff +0.083, bootstrap 95% CI [0.0, 0.25] (descriptive only); non-inferiority is inconclusive under the governing conservative-interval rule (preregistration v1.2.2): conservative interval [-0.30, 0.43] (97.5% two-sided side intervals, alpha=0.0125, Bonferroni joint >=95%), width 0.732 > 0.20, lower bound -0.30 < -0.05. Pilot-scale evidence only, not confirmatory.",
+    "The single failure is pilot-locate-fix-006 native_full_context: FIXED marker added but the trailing '# BUG:PIL-006' comment was left on the return line; both other arms on the same task removed it. No invalid_harness runs in v1.2.0 (harness probe passed first).",
+    "Raw live rows in pilot-v1.2.0.jsonl carry the legacy arm label 'native' (frozen at collection under preregistration v1.2.0); evals/analyze.py maps it to 'native_full_context' at read time (LEGACY_ARM_LABELS). Numbers unchanged.",
+    "v1.1.x live results (6 valid runs + 14 invalid_harness runs, 507,746 tokens vs a 500,000 cap) are archived separately (analysis-v1.1.0.json, pilot.jsonl, pilot-invalid-harness.jsonl) and never merged with v1.2.0.",
+    "FIX-R1 (2026-11-15, after final review R1 EVIDENCE_INCOMPLETE): P1-01 manifest regenerated over the full delivery tree; P1-02 non-inferiority rule unified (conservative governs, preregistration v1.2.1); P1-03 native arm renamed native_full_context; P1-04 this gate and run-state.json cleared of v1.1.1 leftovers; P1-05 Codex MCP adoption live-verified (see evidence.adoption). Detail: repo/reports/FIX_R1.md.",
+    "Confirmatory evidence still missing: 60 heldout tasks x 3 arms (~180 runs, ~4.5M tokens at the observed ~25k/run) have not run. R3 does not start on pilot evidence alone.",
+    "FIX-R2 (2026-11-15, after final review R2 EVIDENCE_INCOMPLETE): P1-02 Clopper-Pearson alpha corrected 0.025 -> 0.0125 (97.5% two-sided side intervals, Bonferroni joint >=95%, preregistration v1.2.2); P2-05 primary baseline unified to plain_handoff (native_full_context is a secondary comparison); P2-04 Session C wording corrected (23-byte append, not a 1-byte change) and a true single-byte live Codex test added as Session D (15,278 tokens); COMPATIBILITY.md status note for the live-verified Codex MCP/CLI; exclusion constants unified into tools/delivery_common.py. Detail: repo/reports/FIX_R2.md.",
+    "FIX-R3 (2026-11-15, after final review R3 EVIDENCE_INCOMPLETE): P1-02-R3 non_inferiority_verdict() now fails closed on a missing discordant count (None treated like 0: inconclusive; previously non_inferiority_verdict(0.0, 0.10) with the argument omitted returned pass). Regression test added (omitted/None/0/1). Both comparisons unchanged (primary vs plain_handoff 0.0, inconclusive; secondary vs native_full_context [-0.305, 0.427], inconclusive). P2-R3-01 version metadata corrected (delivery 1.2.3, preregistration 1.2.2); P2-R3-02 analyze.py header now cites preregistration v1.2.2; P2-R3-03 COMPATIBILITY.md now records 4 live adoption sessions (A/B/C/D), Codex row LIVE_VERIFIED, stale NOT_RUN wording marked superseded; P2-R3-04 ~/.codex/config.toml verified on the execution VM (SHA-256 a520165e..., 2026-11-15T23:01:38Z), not on the owner PC; P2-R3-05 old 217-test report renamed gate-unittest-r2.SUPERSEDED.txt. Detail: repo/reports/FIX_R3.md."
+  ],
+  "positioning": "Hold as an offline engineering preview (deterministic context compiler + blinded validators + replay/statistics harness) with a completed live pilot and a live-verified Codex MCP adoption on a demo task. Do NOT position as a proven live product advantage, and do NOT expand scope to mask the missing confirmatory evidence. If the confirmatory heldout run later shows no significant real advantage, shrink per the preregistered plan to a context test/compatibility tool or contribute the harness upstream.",
+  "r3_single_priority": {
+    "entry_condition": "Sam authorises a confirmatory heldout budget (~4.5M tokens at the observed ~25k/run; cost unknown without a gpt-6-luna price) AND preregistration v1.3.0 is frozen BEFORE any heldout arm result is observed (heldout task set unchanged, model/host/budget updated).",
+    "task": "Run the confirmatory heldout run: 60 heldout tasks x 3 arms (native_full_context, plain_handoff, relaylint), real provider usage, blinded validators, paired analysis under preregistration v1.3.0. Nothing else in R3 starts before the confirmatory verdict."
+  },
+  "live_pilot": {
+    "preregistration": "v1.2.0 (analysis under v1.2.2 governing rule)",
+    "model": "gpt-6-luna",
+    "provider": "openai-api",
+    "host": "codex",
+    "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+    "planned_runs": 36,
+    "valid_runs": 36,
+    "valid_tasks_complete": 12,
+    "invalid_harness_runs": 0,
+    "per_arm_success": {
+      "native_full_context": "11/12",
+      "plain_handoff": "12/12",
+      "relaylint": "12/12"
+    },
+    "paired_mean_difference": 0.08333333333333333,
+    "base_n": 12,
+    "bootstrap_95_ci": [
+      0.0,
+      0.25
+    ],
+    "bootstrap_role": "descriptive only (preregistration v1.2.2)",
+    "conservative_interval": [
+      -0.30487289682523083,
+      0.42679152309692936
+    ],
+    "conservative_interval_width": 0.7316644199221602,
+    "non_inferiority": "inconclusive",
+    "non_inferiority_note": "Per preregistration v1.2.2 the conservative interval governs: primary vs plain_handoff is degenerate (0 discordant pairs); secondary vs native_full_context has lower bound -0.30 < -0.05 and width 0.73 > 0.20, so the v1.2.0 verdict is inconclusive (reclassified from the bootstrap-rule pass). Numbers unchanged except the corrected alpha widening the secondary interval from [-0.26, 0.38] to [-0.30, 0.43].",
+    "total_tokens": 931430,
+    "token_cap": 1000000,
+    "guard_overshoot_tokens": 0,
+    "observable_cost_usd": null,
+    "key_finding": "All 36 runs completed; the only failure is pilot-locate-fix-006 native_full_context (trailing '# BUG:PIL-006' comment left on the return line). The pilot validates the harness and the paired-analysis pipeline at pilot scale; it does not establish non-inferiority.",
+    "r3": "not_started: the confirmatory heldout run (60 tasks x 3 arms, ~4.5M tokens) needs Sam's budget decision and a frozen preregistration v1.3.0.",
+    "primary_baseline": "plain_handoff",
+    "primary_paired_mean_difference": 0.0,
+    "primary_conservative_interval": [
+      -0.30592057947271034,
+      0.30592057947271034
+    ],
+    "primary_conservative_interval_width": 0.6118411589454207,
+    "primary_discordant": {
+      "n": 12,
+      "discordant_relaylint_only": 0,
+      "discordant_baseline_only": 0
+    },
+    "primary_non_inferiority": "inconclusive (degenerate: zero discordant pairs)",
+    "paired_mean_difference_baseline": "native_full_context (secondary comparison)",
+    "conservative_interval_baseline": "native_full_context (secondary comparison)",
+    "conservative_interval_coverage": "each Clopper-Pearson side interval is 97.5% two-sided (alpha=0.0125); Bonferroni joint coverage >=95% (preregistration v1.2.2)"
+  }
+}

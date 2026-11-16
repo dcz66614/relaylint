@@ -1,0 +1,11 @@
+COMMAND: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "-m", "relaylint", "commit", "--root", "/workspace/scratch/4f169f2ccf65/research/core-validation/demo", "--task", "task.json", "--db", "/workspace/scratch/4f169f2ccf65/research/core-validation/demo/cli.sqlite", "--expected-revision", "0", "--idempotency-key", "validation-initial"]
+
+STDOUT
+{
+  "event_id": 1,
+  "revision": 1,
+  "snapshot_sha256": "25f83cb539664864f10d55bcdbd10a03043069f14ea312a9070217546a12f2f6",
+  "task_id": "demo"
+}
+
+STDERR

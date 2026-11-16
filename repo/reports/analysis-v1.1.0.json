@@ -1,0 +1,28 @@
+{
+  "base_n": 2,
+  "task_ids": [
+    "pilot-add-feature-003",
+    "pilot-add-feature-008"
+  ],
+  "paired_mean_difference": 0.0,
+  "bootstrap_95_ci": [
+    0.0,
+    0.0
+  ],
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261115,
+  "conservative_interval": [
+    -0.841886116991581,
+    0.841886116991581
+  ],
+  "discordant": {
+    "n": 2,
+    "discordant_relaylint_only": 0,
+    "discordant_baseline_only": 0
+  },
+  "non_inferiority_delta": 0.05,
+  "non_inferiority": "pass",
+  "verdict": "analyzed",
+  "cost_saving_claim_allowed": false,
+  "recomputable_from": "repo/reports/live/pilot.jsonl"
+}

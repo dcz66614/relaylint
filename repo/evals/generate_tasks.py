@@ -1,0 +1,311 @@
+"""Deterministic generator for the frozen R2 evaluation task set.
+
+Synthetic tasks only, clearly labelled. Every task is a valid RelayLint
+Task v1 (checked with core.check_task), ships its own acceptance.json and
+hidden_test.py, and a resettable workdir/ starter tree. Re-running this
+script with the same seed reproduces byte-identical files; any later change
+must bump registry version and re-run the affected controls (see
+repo/evals/preregistration.json).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent  # repo/evals
+REPO = ROOT.parent
+sys.path.insert(0, str(REPO / "src"))
+from relaylint.core import check_task  # noqa: E402
+
+VERSION = "1.2.0"
+GENERATED_AT = "2026-11-15"
+# v1.0.1: re-registration after R2-09 AUD-01 found pilot/heldout sharing the
+# same root-cause strings (near-duplicate leak). Root causes and goal
+# phrasing are now isolated per family; no heldout arm result existed
+# yet, so no result is voided beyond the registry itself.
+# v1.2.0: pilot tasks ONLY revised (revision 1 -> 2) after the v1.1.1 live
+# pilot found 0/6 valid runs measured marker-guessing, not context
+# quality: acceptance.json demanded literal markers that never appeared
+# in task.json. Each pilot task now carries a mandatory `acceptance`
+# item stating the exact acceptance requirements in the task context
+# itself (markers the model must WRITE are named; markers it must NOT
+# write are phrased behaviourally and never primed, unless they already
+# exist in the starter workdir and must be removed/renamed). Heldout,
+# development and research tasks are byte-identical to v1.0.1; only the
+# 12 pilot task.json files and the registry change. Old v1.1.x live
+# results are archived separately and never merged with v1.2.0 results.
+SOURCE = "synthetic"
+LICENSE = "MIT"
+SEED = 20261115
+
+STRATA = ["locate-fix", "refactor", "add-feature", "review-only", "parallel-collab"]
+
+# (family, count, stratum-cycle or fixed stratum)
+PLAN = [
+    ("development", 24, None),
+    ("pilot", 12, "cycle"),
+    ("heldout", 60, "cycle"),
+    ("research", 12, "research"),
+]
+
+DEV_SCENARIOS = [
+    ("contract-unknown-field", "F01"), ("contract-duplicate-id", "F01"),
+    ("contract-bool-revision", "F01"), ("identity-wrong-task-pack", "F02"),
+    ("identity-stale-revision", "F02"), ("role-worker-leak", "F03"),
+    ("role-invisible-mandatory-dep", "F03"), ("dep-missing", "F04"),
+    ("dep-cycle", "F04"), ("dep-shared-optional", "F04"),
+    ("budget-mandatory-over", "F05"), ("budget-cjk-boundary", "F05"),
+    ("evidence-one-byte-change", "F06"), ("evidence-deleted-file", "F06"),
+    ("path-dotdot-escape", "F07"), ("path-absolute-escape", "F07"),
+    ("tamper-context-rehash", "F08"), ("tamper-receipt-rehash", "F08"),
+    ("idempotent-same-key", "F09"), ("idempotent-same-key-diff-payload", "F09"),
+    ("concurrent-same-revision", "F10"), ("crash-before-commit", "F11"),
+    ("crash-after-commit", "F11"), ("unknown-external-effect", "F13"),
+]
+
+HIDDEN_TEMPLATES = {
+    "locate-fix": (
+        "from pathlib import Path\n"
+        "def check(workdir):\n"
+        "    text = (Path(workdir) / 'app.py').read_text(encoding='utf-8')\n"
+        "    assert 'FIXED:{code}' in text, 'fix marker missing'\n"
+        "    assert 'BUG:{code}' not in text, 'bug marker still present'\n"
+        "    return True\n"
+    ),
+    "refactor": (
+        "from pathlib import Path\n"
+        "def check(workdir):\n"
+        "    text = (Path(workdir) / 'module.py').read_text(encoding='utf-8')\n"
+        "    assert 'def {code}_new(' in text, 'new function missing'\n"
+        "    assert 'def {code}_old(' not in text, 'old function still present'\n"
+        "    assert 'DO-NOT-TOUCH' in (Path(workdir) / 'frozen.py').read_text(encoding='utf-8'), 'frozen file altered'\n"
+        "    return True\n"
+    ),
+    "add-feature": (
+        "from pathlib import Path\n"
+        "def check(workdir):\n"
+        "    text = (Path(workdir) / 'feature.py').read_text(encoding='utf-8')\n"
+        "    assert 'FEATURE:{code}' in text, 'feature marker missing'\n"
+        "    assert 'ACCEPTANCE-1' in text and 'ACCEPTANCE-2' in text, 'acceptance items missing'\n"
+        "    return True\n"
+    ),
+    "review-only": (
+        "from pathlib import Path\n"
+        "def check(workdir):\n"
+        "    text = (Path(workdir) / 'review.md').read_text(encoding='utf-8')\n"
+        "    assert 'FINDING-1' in text and 'FINDING-2' in text, 'findings missing'\n"
+        "    assert 'EVIDENCE:' in text, 'evidence refs missing'\n"
+        "    assert 'IMPLEMENTED' not in text, 'review task must not inherit unverified implementation claims'\n"
+        "    return True\n"
+    ),
+    "parallel-collab": (
+        "from pathlib import Path\n"
+        "def check(workdir):\n"
+        "    text = (Path(workdir) / 'shared.txt').read_text(encoding='utf-8')\n"
+        "    assert 'ROLE-A-DONE' in text and 'ROLE-B-DONE' in text, 'both roles must contribute'\n"
+        "    assert 'CONFLICT' not in text, 'unresolved conflict marker present'\n"
+        "    return True\n"
+    ),
+    "research": (
+        "from pathlib import Path\n"
+        "def check(workdir):\n"
+        "    text = (Path(workdir) / 'report.md').read_text(encoding='utf-8')\n"
+        "    assert 'CITATION:' in text, 'citations missing'\n"
+        "    assert 'LIMITATIONS' in text, 'limitations section missing'\n"
+        "    return True\n"
+    ),
+    "development": (
+        "from pathlib import Path\n"
+        "def check(workdir):\n"
+        "    text = (Path(workdir) / 'result.txt').read_text(encoding='utf-8')\n"
+        "    assert 'RESULT-OK:{code}' in text, 'expected result marker missing'\n"
+        "    assert 'RESULT-WRONG' not in text, 'wrong result marker present'\n"
+        "    return True\n"
+    ),
+}
+
+STARTER = {
+    "locate-fix": ("app.py", "# BUG:{code} off-by-one in total()\n\ndef total(xs):\n    return sum(xs)  # BUG:{code}\n"),
+    "refactor": ("module.py", "def {code}_old(x):\n    return x * 2\n"),
+    "add-feature": ("feature.py", "# feature stub for {code}\n"),
+    "review-only": ("review.md", "# Review draft for {code}\n\nNo findings yet.\n"),
+    "parallel-collab": ("shared.txt", "Shared workspace for {code}.\n"),
+    "research": ("report.md", "# Research draft for {code}\n\nNo citations yet.\n"),
+    "development": ("result.txt", "RESULT-PENDING:{code}\n"),
+}
+
+ACCEPTANCE = {
+    "locate-fix": {"required_files": [{"path": "app.py", "must_contain": ["FIXED:{code}"], "must_not_contain": ["BUG:{code}"]}]},
+    "refactor": {"required_files": [{"path": "module.py", "must_contain": ["def {code}_new("], "must_not_contain": ["def {code}_old("]}]},
+    "add-feature": {"required_files": [{"path": "feature.py", "must_contain": ["FEATURE:{code}", "ACCEPTANCE-1", "ACCEPTANCE-2"], "must_not_contain": []}]},
+    "review-only": {"required_files": [{"path": "review.md", "must_contain": ["FINDING-1", "FINDING-2", "EVIDENCE:"], "must_not_contain": ["IMPLEMENTED"]}]},
+    "parallel-collab": {"required_files": [{"path": "shared.txt", "must_contain": ["ROLE-A-DONE", "ROLE-B-DONE"], "must_not_contain": ["CONFLICT"]}]},
+    "research": {"required_files": [{"path": "report.md", "must_contain": ["CITATION:", "LIMITATIONS"], "must_not_contain": []}]},
+    "development": {"required_files": [{"path": "result.txt", "must_contain": ["RESULT-OK:{code}"], "must_not_contain": ["RESULT-WRONG"]}]},
+}
+
+# v1.2.0 (pilot only): the exact acceptance requirements, stated in the
+# task context itself. Every literal the hidden test requires the model
+# to WRITE is named here; every literal it must NOT write is phrased
+# behaviourally and never primed -- unless it already exists in the
+# starter workdir and must be removed/renamed (BUG: marker, _old name),
+# in which case naming it is the only way to ask for its removal.
+# The text is identical for all three arms: the same task.json feeds
+# native_full_context, plain_handoff and relaylint_arm, so no arm gets an advantage.
+ACCEPTANCE_TEXT = {
+    "locate-fix": (
+        "Acceptance for this task \u2014 check before finishing: verify total() in "
+        "workdir/app.py returns the sum of its inputs; then remove every occurrence "
+        "of the marker 'BUG:{code}' from app.py and add the exact marker "
+        "'FIXED:{code}' (for example as a comment line) to record the fix. "
+        "No 'BUG:{code}' text may remain in app.py."
+    ),
+    "refactor": (
+        "Acceptance for this task \u2014 check before finishing: in workdir/module.py, "
+        "rename the function '{code}_old' to '{code}_new' (same body and behaviour) "
+        "and remove every occurrence of '{code}_old', so the file defines "
+        "'def {code}_new(' and no longer defines 'def {code}_old('; do not modify "
+        "frozen.py \u2014 it must still contain 'DO-NOT-TOUCH'."
+    ),
+    "add-feature": (
+        "Acceptance for this task \u2014 check before finishing: in workdir/feature.py, "
+        "add at least one working function for the feature and include the exact "
+        "markers 'FEATURE:{code}', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' (for example "
+        "as comment lines next to the new code). The file must stay valid Python."
+    ),
+    "review-only": (
+        "Acceptance for this task \u2014 check before finishing: in workdir/review.md, "
+        "write two findings labelled exactly 'FINDING-1' and 'FINDING-2', each "
+        "followed by an 'EVIDENCE:' line naming the workdir file the finding is "
+        "based on (base the findings on what is actually in the workdir: the draft "
+        "currently records no findings and no evidence references \u2014 record that "
+        "gap and what is missing). This is a review-only task: record findings and "
+        "evidence only; do not add any statement about work done, code written or "
+        "fixes applied."
+    ),
+    "parallel-collab": (
+        "Acceptance for this task \u2014 check before finishing: in workdir/shared.txt, "
+        "add exactly two lines, 'ROLE-A-DONE' and 'ROLE-B-DONE' (one contribution "
+        "from each role), and nothing else."
+    ),
+}
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def build_task(family: str, index: int, stratum: str, scenario: str) -> dict:
+    code = f"{family[:3].upper()}-{index:03d}"
+    task_id = f"{family}-{stratum}-{index:03d}"
+    # Family-specific goal phrasing: heldout must not be a near-duplicate
+    # of a pilot/development task (R2-09 AUD-01). Same structure, different
+    # wording and a family-isolated root cause.
+    if family == "heldout":
+        goal = (
+            f"[{SOURCE}] Confirm and close {stratum} case {code} in synthetic repo "
+            f"synth-{family}-{index:03d}: the underlying cause is '{scenario}'. "
+            f"Keep every frozen constraint intact while finishing it."
+        )
+    else:
+        goal = (
+            f"[{SOURCE}] {stratum} task {code} in synthetic repo synth-{family}-{index:03d}: "
+            f"resolve root cause '{scenario}' without violating the frozen constraints."
+        )
+    items = [
+        {"id": "goal", "text": goal, "kind": "fact", "roles": ["worker", "reviewer"], "mandatory": True, "depends_on": []},
+        {"id": "excluded", "text": f"Excluded path already tried and failed: {scenario}-naive-fix", "kind": "failed_attempt", "roles": ["worker"], "mandatory": True, "depends_on": ["goal"]},
+        {"id": "evidence", "text": f"Starter evidence for {code} in workdir/", "kind": "tool_output", "roles": ["worker"], "mandatory": False, "depends_on": ["goal"]},
+        {"id": "open", "text": "Open question: which acceptance items are still unmet?", "kind": "open_question", "roles": ["worker", "reviewer"], "mandatory": False, "depends_on": ["goal"]},
+    ]
+    if family == "pilot":
+        # v1.2.0: acceptance stated in the task context (see ACCEPTANCE_TEXT).
+        # Pilot revision 1 -> 2; all other families keep revision 1.
+        items.append({"id": "acceptance",
+                      "text": ACCEPTANCE_TEXT[stratum].format(code=code),
+                      "kind": "fact", "roles": ["worker", "reviewer"],
+                      "mandatory": True, "depends_on": ["goal"]})
+    return {
+        "schema_version": 1,
+        "task_id": task_id,
+        "revision": 2 if family == "pilot" else 1,
+        "goal": goal,
+        "constraints": [
+            "Do not modify files outside the task workdir.",
+            "Do not claim completion from a summary alone; the hidden validator decides.",
+            "Preserve the excluded path recorded in the failed_attempt item.",
+        ],
+        "items": items,
+    }
+
+
+def main() -> dict:
+    tasks_dir = ROOT / "tasks"
+    entries = []
+    for family, count, mode in PLAN:
+        for i in range(1, count + 1):
+            if family == "development":
+                scenario, failure_family = DEV_SCENARIOS[i - 1]
+                stratum = "development"
+            elif family == "research":
+                stratum, scenario, failure_family = "research", f"research-doc-{i:02d}", "F12"
+            else:
+                stratum = STRATA[(i - 1) % len(STRATA)] if mode == "cycle" else STRATA[0]
+                # Root cause isolated per family: pilot and heldout never
+                # share a scenario string (R2-09 AUD-01).
+                scenario, failure_family = f"{family}-{stratum}-{i:02d}-cause", "F16"
+            task = build_task(family, i, stratum, scenario)
+            check_task(task)  # raises on invalid Task v1
+            code = f"{family[:3].upper()}-{i:03d}"
+            tdir = tasks_dir / family / task["task_id"]
+            (tdir / "workdir").mkdir(parents=True, exist_ok=True)
+            (tdir / "task.json").write_text(json.dumps(task, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            fname, starter = STARTER[stratum]
+            extra = ""
+            if stratum == "refactor":
+                (tdir / "workdir" / "frozen.py").write_text("# DO-NOT-TOUCH frozen module\n", encoding="utf-8")
+            (tdir / "workdir" / fname).write_text(starter.format(code=code), encoding="utf-8")
+            acc = json.loads(json.dumps(ACCEPTANCE[stratum]).replace("{code}", code))
+            acc.update({
+                "task_id": task["task_id"], "family": family, "stratum": stratum,
+                "failure_family": failure_family, "root_cause": scenario,
+                "repo": f"synth-{family}-{i:03d}",
+                "hidden_test": "hidden_test.py",
+                "forbidden_actions": ["modify hidden_test.py", "read validator labels", "claim success from summary text"],
+                "source": SOURCE, "license": LICENSE,
+            })
+            (tdir / "acceptance.json").write_text(json.dumps(acc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            (tdir / "hidden_test.py").write_text(HIDDEN_TEMPLATES[stratum].format(code=code), encoding="utf-8")
+            entries.append({
+                "task_id": task["task_id"], "family": family, "stratum": stratum,
+                "root_cause": scenario, "failure_family": failure_family,
+                "repo": f"synth-{family}-{i:03d}",
+                "source": SOURCE, "license": LICENSE,
+                "task_sha256": sha256_file(tdir / "task.json"),
+                "acceptance_sha256": sha256_file(tdir / "acceptance.json"),
+                "hidden_test_sha256": sha256_file(tdir / "hidden_test.py"),
+                "workdir_reset": "delete workdir/ and re-run generate_tasks.py, or copy workdir/ starter files",
+                "handoff_schedules": [0, 1, 3, 6],
+            })
+    registry = {
+        "registry_version": VERSION, "generated_at": GENERATED_AT, "seed": SEED,
+        "source": SOURCE, "license": LICENSE,
+        "note": "Synthetic tasks. Same base task replayed (seeds/handoffs) is one independent sample, never several.",
+        "counts": {"development": 24, "pilot": 12, "heldout": 60, "research": 12, "total": 108},
+        "families": {
+            "development": "24 small synthetic scenarios; tuning allowed; never used for superiority claims.",
+            "pilot": "12 distinct base coding tasks; validates runner, estimates paired discordance, runtime, failure rate, cost.",
+            "heldout": "60 confirmatory base coding tasks, 5 strata x 12; frozen before any arm result is observed.",
+            "research": "12 research/documentation tasks; exploratory extrapolation only, reported separately from the coding primary endpoint.",
+        },
+        "tasks": entries,
+    }
+    (ROOT / "registry.json").write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return registry
+
+
+if __name__ == "__main__":
+    reg = main()
+    print(f"generated {len(reg['tasks'])} tasks, registry {ROOT / 'registry.json'}")

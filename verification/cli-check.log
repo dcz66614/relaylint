@@ -1,0 +1,12 @@
+COMMAND: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "-m", "relaylint", "check", "--root", "/workspace/scratch/4f169f2ccf65/research/core-validation/demo", "--task", "task.json"]
+
+STDOUT
+{
+  "valid_structure": true,
+  "task_id": "demo",
+  "revision": 1,
+  "item_count": 4,
+  "evidence_check": "not performed by structural check"
+}
+
+STDERR

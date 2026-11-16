@@ -1,0 +1,156 @@
+{
+  "cap_tokens": 500000,
+  "cap_usd": 5,
+  "total_tokens": 507746,
+  "total_tokens_estimated": 0,
+  "calls": [
+    {
+      "label": "probe-plumbing",
+      "tokens": 12703,
+      "tokens_counted": 12703,
+      "estimated": false,
+      "at": "2026-11-15T01:43:30Z",
+      "note": "One-word probe to validate invocation + token-line format before the pilot; counted toward the cap."
+    },
+    {
+      "label": "live-pilot-add-feature-003-native",
+      "tokens": 26831,
+      "tokens_counted": 26831,
+      "estimated": false,
+      "at": "2026-11-15T01:44:32.953653Z"
+    },
+    {
+      "label": "live-pilot-add-feature-003-plain_handoff",
+      "tokens": 27081,
+      "tokens_counted": 27081,
+      "estimated": false,
+      "at": "2026-11-15T01:44:54.355238Z"
+    },
+    {
+      "label": "live-pilot-add-feature-003-relaylint",
+      "tokens": 13919,
+      "tokens_counted": 13919,
+      "estimated": false,
+      "at": "2026-11-15T01:45:15.743258Z"
+    },
+    {
+      "label": "live-pilot-add-feature-008-native",
+      "tokens": 27034,
+      "tokens_counted": 27034,
+      "estimated": false,
+      "at": "2026-11-15T01:45:37.635887Z"
+    },
+    {
+      "label": "live-pilot-add-feature-008-plain_handoff",
+      "tokens": 27256,
+      "tokens_counted": 27256,
+      "estimated": false,
+      "at": "2026-11-15T01:46:00.173563Z"
+    },
+    {
+      "label": "live-pilot-add-feature-008-relaylint",
+      "tokens": 27764,
+      "tokens_counted": 27764,
+      "estimated": false,
+      "at": "2026-11-15T01:46:26.491601Z"
+    },
+    {
+      "label": "live-pilot-locate-fix-001-native",
+      "tokens": 26855,
+      "tokens_counted": 26855,
+      "estimated": false,
+      "at": "2026-11-15T01:46:47.472429Z"
+    },
+    {
+      "label": "live-pilot-locate-fix-001-plain_handoff",
+      "tokens": 26904,
+      "tokens_counted": 26904,
+      "estimated": false,
+      "at": "2026-11-15T01:47:07.767663Z"
+    },
+    {
+      "label": "live-pilot-locate-fix-001-relaylint",
+      "tokens": 14090,
+      "tokens_counted": 14090,
+      "estimated": false,
+      "at": "2026-11-15T01:47:31.936450Z"
+    },
+    {
+      "label": "live-pilot-locate-fix-006-native",
+      "tokens": 27030,
+      "tokens_counted": 27030,
+      "estimated": false,
+      "at": "2026-11-15T01:47:51.421729Z"
+    },
+    {
+      "label": "live-pilot-locate-fix-006-plain_handoff",
+      "tokens": 27170,
+      "tokens_counted": 27170,
+      "estimated": false,
+      "at": "2026-11-15T01:48:10.820188Z"
+    },
+    {
+      "label": "live-pilot-locate-fix-006-relaylint",
+      "tokens": 27558,
+      "tokens_counted": 27558,
+      "estimated": false,
+      "at": "2026-11-15T01:48:29.730325Z"
+    },
+    {
+      "label": "live-pilot-locate-fix-011-native",
+      "tokens": 13769,
+      "tokens_counted": 13769,
+      "estimated": false,
+      "at": "2026-11-15T01:48:50.294738Z"
+    },
+    {
+      "label": "live-pilot-locate-fix-011-plain_handoff",
+      "tokens": 27152,
+      "tokens_counted": 27152,
+      "estimated": false,
+      "at": "2026-11-15T01:49:10.371287Z"
+    },
+    {
+      "label": "live-pilot-add-feature-003-native",
+      "tokens": 34913,
+      "tokens_counted": 34913,
+      "estimated": false,
+      "at": "2026-11-15T01:53:11.606060Z"
+    },
+    {
+      "label": "live-pilot-add-feature-003-plain_handoff",
+      "tokens": 28927,
+      "tokens_counted": 28927,
+      "estimated": false,
+      "at": "2026-11-15T01:53:42.471221Z"
+    },
+    {
+      "label": "live-pilot-add-feature-003-relaylint",
+      "tokens": 29189,
+      "tokens_counted": 29189,
+      "estimated": false,
+      "at": "2026-11-15T01:54:10.647851Z"
+    },
+    {
+      "label": "live-pilot-add-feature-008-native",
+      "tokens": 15607,
+      "tokens_counted": 15607,
+      "estimated": false,
+      "at": "2026-11-15T01:54:42.314438Z"
+    },
+    {
+      "label": "live-pilot-add-feature-008-plain_handoff",
+      "tokens": 14849,
+      "tokens_counted": 14849,
+      "estimated": false,
+      "at": "2026-11-15T01:55:09.703459Z"
+    },
+    {
+      "label": "live-pilot-add-feature-008-relaylint",
+      "tokens": 31145,
+      "tokens_counted": 31145,
+      "estimated": false,
+      "at": "2026-11-15T01:55:45.054733Z"
+    }
+  ]
+}

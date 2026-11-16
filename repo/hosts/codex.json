@@ -1,0 +1,121 @@
+{
+  "host": "codex",
+  "product": "Codex CLI / IDE host",
+  "version_binding": {
+    "doc_checked_at": "2026-11-14",
+    "doc_version": "0.167.0-alpha.4 (per 2026-11-14 spec read)",
+    "observed_version": "codex-cli 0.164.0-alpha.9",
+    "note": "Installed binary is OLDER than the version the spec read (0.167.0-alpha.4); doc status is per spec, not per installed binary."
+  },
+  "documentation": {
+    "mcp_stdio": {
+      "state": "supported",
+      "source": "https://developers.openai.com/codex/mcp",
+      "note": "stdio, Streamable HTTP; CLI and TOML config."
+    },
+    "cli": {
+      "state": "supported",
+      "source": "https://developers.openai.com/codex/mcp",
+      "note": "Local version and MCP management help verified in spec read."
+    },
+    "lifecycle_hooks": {
+      "state": "supported",
+      "source": "https://developers.openai.com/codex/hooks",
+      "note": "PreCompact, PostCompact, SessionStart, tool events, MCP tool hooks; Pre/PostModelRequest output is diagnostic only."
+    },
+    "context_inject": {
+      "state": "unverified",
+      "source": "https://developers.openai.com/codex/hooks",
+      "note": "PreModelRequest/PostModelRequest cannot rewrite request context or block requests; no verified inject path for RelayLint."
+    },
+    "context_replace": {
+      "state": "unsupported",
+      "source": "https://developers.openai.com/codex/hooks",
+      "note": "No documented full-context replace; model-request hooks are diagnostic only."
+    },
+    "usage_observable": {
+      "state": "unverified",
+      "source": null,
+      "note": "No documented RelayLint-visible usage API relied on."
+    },
+    "opaque_compaction": {
+      "state": "supported",
+      "source": "https://developers.openai.com/codex/hooks",
+      "note": "Provider compaction path is opaque; must not be treated as portable plaintext."
+    },
+    "enforce_gate": {
+      "state": "unverified",
+      "source": null,
+      "note": "MCP tool hook failure does not auto-block the host; gate enforcement unverified."
+    }
+  },
+  "observed": {
+    "mcp_stdio": {
+      "state": "supported",
+      "source": "repo/reports/live/adoption-v1.2.1.json (FIX-R1, 2026-11-15)",
+      "note": "Live Codex session called relaylint_check/compile/inspect/read via the registered stdio server; traffic logged by repo/tools/mcp_log_wrapper.py (3 session segments, 6 tool calls)."
+    },
+    "cli": {
+      "state": "supported",
+      "source": "repo/reports/live/adoption-v1.2.1.json (FIX-R1, 2026-11-15)",
+      "note": "codex mcp add/list/remove used live; registration removed afterwards and ~/.codex/config.toml restored byte-identical."
+    },
+    "lifecycle_hooks": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No live hook delivery recorded; hooks remain observe-only in the adapter."
+    },
+    "context_inject": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "PreModelRequest/PostModelRequest cannot rewrite request context or block requests; no verified inject path for RelayLint."
+    },
+    "context_replace": {
+      "state": "unsupported",
+      "source": "https://developers.openai.com/codex/hooks",
+      "note": "No documented full-context replace; model-request hooks are diagnostic only."
+    },
+    "usage_observable": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No documented RelayLint-visible usage API relied on."
+    },
+    "opaque_compaction": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "Provider compaction path is opaque; must not be treated as portable plaintext. No live opaque object presented in the adoption run."
+    },
+    "enforce_gate": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "MCP tool hook failure does not auto-block the host; gate enforcement unverified."
+    }
+  },
+  "local_observations": [
+    {
+      "command": "codex --version",
+      "observed_at": "2026-11-15T00:48:00Z",
+      "exit_code": 0,
+      "result": "codex-cli 0.164.0-alpha.9"
+    },
+    {
+      "command": "codex mcp --help",
+      "observed_at": "2026-11-15T00:48:00Z",
+      "exit_code": 0,
+      "result": "mcp subcommands listed (list/get/add/remove/login/logout)"
+    },
+    {
+      "command": "codex mcp list",
+      "observed_at": "2026-11-15T00:54:23Z",
+      "exit_code": 0,
+      "result": "lists 2 pre-existing user servers (dummy, turnkeep); RelayLint NOT registered; config not modified by this run"
+    },
+    {
+      "command": "FIX-R1 live adoption: 3 codex exec sessions (gpt-6-luna, low effort) via RelayLint MCP",
+      "observed_at": "2026-11-15T21:40:00Z",
+      "exit_code": 0,
+      "result": "session A: 4 MCP tool calls, pack matches local reference (pack_sha256 0b4bceee...); session B: relaylint_check(candidate=pack) valid=true, adoption-result.txt written with exact required lines; session C: stale pack rejected ('evidence hash mismatch'), no file written; 91,487 tokens total, cost unknown; registration removed, config restored byte-identical"
+    }
+  ],
+  "mode": "explicit"
+}

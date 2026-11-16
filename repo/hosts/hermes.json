@@ -1,0 +1,103 @@
+{
+  "host": "hermes",
+  "product": "Hermes Agent (Nous Research)",
+  "version_binding": {
+    "doc_checked_at": "2026-11-14",
+    "doc_version": null,
+    "observed_version": null,
+    "note": "No Hermes binary on this machine; native plugins are a separate R2 work item."
+  },
+  "documentation": {
+    "mcp_stdio": {
+      "state": "supported",
+      "source": "https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp",
+      "note": "Local stdio, HTTP; config mcp_servers."
+    },
+    "cli": {
+      "state": "supported",
+      "source": "https://hermes-agent.nousresearch.com/docs/reference/cli-commands",
+      "note": "hermes chat, hermes mcp entry points."
+    },
+    "lifecycle_hooks": {
+      "state": "supported",
+      "source": "https://hermes-agent.nousresearch.com/docs/developer-guide/plugins",
+      "note": "Python plugins, pre_llm_call inject, compaction observation, context-engine extension."
+    },
+    "context_inject": {
+      "state": "supported",
+      "source": "https://hermes-agent.nousresearch.com/docs/developer-guide/plugins",
+      "note": "pre_llm_call can append context on the current turn; default size limits and file-preview fallback apply."
+    },
+    "context_replace": {
+      "state": "unverified",
+      "source": "https://hermes-agent.nousresearch.com/docs/developer-guide/plugins",
+      "note": "context-engine plugin can replace the compression component; separate work item, not verified in R1."
+    },
+    "usage_observable": {
+      "state": "unverified",
+      "source": null,
+      "note": "No documented RelayLint-visible usage API relied on."
+    },
+    "opaque_compaction": {
+      "state": "supported",
+      "source": "https://hermes-agent.nousresearch.com/docs/developer-guide/plugins",
+      "note": "Native compaction observation exists; plugin callback failures may be logged and skipped."
+    },
+    "enforce_gate": {
+      "state": "unverified",
+      "source": null,
+      "note": "Some plugin callbacks are non-blocking; gate enforcement unverified."
+    }
+  },
+  "observed": {
+    "mcp_stdio": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; native plugins not attempted."
+    },
+    "cli": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; native plugins not attempted."
+    },
+    "lifecycle_hooks": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; native plugins not attempted."
+    },
+    "context_inject": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; native plugins not attempted."
+    },
+    "context_replace": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; native plugins not attempted."
+    },
+    "usage_observable": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; native plugins not attempted."
+    },
+    "opaque_compaction": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; native plugins not attempted."
+    },
+    "enforce_gate": {
+      "state": "unverified",
+      "source": "not_run",
+      "note": "No host session run in R1; native plugins not attempted."
+    }
+  },
+  "local_observations": [
+    {
+      "command": "which hermes",
+      "observed_at": "2026-11-15T00:54:23Z",
+      "exit_code": 1,
+      "result": "binary not found on PATH; no version observed"
+    }
+  ],
+  "mode": "explicit"
+}

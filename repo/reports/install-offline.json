@@ -1,0 +1,68 @@
+{
+  "task": "R0-11",
+  "generated_by": "clean venv flow + tests/test_install.py, run 2026-11-15",
+  "test_command": "PYTHONPATH=src python3 -m unittest tests.test_install",
+  "test_result": "Ran 2 tests, OK",
+  "build": {
+    "method": "python3 -m pip wheel . --no-deps --no-build-isolation -w dist/ --no-index (python -m build is NOT installed in this environment; setuptools 68.1.2 + wheel used, fully offline)",
+    "wheel": "repo/dist/relaylint-0.1.0-py3-none-any.whl",
+    "wheel_sha256": "d20bc9abe4de19ab2c245f97111d53567158e7613e28434782382ac2a3b54217",
+    "wheel_bytes": 12341,
+    "metadata": {
+      "name": "relaylint",
+      "version": "0.1.0",
+      "requires_python": ">=3.11",
+      "license": "MIT",
+      "required_dependencies": [],
+      "optional_extra": "mcp==1.29.0",
+      "entry_point": "relaylint = relaylint.__main__:main"
+    },
+    "note": "wheel rebuilt this run; previous delivered wheel sha was 59aa7aed7b56b82ec0c4c4653263c5f0e81bc9547ee7a6a04fdc68d60a139804"
+  },
+  "venv": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "venv_path": "/tmp/relaylint-install-sbk99lv2/venv",
+    "pip_install_exit": 0,
+    "pip_install_last_line": "Successfully installed relaylint-0.1.0",
+    "import_path": "/tmp/relaylint-install-sbk99lv2/venv/lib/python3.12/site-packages/relaylint/__init__.py",
+    "import_from_repo_src": false,
+    "PYTHONPATH_inherited": false
+  },
+  "demo": {
+    "exit": 0,
+    "checks": {
+      "valid_pack": true,
+      "tamper_rejected": true,
+      "undersized_budget_rejected": true,
+      "stale_evidence_rejected": true
+    },
+    "context_bytes": 838
+  },
+  "external_task": {
+    "loop_exits": {
+      "check": 0,
+      "compile": 0,
+      "validate": 0
+    },
+    "task_id": "external-task",
+    "pack_validated": true
+  },
+  "uninstall": {
+    "pip_uninstall_exit": 0,
+    "import_after_uninstall_exit": 1,
+    "user_task_unchanged": true
+  },
+  "python_versions": {
+    "tested": "3.12.3",
+    "minimum_declared": ">=3.11",
+    "3.11_status": "NOT tested on this machine (only Python 3.12.3 available); declared minimum is untested, not claimed"
+  },
+  "network": {
+    "required": false,
+    "mcp_sdk_installed_in_venv": false,
+    "core_runs_without_mcp": true
+  },
+  "not_claimed": [
+    "PyPI publication (no upload performed; local wheel only)"
+  ]
+}

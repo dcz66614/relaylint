@@ -1,0 +1,5 @@
+{
+  "self_cycle": "reject",
+  "long_cycle": "reject",
+  "long_chain": "pass_1000_items"
+}

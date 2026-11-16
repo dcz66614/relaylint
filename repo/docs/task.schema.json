@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:relaylint:task:v1",
+  "title": "RelayLint R0 Task Contract",
+  "description": "Explicit task input for a trusted local host. A contract does not override host policy. Roles filter output and are not authentication.",
+  "$comment": "Standard JSON Schema covers object shape, enumerations and structural limits. The x-* annotations document additional checks enforced by relaylint.core.check_task and its JSON loader. A generic JSON Schema validator alone is not a full RelayLint validator: it cannot enforce UTF-8 byte lengths, canonical serialized size, duplicate object keys, strict lexical integer types, item-id uniqueness, reference existence, acyclic dependencies or filesystem evidence checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "revision", "goal", "constraints", "items"],
+  "x-canonical-json-max-utf8-bytes": 8388608,
+  "x-runtime-checks": [
+    "Reject duplicate JSON object keys and non-finite numbers at parse time.",
+    "Reject UTF-8-invalid strings including unpaired surrogates.",
+    "Require Python int, not bool or float, for schema_version and revision.",
+    "Require unique items[*].id, existing depends_on references and an acyclic dependency graph.",
+    "Apply all x-max-utf8-bytes limits after UTF-8 encoding.",
+    "Evidence file checks occur during compilation/read/pack validation, not structural check. Files must be regular, <=16777216 bytes, inside the startup-bound root and not symlinks. Hash equality does not establish semantic truth."
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1, "x-strict-integer": true},
+    "task_id": {"$ref": "#/$defs/identifier"},
+    "revision": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807, "x-strict-integer": true},
+    "goal": {"$ref": "#/$defs/contractText"},
+    "constraints": {
+      "type": "array", "maxItems": 64,
+      "description": "Task-owner constraints as explicit task input; never elevated to system policy.",
+      "items": {"$ref": "#/$defs/contractText"}
+    },
+    "items": {
+      "type": "array", "maxItems": 1000,
+      "x-unique-item-property": "id",
+      "items": {"$ref": "#/$defs/item"}
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string", "minLength": 1, "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+    },
+    "contractText": {
+      "type": "string", "minLength": 1, "maxLength": 16384,
+      "pattern": "^[^\\u0000]*(?![\\s\\S])",
+      "x-max-utf8-bytes": 16384, "x-valid-utf8": true
+    },
+    "itemText": {
+      "type": "string", "minLength": 1, "maxLength": 1048576,
+      "pattern": "^[^\\u0000]*(?![\\s\\S])",
+      "x-max-utf8-bytes": 1048576, "x-valid-utf8": true,
+      "description": "Untrusted source data serialized as a JSON string; never promoted to policy. Quoting is not a guarantee that an LLM will resist prompt injection."
+    },
+    "path": {
+      "type": "string", "minLength": 1, "maxLength": 4096,
+      "x-max-utf8-bytes": 4096, "x-valid-utf8": true,
+      "pattern": "^[^/\\\\:\\u0000]+(?:/[^/\\\\:\\u0000]+)*(?![\\s\\S])",
+      "not": {"pattern": "(?:^|/)\\.{1,2}(?:/|(?![\\s\\S]))"},
+      "description": "Canonical relative POSIX path. Absolute paths, colon, backslash, NUL, empty segments, dot and dot-dot segments are forbidden. Runtime rejects symlinks and verifies confinement."
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/path"},
+        "sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}(?![\\s\\S])"}
+      }
+    },
+    "item": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "text", "kind", "roles", "mandatory", "depends_on"],
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "text": {"$ref": "#/$defs/itemText"},
+        "kind": {"type": "string", "enum": ["decision", "fact", "progress", "failed_attempt", "open_question", "tool_output"]},
+        "roles": {
+          "oneOf": [
+            {"const": ["*"]},
+            {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/identifier"}}
+          ]
+        },
+        "mandatory": {"type": "boolean"},
+        "depends_on": {
+          "type": "array", "uniqueItems": true,
+          "items": {"$ref": "#/$defs/identifier"},
+          "description": "Dependencies are atomic with a selected item; runtime checks existence and acyclicity. A required dependency hidden from the selected role blocks compilation."
+        },
+        "evidence": {"$ref": "#/$defs/evidence"}
+      }
+    }
+  }
+}

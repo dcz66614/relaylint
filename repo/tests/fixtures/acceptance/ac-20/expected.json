@@ -1,0 +1,5 @@
+{
+  "pre_commit": "no_half_event",
+  "post_commit_kill": "durable",
+  "integrity_check": "ok"
+}

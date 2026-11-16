@@ -1,0 +1,27 @@
+{
+  "task": "R1-07",
+  "platform": "windows",
+  "status": "unverified",
+  "reason": "No Windows execution environment on this machine. Linux contract tests do not prove OS behaviour.",
+  "contract_checks": {
+    "command_args": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "tests.test_path_portability.PurePathContractTests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "ran": 4,
+    "assertion_result": "Pure path-parse contract only: 4 tests, exit 0. No real Windows/macOS execution environment exists on this machine; no install, MCP stdio, SQLite restart or symlink behaviour was run there."
+  },
+  "not_run": [
+    "install",
+    "mcp_stdio",
+    "spaced_cjk_paths",
+    "sqlite_restart",
+    "symlink_junction_escape",
+    "powershell_commands"
+  ],
+  "generated_at": "2026-11-15T01:02:16.486825Z"
+}

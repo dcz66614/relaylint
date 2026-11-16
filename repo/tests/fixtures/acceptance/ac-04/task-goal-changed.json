@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "task_id": "task-a",
+  "revision": 1,
+  "goal": "changed goal",
+  "constraints": [
+    "只使用测试允许根目录。",
+    "不得把未满足的验收声明为完成。"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "A",
+      "kind": "fact",
+      "roles": [
+        "*"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    }
+  ]
+}

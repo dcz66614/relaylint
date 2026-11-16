@@ -1,0 +1,23 @@
+{
+  "run_id": "live-pilot-refactor-012-relaylint",
+  "task_id": "pilot-refactor-012",
+  "task_family": "pilot",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 22282,
+    "tokens_used": 28085,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.2.0/pilot-refactor-012/relaylint",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-15T20:39:50.109679Z",
+  "finished_at": "2026-11-15T20:40:12.391559Z"
+}

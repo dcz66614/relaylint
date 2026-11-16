@@ -1,0 +1,5 @@
+{
+  "exact_budget": "pass",
+  "context_decodes_utf8": true,
+  "no_mid_char_truncation": true
+}

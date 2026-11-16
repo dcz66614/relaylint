@@ -1,0 +1,12 @@
+{
+  "tampered_fields": [
+    "context",
+    "receipt.included_ids",
+    "role",
+    "revision",
+    "budget_bytes",
+    "snapshot_sha256"
+  ],
+  "expected": "reject_all",
+  "other_role_budget_control": "pass_r0_consistency_only"
+}

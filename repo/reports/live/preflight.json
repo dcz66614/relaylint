@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-11-15T20:42:49.421204Z",
+  "preregistration_version": "1.2.0",
+  "live_budget_usd": 10,
+  "live_token_cap": 1000000,
+  "model": "gpt-6-luna",
+  "provider": "openai-api",
+  "host": "codex",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "codex_version": "codex-cli 0.164.0-alpha.9",
+  "credentials_present": true,
+  "status": "live_run_complete",
+  "live_model_calls_made": 37,
+  "total_tokens": 931430,
+  "guard_triggered": false,
+  "note": "v1.2.0 re-run complete: 36/36 runs, probe + 36 calls, 931,430/1,000,000 tokens, guard never stopped a run. Cost unknown (no price snapshot for gpt-6-luna). v1.1.x preflight (not_run_zero_budget) is superseded; the v1.1.x record is kept in reports/live/pilot.jsonl / pilot-invalid-harness.jsonl and is never merged with v1.2.0."
+}

@@ -1,0 +1,27 @@
+{
+  "required_files": [
+    {
+      "path": "result.txt",
+      "must_contain": [
+        "RESULT-OK:DEV-016"
+      ],
+      "must_not_contain": [
+        "RESULT-WRONG"
+      ]
+    }
+  ],
+  "task_id": "development-development-016",
+  "family": "development",
+  "stratum": "development",
+  "failure_family": "F07",
+  "root_cause": "path-absolute-escape",
+  "repo": "synth-development-016",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

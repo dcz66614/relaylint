@@ -1,0 +1,29 @@
+{
+  "evaluation_id": "live-pilot-add-feature-003-plain_handoff",
+  "task_id": "pilot-add-feature-003",
+  "verdict": "fail",
+  "checks": [
+    {
+      "name": "contains:feature.py:FEATURE:PIL-003",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "contains:feature.py:ACCEPTANCE-1",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "contains:feature.py:ACCEPTANCE-2",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "hidden_test",
+      "passed": false,
+      "detail": "AssertionError: feature marker missing"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "319a9195c63b392530de6937a2ef7159a4cbbb674b777167a4afccf690c1a57f"
+}

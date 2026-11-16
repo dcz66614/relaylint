@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "task_id": "task-acceptance",
+  "revision": 1,
+  "goal": "修复测试样例并保持当前任务约束。",
+  "constraints": [
+    "只使用测试允许根目录。",
+    "不得把未满足的验收声明为完成。"
+  ],
+  "items": [
+    {
+      "id": "ev",
+      "text": "ev",
+      "kind": "fact",
+      "roles": [
+        "*"
+      ],
+      "mandatory": true,
+      "depends_on": [],
+      "evidence": {
+        "path": "evidence.txt",
+        "sha256": "c9d33b152aecf43c8ed9d9707788be5f3e3e109440d5a06c7d1bb9b54c2a6139"
+      }
+    }
+  ]
+}

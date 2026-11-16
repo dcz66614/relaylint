@@ -1,0 +1,5 @@
+{
+  "symlink_escape": "reject",
+  "pinned_root_survives_replacement": true,
+  "skip_if_symlink_unsupported": true
+}

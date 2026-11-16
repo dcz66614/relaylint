@@ -1,0 +1,63 @@
+{
+  "task": "R0-07",
+  "generated_by": "tests/test_budget.py, run 2026-11-15",
+  "test_command": "PYTHONPATH=src python3 -m unittest tests.test_budget",
+  "test_result": "Ran 9 tests, OK",
+  "measured_example": {
+    "context_bytes": 393,
+    "envelope_bytes": 954,
+    "budget_bytes": 16384,
+    "budget_scope": "context_utf8_bytes_only",
+    "envelope_larger_than_context": true
+  },
+  "findings": [
+    {
+      "case": "receipt_vs_independent_count",
+      "result": "pass",
+      "detail": "receipt.context_bytes == len(context.encode('utf-8')) in every pack"
+    },
+    {
+      "case": "empty_zero_negative_bool_float_budget",
+      "result": "pass",
+      "detail": "0, -1, -100, True, 1.5 all ValidationError"
+    },
+    {
+      "case": "exact_vs_minus_one",
+      "result": "pass",
+      "detail": "exact budget passes; size-1 raises BudgetError"
+    },
+    {
+      "case": "cjk_emoji",
+      "result": "pass",
+      "detail": "'完成状态📋' x10 billed per UTF-8 byte (bytes > chars); context decodes cleanly, no mid-character truncation; exact passes, -1 fails"
+    },
+    {
+      "case": "mandatory_over_budget",
+      "result": "pass",
+      "detail": "BudgetError 'required contract, mandatory items, and dependencies exceed budget'; previously written context file byte-identical afterwards"
+    },
+    {
+      "case": "optional_row_billing",
+      "result": "pass",
+      "detail": "adding one optional row grows context_bytes by exactly its serialized row bytes (row + newline); text-only budget fails, proving header/CONTRACT/UNTRUSTED_ITEMS markers are billed"
+    },
+    {
+      "case": "budget_scope",
+      "result": "pass",
+      "detail": "budget_scope=context_utf8_bytes_only; envelope bytes reported separately and larger than context bytes"
+    },
+    {
+      "case": "token_budget",
+      "result": "pass",
+      "detail": "no token field or token parameter exists; strict token mode is unsupported, not approximated (bytes != len//4)"
+    },
+    {
+      "case": "optional_stops_at_budget",
+      "result": "pass",
+      "detail": "optional items omitted with reason budget; context_bytes <= budget"
+    }
+  ],
+  "limits": [
+    "host/token budget unverified: v1 guarantees context UTF-8 bytes only, not envelope, MCP framing, host prompts or model tokens"
+  ]
+}

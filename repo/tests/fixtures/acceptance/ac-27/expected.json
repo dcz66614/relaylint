@@ -1,0 +1,10 @@
+{
+  "tools": [
+    "relaylint_check",
+    "relaylint_compile",
+    "relaylint_inspect",
+    "relaylint_read"
+  ],
+  "sdk": "mcp==1.29.0",
+  "note": "real official-SDK stdio loop; skip blocked_external when SDK missing"
+}

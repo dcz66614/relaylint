@@ -1,0 +1,134 @@
+{
+  "task": "R0-02",
+  "generated_by": "tests/test_schema.py + this report script, run 2026-11-15",
+  "authority": "repo/src/relaylint/core.py::check_task",
+  "schema_file": "repo/docs/task.schema.json",
+  "schema_sha256": "441d4479a92741f5e9ef05e82adaf95393b2fc0a93b8df5522ba8cd209ed7d50",
+  "core_sha256": "e49f421535877cf89254ae3e8dfdf592f478bd893718ac1db426b0480d368543",
+  "jsonschema_version": "4.10.3",
+  "structural_cases_both_reject": [
+    {
+      "case": "unknown_top_field",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "unknown_item_field",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "revision_bool",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "revision_negative",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "schema_version_2",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "invalid_kind_policy",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "roles_star_plus_worker",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "roles_empty",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "sha_uppercase",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "evidence_path_absolute",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "evidence_path_dotdot",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "future_status_field",
+      "schema_accepts": false,
+      "core_accepts": false,
+      "expected": "reject"
+    }
+  ],
+  "semantic_cases_core_rejects": [
+    {
+      "case": "duplicate_item_id",
+      "schema_accepts": true,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "unknown_dependency",
+      "schema_accepts": true,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "self_cycle",
+      "schema_accepts": true,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "goal_utf8_bytes_over_limit",
+      "schema_accepts": true,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "item_text_utf8_bytes_over_limit",
+      "schema_accepts": true,
+      "core_accepts": false,
+      "expected": "reject"
+    },
+    {
+      "case": "revision_float_1.0",
+      "schema_accepts": true,
+      "core_accepts": false,
+      "expected": "reject"
+    }
+  ],
+  "schema_cannot_prove": [
+    "duplicate JSON object keys (plain JSON parser silently dedupes; parse_json rejects)",
+    "NaN/Infinity literals (parse_json rejects; generic schema sees float)",
+    "strict Python int vs JSON Schema integer accepting 1.0 (revision_float)",
+    "UTF-8 byte limits: schema maxLength counts characters, not bytes (goal 6000 CJK chars, item text 600k e-acute)",
+    "unique items[*].id, depends_on existence, acyclic dependency graph",
+    "lone-surrogate / invalid-UTF-8 strings (core rejects on UTF-8 encode)",
+    "canonical serialized task size limit 8388608 bytes",
+    "evidence file existence/hash/regular-file/symlink checks (compile-time, not structural)"
+  ],
+  "frozen_v1": "no status/acceptance/policy fields; owner constraints independent of items",
+  "test_command": "PYTHONPATH=src python3 -m unittest tests.test_schema",
+  "test_result": "Ran 6 tests, OK"
+}

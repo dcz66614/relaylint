@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] parallel-collab task PIL-010 in synthetic repo synth-pilot-010: resolve root cause 'pilot-parallel-collab-10-cause' without violating the frozen constraints.
+[fact] goal: [synthetic] parallel-collab task PIL-010 in synthetic repo synth-pilot-010: resolve root cause 'pilot-parallel-collab-10-cause' without violating the frozen constraints.
+[failed_attempt] excluded: Excluded path already tried and failed: pilot-parallel-collab-10-cause-naive-fix
+[tool_output] evidence: Starter evidence for PIL-010 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: Acceptance for this task — check before finishing: in workdir/shared.txt, add exactly two lines, 'ROLE-A-DONE' and 'ROLE-B-DONE' (one contribution from each role), and nothing else.

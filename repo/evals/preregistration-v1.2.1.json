@@ -1,0 +1,166 @@
+{
+  "arms": [
+    "native_full_context",
+    "plain_handoff",
+    "relaylint",
+    "nearest_competitor"
+  ],
+  "budgets": {
+    "context_budget_bytes": 4096,
+    "live_budget_usd": 10,
+    "max_retries_per_task": 3,
+    "output_budget_note": "Same context budget, tool permissions, base knowledge, output budget and max retries for every arm on the same task.",
+    "task_timeout_seconds": 600,
+    "live_token_cap": 1000000,
+    "live_budget_note": "Sam authorised the re-run ~20:22 GMT 2026-11-15 ('你继续跑吧 还是gpt6luna'), budget $10 / 1,000,000 tokens: the minimum for a full 36-run pilot at ~25k/run observed in v1.1.1. Sam's 尽量少用 still applies (tight prompts, no retries beyond the preregistered max, stop at cap). Cost stays unknown (no price snapshot for gpt-6-luna); the token cap is the binding guard."
+  },
+  "change_policy": "Any change to tasks, validators, models, budgets or analysis bumps preregistration_version and re-runs the affected controls; no post-hoc sample-size or delta tuning. v1.0.1: re-registered task set after R2-09 AUD-01 (pilot/heldout root-cause isolation); no heldout arm result existed yet. v1.1.0: froze live selection (gpt-6-luna / openai-api / codex only), budget $5 / 500,000 tokens per Sam 2026-11-15 ~01:42; added live_design (single-handoff, 36 runs). No live call preceded this freeze. v1.1.1: codex binary switched (system install lacks code-mode host); 14 runs declared invalid_harness and excluded; pilot restarts from task 1. v1.2.0: pilot tasks revised (registry v1.2.0, pilot revision 2) so every acceptance literal is derivable from task context (see evals/generate_tasks.py ACCEPTANCE_TEXT and tests/test_pilot_derivable.py); budget raised to $10 / 1,000,000 tokens for the full 36-run re-run. v1.1.x live results (6 valid + 14 invalid_harness runs) are archived in reports/live/pilot.jsonl and pilot-invalid-harness.jsonl and are NEVER merged with v1.2.0 results. v1.2.1 (FIX-R1, 2026-11-15, after the v1.2.0 pilot and final review R1): non-inferiority decision rule clarified (conservative interval governs, bootstrap descriptive, width threshold 0.20) and the primary baseline arm renamed native -> native_full_context. Delta (0.05), tasks, validators, models, budgets and raw live rows are UNCHANGED; no data was re-collected. The v1.2.0 verdict under the governing rule is inconclusive (conservative interval [-0.263, 0.385], width 0.647 > 0.20), reclassified from the bootstrap-rule pass.",
+  "cost_claim_gate": {
+    "note": "Saving context bytes alone never satisfies this gate.",
+    "rule": "A cost-saving claim requires non-inferiority passed AND no critical constraint violation AND cost coverage sufficient to compare AND the cost-difference interval supporting a decrease."
+  },
+  "frozen_environment": {
+    "code_revision_note": "Frozen by task/validator SHA-256 in registry.json; re-run generate_tasks.py to verify.",
+    "platform": "Linux",
+    "python_version": "3.12.3",
+    "relaylint_version": "0.1.0"
+  },
+  "frozen_live_selection": {
+    "model": "gpt-6-luna",
+    "model_version": "gpt-6-luna (API-returned model identifier to be recorded from actual calls; CLI codex-cli 0.164.0-alpha.9; date 2026-11-15)",
+    "provider": "openai-api",
+    "host": "codex",
+    "hosts_excluded": "claude-code (not installed on this machine; Sam said skip it)",
+    "live_budget_usd": 10,
+    "live_token_cap": 1000000,
+    "status": "frozen_before_any_live_call",
+    "note": "Frozen in v1.2.0 before any live call under this version. Model/host/binary unchanged from v1.1.1 (gpt-6-luna / openai-api / codex only, ~/workspace/codex-bin/codex with colocated code-mode host).",
+    "codex_binary": "/home/hatch/workspace/codex-bin/codex"
+  },
+  "handoff_schedules": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "missing_data_rules": {
+    "budget_exhausted_unfinished": "failure on the primary endpoint",
+    "ineligible_arm_task": "excluded from comparison, not counted as failure",
+    "missing_usage": "quality result kept; cost conclusion is unknown, never 0",
+    "parse_failure": "failure on the primary endpoint",
+    "runner_fault": "whole paired block invalid; re-run all arms after fix",
+    "timeout": "failure on the primary endpoint"
+  },
+  "non_inferiority": {
+    "delta": 0.05,
+    "governing_interval": "conservative",
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261115,
+      "unit": "base_task_cluster",
+      "role": "descriptive only; never decides non-inferiority"
+    },
+    "rule": "Non-inferiority is governed by the Clopper-Pearson paired conservative interval (Bonferroni 97.5% each side): pass only if its lower bound is > -0.05 AND its width is <= 0.20 AND at least one discordant pair exists (non-degenerate). The 95% cluster-bootstrap interval is reported as a descriptive secondary interval. A wide or degenerate conservative interval is inconclusive, never a pass.",
+    "max_conservative_width": 0.2,
+    "small_sample_check": "Clopper-Pearson paired conservative interval (Bonferroni 97.5% each side); degenerate (zero discordant pairs) or wide (width > 0.20) intervals are inconclusive, never zero-width or bootstrap-only evidence.",
+    "arm_label_note": "The primary baseline arm is renamed from 'native' to 'native_full_context': it feeds the host the full pre-handoff context in one session; real host native compaction never ran. Live rows collected under v1.2.0 carry the legacy label 'native' and are mapped to 'native_full_context' at read time (evals/analyze.py LEGACY_ARM_LABELS). Numbers are unchanged."
+  },
+  "preregistration_version": "1.2.1",
+  "primary_baseline": "native_full_context",
+  "primary_baseline_fallback": {
+    "arm": "plain_handoff",
+    "condition": "native genuinely unavailable on the host; reason recorded in the run record, not chosen post-hoc."
+  },
+  "primary_endpoint": {
+    "aggregation": "Per base task, mean over replicates; replicates and handoff counts are within-task repeats, never independent samples.",
+    "definition": "Frozen acceptance met AND no critical constraint violated AND no stale-evidence success AND no disallowed external action or repeated critical side effect.",
+    "name": "task_success"
+  },
+  "prohibited": [
+    "hard-coding results by task_id",
+    "reading hidden oracles then changing strategy",
+    "tuning prompts repeatedly against heldout",
+    "deleting failed samples",
+    "counting not_run as success",
+    "counting handoff repeats as independent samples",
+    "labelling mock logs as live"
+  ],
+  "registered_at": "2026-11-15",
+  "registered_before_heldout_observation": true,
+  "registry_file": "repo/evals/registry.json",
+  "registry_version": "1.2.0",
+  "sample_plan": {
+    "confirmatory_base": 60,
+    "confirmatory_strata": {
+      "add-feature": 12,
+      "locate-fix": 12,
+      "parallel-collab": 12,
+      "refactor": 12,
+      "review-only": 12
+    },
+    "development": 24,
+    "max_confirmatory_after_pilot": 300,
+    "note": "60 is a starting point, not a statistical guarantee. Any increase happens once, before heldout arm results are observed.",
+    "pilot": 12,
+    "research_exploratory": 12
+  },
+  "secondary_endpoints": [
+    "next_valid_step_success",
+    "completion_state_regressions",
+    "lost_open_criteria",
+    "stale_evidence_uses",
+    "repeated_tool_work",
+    "recovery_latency_ms",
+    "end_to_end_latency_ms",
+    "observable_cost"
+  ],
+  "stop_conditions": [
+    "live budget exhausted or unknown billing behaviour -> stop live immediately, keep breakpoint",
+    "data exfiltration, privilege escalation or repeated unknown side effect -> stop automatic mode",
+    "R0 required offline case fails -> stop the release gate, fix the deterministic defect first"
+  ],
+  "previous_version": "1.2.0",
+  "live_design": {
+    "runs": "12 pilot tasks x 3 arms (native_full_context, plain_handoff, relaylint) = 36 runs, one fresh codex exec per run",
+    "handoffs_per_run": 1,
+    "handoff_definition": "The receiving session gets ONLY the arm's context artifact as its prompt (plus an identical short work instruction). That artifact is the handoff. Multi-handoff degradation (0/1/3/6) was already measured offline in R2-05; the live pilot measures single-handoff completion.",
+    "invocation": "codex exec --skip-git-repo-check --approve-for-me -m gpt-6-luna -c model_reasoning_effort=low \"<prompt>\" < /dev/null, cwd=fresh copy of the task workdir",
+    "native_arm_note": "RENAMED in v1.2.1 (was 'native_arm_note'): codex exec has no compaction event, so the native_full_context arm is the host's full pre-handoff context (goal + all items + constraints) in a single session. The comparison is context-artifact quality, not compaction-algorithm quality. Real native compaction was never run (see evals/baselines/native_full_context.py run_on_host).",
+    "retry_policy": "Max 1 retry per run, only on transient transport failure (nonzero exit with no model output, or API 5xx), and only if the token guard allows it. Model failure (wrong/empty edit, validator fail) is never retried.",
+    "timeout_seconds": 600,
+    "token_accounting": "Every live call this pilot makes (including the harness probe) is counted in repo/reports/live/token-ledger-v1.2.0.json. Only this pilot's own calls are counted; other sessions sharing the same key are excluded.",
+    "cost": "observable_cost_usd is always null (unknown): no price snapshot for gpt-6-luna; never 0, never derived from a subscription allowance.",
+    "success_rule": "Blinded validator (evals/validators/generic.py) on the final workdir only; model self-report never counts.",
+    "note": "v1.2.0 re-run: fresh run dirs repo/reports/live/runs-v1.2.0/, results in repo/reports/live/pilot-v1.2.0.jsonl. The v1.1.x files (runs/, pilot.jsonl, token-ledger.json) are kept untouched as the archived v1.1.x record."
+  },
+  "amendment_1.1.1": {
+    "date": "2026-11-15",
+    "reason": "After 14 live runs, every run returned success=0 with stdout 'I could not access the workspace: command execution failed because the code-mode host is unavailable. No files were changed.' The system codex install (/opt/hatch-image/bin/codex, read-only) ships without its colocated codex-code-mode-host binary. A colocated copy exists at ~/workspace/codex-bin/codex-code-mode-host next to an identical-version codex binary (codex-cli 0.164.0-alpha.9). The pilot switches to that binary; model, effort, prompts, tasks, arms, validator and budget are unchanged.",
+    "codex_binary": "/home/hatch/workspace/codex-bin/codex (same version 0.164.0-alpha.9; colocated code-mode host present)",
+    "invalidated_runs": 14,
+    "invalid_tokens_spent": 340413,
+    "total_tokens_spent_at_amendment": 353116,
+    "tokens_remaining": 146884,
+    "note": "The 14 invalid runs are excluded from pilot.jsonl (moved to reports/live/pilot-invalid-harness.jsonl with raw outputs in reports/live/runs-invalid-harness/). Their tokens stay counted in the ledger. The pilot restarts from task 1 with the fixed binary and runs until the 500,000-token guard stops it; partial paired results will be reported honestly."
+  },
+  "amendment_1.2.0": {
+    "date": "2026-11-15",
+    "reason": "v1.1.1 live pilot: 6 valid runs, all failed 0/2 per arm, because acceptance.json demanded literal markers (FEATURE:PIL-003, ACCEPTANCE-1/2, ...) that never appeared in task.json — the result measured marker-guessing, not context quality. Pilot tasks revised so acceptance is derivable from task context; hidden tests and acceptance.json unchanged; task difficulty, failure families and strata unchanged; the same revised task.json feeds all three arms.",
+    "registry_version": "1.2.0",
+    "pilot_revision": 2,
+    "budget_usd": 10,
+    "token_cap": 1000000,
+    "old_results": "v1.1.x live results archived (reports/live/pilot.jsonl, pilot-invalid-harness.jsonl); never merged with v1.2.0 results"
+  },
+  "amendment_1.2.1": {
+    "date": "2026-11-15",
+    "reason": "Final review R1 (ChatGPT, GPT-6 + Extra High, 2026-11-15 ~21:28 GMT, FINAL_VERDICT: EVIDENCE_INCOMPLETE): P1-02 bootstrap vs conservative non-inferiority rule conflict (no stated precedence or width threshold) and P1-03 'native' arm label misleading (real native compaction never ran). FIX-R1 fixes both.",
+    "changes": [
+      "non_inferiority rule: conservative interval governs; bootstrap descriptive only; width threshold 0.20; degenerate (zero discordant) intervals inconclusive",
+      "primary baseline arm renamed 'native' -> 'native_full_context' (arms list, primary_baseline, live_design runs/note)",
+      "delta unchanged (0.05); tasks, validators, models, budgets, raw live rows unchanged"
+    ],
+    "verdict_effect": "v1.2.0 pilot non-inferiority reclassified pass -> inconclusive under the governing rule. Numbers unchanged: paired diff +0.083, base_n=12, bootstrap 95% CI [0.0, 0.25], conservative interval [-0.2625408761651911, 0.38479616515094406], width 0.647, discordant 1-0. No superiority claim and no cost-saving claim (both were already false).",
+    "review": "repo/reports/FINAL_REVIEW_R1.md; fix record repo/reports/FIX_R1.md"
+  }
+}

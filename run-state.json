@@ -1,0 +1,2033 @@
+{
+ "schema_version": 1,
+ "project": "RelayLint",
+ "meaning": "Muse execution checkpoint, not the core Task v1 contract",
+ "started_at": "2026-11-15T00:37:00Z",
+ "updated_at": "2026-11-15T23:03:58.802452Z",
+ "current_release": "R2",
+ "current_task_id": "FIX-R3",
+ "source_revision_or_manifest": "Delivery v1.2.3 (FIX-R3): MANIFEST.json format_version 2 over the full delivery tree; see repo/reports/FIX_R3.md for the fix record (file count, bytes and SHA-256 are in the FIX-R3 completion report and the Drive upload).",
+ "environment": {
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python_version": "3.12.3",
+  "sqlite_version": "3.45.1",
+  "mcp_sdk_version": "1.29.0 (isolated venv ~/workspace/relaylint/mcp-venv/bin/python; system python still has no mcp)",
+  "available_hosts": [
+   "codex-cli 0.164.0-alpha.9 (binary present, no live session)"
+  ]
+ },
+ "authorization": {
+  "local_project_edits": true,
+  "live_api_budget_usd": 10,
+  "external_publication": false,
+  "external_messages": false,
+  "notes": "Live budget $10 / 1,000,000 tokens authorised by Sam for the v1.2.0 re-run (~20:22 GMT 2026-11-15); FIX-R1 live adoption used 3 further Codex calls (91,487 tokens) under the same authorisation scope (parent agent: max 3 calls). Cost unknown (no price for gpt-6-luna); tokens 931,430 (pilot) + 91,487 (adoption). Replace only with evidence of authority in the actual execution environment."
+ },
+ "tasks": {
+  "R0-01": {
+   "status": "passed_local",
+   "changed_files": [
+    "run-state.json",
+    "repo/reports/baseline/environment.json",
+    "repo/reports/baseline/unittest.txt",
+    "repo/reports/baseline/demo.json",
+    "repo/reports/baseline/demo-pack.json",
+    "repo/reports/baseline/demo.stdout.txt",
+    "repo/reports/baseline/demo.stderr.txt"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "started_at": "2026-11-15T00:37:00Z",
+     "finished_at": "2026-11-15T00:37:00Z",
+     "exit_code": 0,
+     "assertion_result": "Ran 29 tests, OK (skipped=1: test_real_mcp_stdio_round_trip, mcp SDK not installed)",
+     "evidence_path": "repo/reports/baseline/unittest.txt",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "relaylint",
+      "demo",
+      "--output",
+      "/tmp/relaylint-demo-fresh"
+     ],
+     "working_directory": "repo",
+     "started_at": "2026-11-15T00:37:00Z",
+     "finished_at": "2026-11-15T00:37:00Z",
+     "exit_code": 0,
+     "assertion_result": "demo-result.json: 4/4 checks true, context_bytes 838, budget 1400, budget_scope context_utf8_bytes_only",
+     "evidence_path": "repo/reports/baseline/demo.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "env",
+      "-i",
+      "bash",
+      "-c",
+      "python3 -m relaylint demo --output /tmp/relaylint-demo-fresh2"
+     ],
+     "working_directory": "repo",
+     "started_at": "2026-11-15T00:37:00Z",
+     "finished_at": "2026-11-15T00:37:00Z",
+     "exit_code": 0,
+     "assertion_result": "fresh-shell repeat demo identical result (context 838 bytes, 4/4 checks)",
+     "evidence_path": "repo/reports/baseline/demo.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [
+    "MCP SDK (mcp==1.29.0) not installed in this environment; test_real_mcp_stdio_round_trip skipped (1 skip). R1-01 will need install attempt; if network unavailable it is blocked_external."
+   ],
+   "decision_reason": "Baseline reproduced from delivered reference kernel; no code changed in R0-01.",
+   "next_action": "R0-02 schema contract freeze and verification."
+  },
+  "R0-02": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tests/test_schema.py",
+    "repo/reports/schema-contract.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_schema"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 6 tests, OK (33 structural counterexamples rejected by both schema and core; 6 semantic cases rejected by core only)",
+     "evidence_path": "repo/reports/schema-contract.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [],
+   "decision_reason": "core.py check_task is authority; schema gaps (duplicate keys, NaN, float-as-int, UTF-8 byte limits, id uniqueness, dep existence/acyclicity) documented in report, not claimed as schema-covered.",
+   "next_action": "R0-03 evidence boundaries."
+  },
+  "R0-03": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tests/test_evidence.py",
+    "repo/reports/evidence-boundaries.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_evidence"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 15 tests, OK (skipped=1: chmod-000 unreadable evidence, session runs as root)",
+     "evidence_path": "repo/reports/evidence-boundaries.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [
+    "chmod-000 unreadable-evidence sub-case cannot run as root; recorded as skip in the report, not as pass."
+   ],
+   "decision_reason": "All evidence boundaries exercised against real files; pinned-root test corrected to match real behaviour (fresh binding through a symlinked path is refused).",
+   "next_action": "R0-04 SQLite persistence/CAS/idempotency."
+  },
+  "R0-04": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tests/_store_worker.py",
+    "repo/tests/test_store.py",
+    "repo/reports/store-transactions.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_store"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 9 tests, OK: cross-process restart persistence, 2-process CAS race 1 winner/1 ConflictError + rev3 re-append, idempotent replay same event_id, same-key-different-payload ConflictError, pre-commit trigger rollback, post-commit SIGKILL durable, integrity_check ok",
+     "evidence_path": "repo/reports/store-transactions.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [],
+   "decision_reason": "All store checks are independent-process, not in-process threads; no in-memory dict stands in for SQLite.",
+   "next_action": "R0-05 task scope and trusted roles."
+  },
+  "R0-05": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tests/test_task_scope.py",
+    "repo/reports/task-scope.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_task_scope"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 7 tests, OK: cross-task isolation, role filtering, invisible mandatory dep AccessError, authority-change invalidation, old-task-vs-head behaviour, no-auth role semantics, AC-25 injection-as-data",
+     "evidence_path": "repo/reports/task-scope.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [],
+   "decision_reason": "Role trust boundary documented from the schema text itself; no authentication capability invented.",
+   "next_action": "R0-06 dependency closure and determinism."
+  },
+  "R0-06": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tests/test_compiler.py",
+    "repo/reports/dependency-selection.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_compiler"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 11 tests, OK: multi-hop/shared closure, missing dep, self/long cycles, 1000-chain, atomic optional group, repeat determinism, shuffled-order stable context/receipt",
+     "evidence_path": "repo/reports/dependency-selection.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [],
+   "decision_reason": "Shuffled-order nuance recorded honestly: context/receipt stable, snapshot hash differs with list order.",
+   "next_action": "R0-07 byte budget boundaries."
+  },
+  "R0-07": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tests/test_budget.py",
+    "repo/reports/budget-boundaries.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_budget"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 9 tests, OK: exact/-1 byte boundaries, CJK/emoji UTF-8 billing, mandatory-over-budget preserves prior context, row-level re-serialization billing, budget_scope + envelope bytes, no token capability",
+     "evidence_path": "repo/reports/budget-boundaries.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [],
+   "decision_reason": "Budget semantics verified against len(context.encode('utf-8')) independently; token mode recorded as unsupported, not approximated.",
+   "next_action": "R0-08 package integrity and authoritative recompilation."
+  },
+  "R0-08": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tests/test_validate.py",
+    "repo/reports/validation-tampering.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_validate"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 7 tests, OK: valid pack passes; 12 single-field tampers rejected with/without recomputed pack hash; forged body+evidence with recomputed hashes rejected; other-role/budget control passes R0 (boundary noted); authority/evidence change invalidates; hash-not-auth demonstrated",
+     "evidence_path": "repo/reports/validation-tampering.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [],
+   "decision_reason": "Two test-expectation corrections were real behaviour, not implementation bugs: undersized budget raises BudgetError (still a rejection); recomputing pack_sha256 after tampering that field restores the original pack.",
+   "next_action": "R0-09 offline acceptance fixtures and runner."
+  },
+  "R0-09": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tests/fixtures/acceptance/ac-01..ac-26",
+    "repo/tools/run_acceptance.py",
+    "repo/reports/acceptance-offline.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "tools/run_acceptance.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "23 R0 cases pass, 0 fail, 0 skip; AC-22/23/24 not_implemented (R1)",
+     "evidence_path": "repo/reports/acceptance-offline.json",
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "tools/run_acceptance.py",
+      "--output",
+      "/tmp/acceptance-negative.json"
+     ],
+     "working_directory": "repo",
+     "exit_code": 1,
+     "assertion_result": "NEGATIVE CONTROL with RELAYLINT_SRC=/tmp/neg-src (validate_candidate neutered to always pass): AC-04/AC-15/AC-16/AC-21 fail, runner exits 1; real src verified unchanged (grep + diff show only the temp copy differs)",
+     "evidence_path": "/tmp/acceptance-negative.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [],
+   "decision_reason": "Runner uses fixed expectations from fixture expected.json, runs each case in its own temp dir, and exits non-zero on any required failure; negative control proves it catches a broken validator.",
+   "next_action": "R0-10 CLI end-to-end."
+  },
+  "R0-10": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tests/test_cli.py",
+    "repo/examples/cli/task.json",
+    "repo/examples/cli/evidence.txt",
+    "repo/examples/cli/pack.json",
+    "repo/examples/cli/README.md",
+    "repo/reports/cli-e2e.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_cli"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 11 tests, OK: real --help flags, check->compile->validate across processes, demo 838 bytes 4/4, malformed/stale/budget errors exit 2 with JSON stderr, stdout purity, no outside-root leak, CLI commit idempotent replay, serve without MCP SDK exits 2 ImportError",
+     "evidence_path": "repo/reports/cli-e2e.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [],
+   "decision_reason": "serve is the only CLI path needing the uninstalled MCP SDK; recorded as a clean ImportError exit 2, not a pass.",
+   "next_action": "R0-11 clean-environment offline install."
+  },
+  "R0-11": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/dist/relaylint-0.1.0-py3-none-any.whl",
+    "repo/tests/test_install.py",
+    "repo/reports/install-offline.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_install"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 2 tests, OK: wheel metadata (0.1.0, >=3.11, MIT, entry point, no required deps) + clean venv --no-index install, import from venv site-packages, demo 4/4, external task check/compile/validate, uninstall leaves user task files byte-identical",
+     "evidence_path": "repo/reports/install-offline.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [
+    "python -m build is not installed; wheel built offline with pip wheel --no-deps --no-build-isolation (setuptools 68.1.2 + wheel). Python 3.11 minimum declared but NOT tested (only 3.12.3 on this machine)."
+   ],
+   "decision_reason": "Wheel rebuilt this run (sha d20bc9ab...); install verified from the fresh wheel, not the delivered one.",
+   "next_action": "R0-12 R0 release gate."
+  },
+  "R0-12": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/reports/R0_GATE.json",
+    "repo/reports/R0_LIMITATIONS.md",
+    "repo/reports/gate-unittest.txt",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 106 tests, OK (skipped=2: MCP stdio SDK missing, chmod-000 as root)",
+     "evidence_path": "repo/reports/gate-unittest.txt",
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "tools/run_acceptance.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "23/23 required R0 cases pass; AC-22/23/24 not_implemented (R1)",
+     "evidence_path": "repo/reports/acceptance-offline.json",
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "relaylint",
+      "demo",
+      "--output",
+      "/tmp/gate-cli/demo"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "demo 4/4 checks true, context 838/1400 bytes",
+     "evidence_path": "/tmp/gate-cli/demo/demo-result.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [],
+   "decision_reason": "Gate re-ran the full suite, the acceptance runner and the CLI loop from scratch; limitations (byte budget, role trust, integrity-not-auth, no head connection, Linux/Python 3.12.3 only) verified present in actual outputs.",
+   "next_action": "R0 CLOSED (ready). Next: R1-01 MCP SDK stdio loop (blocked: SDK not installed, needs network) and R1-03 expected role/budget + head binding."
+  },
+  "R1-01": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tests/mcp_harness.py",
+    "repo/tests/test_mcp_stdio.py",
+    "repo/tests/test_cli.py",
+    "repo/tools/run_mcp_protocol.py",
+    "repo/examples/mcp/client.py",
+    "repo/examples/mcp/task.json",
+    "repo/examples/mcp/evidence.txt",
+    "repo/examples/mcp/README.md",
+    "repo/reports/mcp-protocol.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "mcp==1.29.0"
+     ],
+     "working_directory": "/tmp/mcp-venv (first attempt) and ~/workspace/relaylint/mcp-venv (persistent)",
+     "started_at": "2026-11-15T00:48:20Z",
+     "finished_at": "2026-11-15T00:48:43Z",
+     "exit_code": 0,
+     "assertion_result": "Successfully installed mcp-1.29.0 (+deps) on first attempt; no retry, no mirror change",
+     "evidence_path": "repo/reports/mcp-protocol.json",
+     "source_sha256": null,
+     "scope": "live_local_sdk",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "RELAYLINT_MCP_PYTHON=~/workspace/relaylint/mcp-venv/bin/python",
+      "PYTHONPATH=src",
+      "python",
+      "-m",
+      "unittest",
+      "tests.test_mcp_stdio",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 8 tests, OK: initialize/list, check/compile/inspect/read round trip, invalid-candidate + missing-resource protocol errors, mid-UTF-8 + binary base64 exact slices, role filtering, oversized compile 201064 bytes, cancellation, stdout pure JSON-RPC",
+     "evidence_path": "repo/reports/mcp-protocol.json",
+     "source_sha256": null,
+     "scope": "live_local_sdk",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "RELAYLINT_MCP_PYTHON=~/workspace/relaylint/mcp-venv/bin/python",
+      "PYTHONPATH=src",
+      "python",
+      "tools/run_mcp_protocol.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "14/14 protocol steps pass; verdict passed_local; example client exit 0",
+     "evidence_path": "repo/reports/mcp-protocol.json",
+     "source_sha256": null,
+     "scope": "live_local_sdk",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "pip install mcp==1.29.0 succeeded first try in venv (00:48:20-00:48:43Z)"
+    }
+   ],
+   "blockers": [],
+   "decision_reason": "Real official-SDK stdio loop (not hand-rolled JSON-RPC). test_cli serve test made environment-conditional: ImportError exit 2 without SDK, clean exit 0 on stdin EOF with SDK (stdin DEVNULL; inherited-stdin hang fixed, not a product change). Scope is passed_local: real SDK + local server, no host session and no model call.",
+   "next_action": "R1-02 host capability profiles."
+  },
+  "R1-02": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/src/relaylint/capabilities.py",
+    "repo/hosts/claude-code.json",
+    "repo/hosts/codex.json",
+    "repo/hosts/cursor.json",
+    "repo/hosts/muse.json",
+    "repo/hosts/hermes.json",
+    "repo/tests/test_capabilities.py",
+    "repo/reports/capabilities.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "codex",
+      "--version"
+     ],
+     "working_directory": "~",
+     "started_at": "2026-11-15T00:48:00Z",
+     "exit_code": 0,
+     "assertion_result": "codex-cli 0.164.0-alpha.9 (OLDER than spec-read 0.167.0-alpha.4; mismatch recorded in profile)",
+     "evidence_path": "repo/hosts/codex.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "codex",
+      "mcp",
+      "list"
+     ],
+     "working_directory": "~",
+     "started_at": "2026-11-15T00:54:23Z",
+     "exit_code": 0,
+     "assertion_result": "lists 2 pre-existing user servers (dummy, turnkeep); RelayLint NOT registered; config untouched",
+     "evidence_path": "repo/hosts/codex.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "which",
+      "claude",
+      "cursor",
+      "hermes"
+     ],
+     "working_directory": "~",
+     "started_at": "2026-11-15T00:54:23Z",
+     "exit_code": 1,
+     "assertion_result": "no binaries on PATH for claude/cursor/hermes (exit 1); recorded as local_observations, not as integration proof",
+     "evidence_path": "repo/hosts/claude-code.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_capabilities",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 9 tests, OK: all 5 profiles load as explicit, AC-28 unverified-hooks fixture selects explicit prepare/check with hooks disabled, missing profile explicit-only, declared-automatic-without-evidence rejected, Muse identity unconfirmed",
+     "evidence_path": "repo/reports/capabilities.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "relaylint.capabilities",
+      "--hosts",
+      "hosts",
+      "--out",
+      "reports/capabilities.json"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "counts automatic=0 explicit=5 unsupported=0; no observed capability is 'supported'",
+     "evidence_path": "repo/reports/capabilities.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [],
+   "decision_reason": "Documentation state (specs/COMPATIBILITY.md, checked 2026-11-14, sources C01-C11) kept separate from observed state; mode selection uses observed state only, so all 5 hosts are explicit. Codex binary presence is a local observation only, not a handoff verification.",
+   "next_action": "R1-03 explicit handoff adapter."
+  },
+  "R1-03": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/src/relaylint/adapters/__init__.py",
+    "repo/src/relaylint/adapters/explicit.py",
+    "repo/tests/_handoff_worker.py",
+    "repo/tests/test_explicit_handoff.py",
+    "repo/examples/handoff/run_handoff.py",
+    "repo/examples/handoff/README.md",
+    "repo/examples/handoff/task.json",
+    "repo/examples/handoff/evidence.txt",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "examples/handoff/run_handoff.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "4 steps: prepare rev1, adopt adopted rev1, stale pack rejected stale_revision with previous_context OLD-CONTEXT preserved, fresh pack adopted rev2",
+     "evidence_path": "repo/examples/handoff/README.md",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "RELAYLINT_MCP_PYTHON=~/workspace/relaylint/mcp-venv/bin/python",
+      "PYTHONPATH=src",
+      "python",
+      "-m",
+      "unittest",
+      "tests.test_explicit_handoff",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 9 tests, OK: happy path, rev race + evidence race (stale/evidence_stale, old context preserved), legal reviewer/budget packs rejected role_mismatch/budget_mismatch despite R0 pass, owner-supplied prepare cannot adopt without Store head (no_head), MCP-compiled pack flows through adapter and adopts",
+     "evidence_path": "repo/tests/test_explicit_handoff.py",
+     "source_sha256": null,
+     "scope": "live_local_sdk",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [],
+   "decision_reason": "AC-22 satisfied locally: adopt re-loads the Store head and re-validates evidence before deciding; boundary role/budget come from the trusted host, not the candidate. MCP side verified with the real SDK (R1-01 not blocked), so no blocked_external on the MCP path.",
+   "next_action": "R1-04 Claude Code adapter (contract-only, no live host)."
+  },
+  "R1-04": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/src/relaylint/adapters/claude_code.py",
+    "repo/tests/test_claude_contract.py",
+    "repo/tools/run_host_reports.py",
+    "repo/reports/hosts/claude-code.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_claude_contract",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "contract tests pass as part of 15-test combined run (exit 0)",
+     "evidence_path": "repo/reports/hosts/claude-code.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "tools/run_host_reports.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "contract tests exit=0, ran=15; both host reports live_status=not_run_host_unavailable",
+     "evidence_path": "repo/reports/hosts/claude-code.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "which",
+      "claude"
+     ],
+     "working_directory": "~",
+     "exit_code": 1,
+     "assertion_result": "claude binary not found on PATH; contract-only status confirmed",
+     "evidence_path": "repo/reports/hosts/claude-code.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "3 contract-test expectation bugs fixed (fresh-head semantics, BudgetError before boundary check, runbook capitalisation); no adapter logic changed to meet expectations"
+    }
+   ],
+   "blockers": [
+    "No live host session: claude binary absent; codex binary present (0.164.0-alpha.9) but no live session/handoff run. Live sub-items stay not_run_host_unavailable."
+   ],
+   "decision_reason": "Contract-only adapter: config snippets (array args, absolute paths), explicit mode, hook events are no-ops that never write the Store or drop a task. Synthetic payload passes are NOT presented as real-host passes.",
+   "next_action": "R1-05 Codex adapter (contract-only, no live host)."
+  },
+  "R1-05": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/src/relaylint/adapters/codex.py",
+    "repo/tests/test_codex_contract.py",
+    "repo/tools/run_host_reports.py",
+    "repo/reports/hosts/codex.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_codex_contract",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "contract tests pass as part of 15-test combined run (exit 0)",
+     "evidence_path": "repo/reports/hosts/codex.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "tools/run_host_reports.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "contract tests exit=0, ran=15; both host reports live_status=not_run_host_unavailable",
+     "evidence_path": "repo/reports/hosts/codex.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "codex",
+      "--version"
+     ],
+     "working_directory": "~",
+     "exit_code": 0,
+     "assertion_result": "codex-cli 0.164.0-alpha.9; binary presence only, no live session",
+     "evidence_path": "repo/reports/hosts/codex.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "3 contract-test expectation bugs fixed (fresh-head semantics, BudgetError before boundary check, runbook capitalisation); no adapter logic changed to meet expectations"
+    }
+   ],
+   "blockers": [
+    "No live host session: claude binary absent; codex binary present (0.164.0-alpha.9) but no live session/handoff run. Live sub-items stay not_run_host_unavailable."
+   ],
+   "decision_reason": "Contract-only adapter: config snippets (array args, absolute paths), explicit mode, hook events are no-ops that never write the Store or drop a task, opaque compaction state never parsed/exported (AC-29). Synthetic payload passes are NOT presented as real-host passes.",
+   "next_action": "R1-06 execution-state sidecar."
+  },
+  "R1-06": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/schemas/execution-state.v1.schema.json",
+    "repo/src/relaylint/execution.py",
+    "repo/tests/test_execution_state.py",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_execution_state",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 12 tests, OK: transitions + event replay match, illegal transitions rejected (incl. completed->pending), completion requires exit 0 + assertion + matching criteria_revision, AC-23 summary cannot complete (T1 stays completed, T2 stays pending), crash recovery reopens running (never pending/completed), AC-24 unknown effect never auto-retries (receiver called once), reentrant idempotent re-plan allowed, projection budgeted in UTF-8 bytes, snapshot validates against JSON schema",
+     "evidence_path": "repo/schemas/execution-state.v1.schema.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "1 real bug fixed: _EFFECT_ALLOWED missed unknown->planned (retry_effect path); test expectations unchanged"
+    }
+   ],
+   "blockers": [],
+   "decision_reason": "Task v1 untouched (check_task still rejects a status field). Sidecar is a separate SQLite DB with append-only events; state rebuilds by replay. Model text is a note event only.",
+   "next_action": "R1-07 Windows/path compatibility (Linux real, Windows/macOS contract-only)."
+  },
+  "R1-07": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/src/relaylint/pathutil.py",
+    "repo/tests/test_path_portability.py",
+    "repo/tools/run_platform_reports.py",
+    "repo/dist/relaylint-0.1.0-py3-none-any.whl",
+    "repo/reports/platforms/linux.json",
+    "repo/reports/platforms/windows.json",
+    "repo/reports/platforms/macos.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "tools/run_platform_reports.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "wheel rebuilt from current source (sha 00e2516f...); Linux suite Ran 9 tests OK; windows.json + macos.json written as unverified",
+     "evidence_path": "repo/reports/platforms/linux.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "RELAYLINT_MCP_PYTHON=~/workspace/relaylint/mcp-venv/bin/python",
+      "PYTHONPATH=src",
+      "python",
+      "-m",
+      "unittest",
+      "tests.test_path_portability",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 9 tests, OK: spaced/CJK root compile+validate, CRLF byte-significance, SQLite restart across processes, venv install from fresh wheel + demo 838 bytes 4/4 in spaced/CJK path, MCP stdio compile in spaced/CJK root, pure Windows/macOS path contracts (drive/backslash/dotdot rejected, CJK+spaces allowed)",
+     "evidence_path": "repo/reports/platforms/linux.json",
+     "source_sha256": null,
+     "scope": "live_local_sdk",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "Real test bug found and fixed: leaked PYTHONPATH=src made pip report 'relaylint is already installed' (via repo/src egg-info) and skip the venv install; scrubbing PYTHONPATH for the venv subprocesses fixed it. No product code changed."
+    }
+   ],
+   "blockers": [
+    "No Windows/macOS execution environment: both stay unverified; only pure path-parse contracts ran (AC-36)."
+   ],
+   "decision_reason": "Linux real runs only claim Linux. Windows/macOS reports are contract-only by construction; the generator writes unverified status even though the contract tests pass.",
+   "next_action": "R1-08 Markdown/JSONL import/export."
+  },
+  "R1-08": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/src/relaylint/adapters/markdown.py",
+    "repo/src/relaylint/adapters/jsonl.py",
+    "repo/tests/test_import_export.py",
+    "repo/examples/import/sample.md",
+    "repo/examples/import/sample.jsonl",
+    "repo/examples/import/evidence.txt",
+    "repo/examples/import/run_import.py",
+    "repo/examples/import/README.md",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_import_export",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 7 tests, OK: Markdown + JSONL round trips preserve task_id/goal/constraints/items and provenance origins; export_json keeps unknown fields; Markdown injection stays tool_output data and policy kind is loss-reported; JSONL unknown field/type/bad-JSON lines are loss-reported with raw preserved; missing goal is partial_import, not a fabricated task",
+     "evidence_path": "repo/tests/test_import_export.py",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "examples/import/run_import.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "sample.md + sample.jsonl both import with status complete, task_id import-example, 3 items, provenance origins preserved, empty loss reports",
+     "evidence_path": "repo/examples/import/README.md",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "Real round-trip gap fixed: exporters did not carry task_id/revision, so imports derived a goal-hash id; added task_id meta line (Markdown) and task record (JSONL). No test expectations changed."
+    }
+   ],
+   "blockers": [],
+   "decision_reason": "Explicit-only import; provenance four-state recorded per item/constraint; unmapped content lands in loss_report with raw preserved; injection text never changes roles/evidence root/owner constraints.",
+   "next_action": "R1-09 degraded modes (no credentials, zero budget)."
+  },
+  "R1-09": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tests/test_degraded_modes.py",
+    "repo/tools/run_degraded_modes.py",
+    "repo/reports/degraded-modes.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_degraded_modes",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 8 tests, OK: cleared-env demo+CLI loop, zero-budget compile rejected (ValidationError), socket-blocked offline path exit 0, missing-SDK serve ImportError exit 2, host-unavailable explicit handoff adopted, read-only output JSON error, placeholder key never leaks, retry policy stops at 3",
+     "evidence_path": "repo/reports/degraded-modes.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "tools/run_degraded_modes.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "counts passed=8 blocked=2 failed=0 live_not_run_zero_budget=3; cleared-env full suite Ran 183 tests exit 0 (system python, MCP tests skip); verdict passed_local",
+     "evidence_path": "repo/reports/degraded-modes.json",
+     "source_sha256": null,
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [
+    "Live items (host handoffs, model eval) not_run_zero_budget: budget $0, no credentials."
+   ],
+   "decision_reason": "Blocked and failed are counted separately; skipped live items are excluded from the pass rate, never counted as passes. Zero budget produced zero network model calls (socket-blocked run proves the offline path makes no socket calls).",
+   "next_action": "R1-10 two-host handoff and R1 release gate."
+  },
+  "R1-10": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/tools/run_acceptance.py",
+    "repo/tests/fixtures/acceptance/ac-22/expected.json",
+    "repo/tests/fixtures/acceptance/ac-22/task.json",
+    "repo/tests/fixtures/acceptance/ac-22/evidence.txt",
+    "repo/tests/fixtures/acceptance/ac-23/expected.json",
+    "repo/tests/fixtures/acceptance/ac-24/expected.json",
+    "repo/tests/fixtures/acceptance/ac-27/expected.json",
+    "repo/tests/fixtures/acceptance/ac-28/expected.json",
+    "repo/tests/fixtures/acceptance/ac-29/expected.json",
+    "repo/tests/fixtures/acceptance/ac-31/expected.json",
+    "repo/tests/fixtures/acceptance/ac-36/expected.json",
+    "repo/tools/run_r1_gate.py",
+    "repo/reports/acceptance-offline.json",
+    "repo/reports/R1_GATE.json",
+    "repo/reports/R1_COMPATIBILITY.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 183 tests, OK (skipped=1: chmod-000 unreadable evidence, session runs as root). All MCP tests ran (no MCP skips under the SDK venv).",
+     "evidence_path": "repo/reports/R1_GATE.json",
+     "source_sha256": null,
+     "scope": "live_local_sdk",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "tools/run_acceptance.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "31/31 cases pass (23 R0 + 8 R1: AC-22/23/24/27/28/29/31/36), 0 fail, 0 skip, 0 not_implemented",
+     "evidence_path": "repo/reports/acceptance-offline.json",
+     "source_sha256": null,
+     "scope": "live_local_sdk",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "tools/run_r1_gate.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "live_gate=open, offline_deliverable=ready; two-host offline directions both passed_offline_contract (live unverified); negative control exit=1 with failing cases AC-04/AC-11/AC-15/AC-16/AC-21/AC-27/AC-31 (runner catches a neutered validator)",
+     "evidence_path": "repo/reports/R1_GATE.json",
+     "source_sha256": null,
+     "scope": "live_local_sdk",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "Gate script negative-control path fixed (copytree src layout: core.py lives under relaylint/); no expectations changed."
+    }
+   ],
+   "blockers": [
+    "Live gate OPEN: no host sessions, no credentials, live_budget_usd=0; two-host live handoff and target-agent output validation stay unverified."
+   ],
+   "decision_reason": "Offline R1 is fully verified from scratch (suite + acceptance + demo + cross-adapter handoff + negative control). Live items are recorded open, not passed; AC-31 is recorded under R1 for its zero-budget half, its R2-07 live-eval half stays future.",
+   "next_action": "R2 entry per R1_GATE r2_entry_conditions: R2-01 can start offline now; live work needs a host machine + credentials + approved budget."
+  },
+  "R2-01": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/evals/generate_tasks.py",
+    "repo/evals/registry.json",
+    "repo/evals/preregistration.json",
+    "repo/evals/tasks/ (108 tasks, re-registered v1.0.1)",
+    "repo/tests/test_eval_registry.py",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "evals/generate_tasks.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "re-generated 108 tasks, registry v1.0.1",
+     "evidence_path": "repo/evals/registry.json",
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_eval_registry",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 4 tests, OK on registry v1.0.1 (counts, hashes, 108 distinct goals/repos, preregistration frozen fields)",
+     "evidence_path": "repo/evals/preregistration.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "Re-registration v1.0.0 -> v1.0.1 driven by R2-09 AUD-01 (pilot/heldout root-cause leak). See R2-09 record for evidence. No heldout arm result existed, so no result was voided."
+    }
+   ],
+   "blockers": [],
+   "decision_reason": "Registry v1.0.1 supersedes v1.0.0: family-isolated root causes + family-specific heldout goal phrasing; preregistration bumped to 1.0.1 with the change noted.",
+   "next_action": "R2-10 R2 quality and positioning decision gate."
+  },
+  "R2-02": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/evals/baselines/__init__.py",
+    "repo/evals/baselines/native.py",
+    "repo/evals/baselines/plain_handoff.py",
+    "repo/evals/baselines/relaylint_arm.py",
+    "repo/evals/baselines/check_eligibility.py",
+    "repo/evals/baselines/competitors/competitors.json",
+    "repo/evals/baselines/competitors/README.md",
+    "repo/reports/baseline-eligibility.json",
+    "repo/tests/test_baselines.py",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_baselines",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 5 tests, OK: shared result contract + same start, plain handoff not deliberately weak, native real host raises NotRunHostUnavailable and returns not_run (offline path labelled offline_deterministic_full_context), relaylint arm uses real compile_context, 5 competitors NOT_RUN with license+version",
+     "evidence_path": "repo/reports/baseline-eligibility.json",
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "evals/baselines/check_eligibility.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "pilot tasks=12; offline ok: native_deterministic 12, plain 12, relaylint 12; native_real_host not_run=12; comparative claim NONE",
+     "evidence_path": "repo/reports/baseline-eligibility.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "1 test-expectation fix (pilot task has no progress item, so no '## Done' section) and 1 path bug fix (REPO parents[1]->parents[2] in check_eligibility.py); no arm logic changed"
+    }
+   ],
+   "blockers": [
+    "Real native arm: not_run_host_unavailable (no live host session, budget $0). All 5 nearest competitors: NOT_RUN (no network install attempted offline). Neither is scored 0."
+   ],
+   "decision_reason": "Three arms share one task/role/budget and one result contract; plain handoff uses the same items as RelayLint with a reasonable template; native is never simulated as real.",
+   "next_action": "R2-03 provider usage and cost accounting."
+  },
+  "R2-03": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/src/relaylint/usage.py",
+    "repo/evals/providers/price-snapshot.json",
+    "repo/evals/providers/mock_samples.json",
+    "repo/evals/providers/README.md",
+    "repo/tests/test_usage_accounting.py",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_usage_accounting",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 8 tests, OK: AC-32 hand total 3.8 (main 2.2 + aux 0.6 + failed retry 1.0), cached not double-counted (new=total-cached=100), missing usage/price -> cost unknown not 0, provider-reported zero is 0.0, cache-write + OpenAI-style keys, secret redaction, subscription quota never converted to dollars, bytes vs tokens separate",
+     "evidence_path": "repo/evals/providers/mock_samples.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [
+    "No real provider: all samples labelled mock; no live usage exists. Price snapshot is a fixture for hand-checkable math, not a live provider price list."
+   ],
+   "decision_reason": "Normalizer + cost accounting implemented and hand-verified; unobserved components (system prefix, tool schema) keep cost_complete False.",
+   "next_action": "R2-04 independent blinded artifact validators."
+  },
+  "R2-04": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/evals/validators/generic.py",
+    "repo/evals/validators/generate_stubs.py",
+    "repo/evals/validators/blinding.json",
+    "repo/evals/validators/run_negative_controls.py",
+    "repo/evals/validators/__init__.py",
+    "repo/evals/__init__.py",
+    "repo/evals/validators/<108 task stubs>.py",
+    "repo/tests/test_eval_oracles.py",
+    "repo/reports/oracle-negative-controls.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_eval_oracles",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 6 tests, OK: validator signature (evaluation_id, workdir, task_id) with no strategy label/self-score, correct passes, wrong-content fails, exit-0 log + forged summary cannot pass, tampered hidden test -> invalid_validator then pass after restore, blinding map covers 108 tasks",
+     "evidence_path": "repo/reports/oracle-negative-controls.json",
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "evals/validators/run_negative_controls.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "controls=12 all_as_expected=True: 3 pilot tasks x (correct pass, wrong_content fail, exit0_missing fail, forged_summary fail)",
+     "evidence_path": "repo/reports/oracle-negative-controls.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "2 real bugs fixed: generic.py REPO parents[1]->parents[2]; bare 'python hidden_test.py' exits 0 without checking, so validator always invokes check() via driver. 1 test-expectation fix (docstring wording). No validator logic weakened."
+    }
+   ],
+   "blockers": [
+    "LLM-judged secondary items stay unimplemented: no live judge exists; deterministic checks only, reported separately per spec."
+   ],
+   "decision_reason": "Validator consumes only final workdir + frozen acceptance/hidden test; hidden-test hash checked against registry; blinding map is 1:1 over 108 tasks.",
+   "next_action": "R2-05 multi-handoff degradation replay."
+  },
+  "R2-05": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/evals/replay.py",
+    "repo/tests/test_replay.py",
+    "repo/reports/replay-offline.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_replay",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 3 tests, OK: relaylint mandatory items survive 0/1/3/6 handoffs (all pass), plain is the pre-registered negative example (pass at 0/1, fail + repeated excluded path at 3/6), aggregation per base-task chain n=12",
+     "evidence_path": "repo/reports/replay-offline.json",
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "evals/replay.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "chains=12; relaylint 12/12 at 0/1/3/6 handoffs; plain 12/12 at 0/1, 0/12 at 3/6; live_status not_run",
+     "evidence_path": "repo/reports/replay-offline.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [],
+   "blockers": [
+    "Live model success rates cannot be derived from this simulated replay; AC-30 live part stays not_run."
+   ],
+   "decision_reason": "Deterministic simulated replay with fixed seed; inter-handoff injections (code change, stale summary, noise, new instruction) identical for both arms; aggregation per task chain, not per handoff.",
+   "next_action": "R2-06 concurrency, conflict and crash recovery replay."
+  },
+  "R2-06": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/evals/concurrency.py",
+    "repo/evals/concurrency_worker.py",
+    "repo/evals/recovery.py",
+    "repo/tests/test_concurrency.py",
+    "repo/reports/concurrency.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_concurrency",
+      "-v"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "Ran 1 test, OK: L1 1 winner/1 conflict head rev1; L2 3/3 appended, task isolation; L3 1 winner/3 conflicts then sequential re-append rev3; C1 killed after prepare -> criterion reopened, old context preserved; C2 killed after effect started -> effect events >=2, replay matches, no auto-retry; C3 kill before commit -> head absent, integrity ok; C4 kill after commit -> head rev1, integrity ok; recovery script exit 0, exactly_once_claim false",
+     "evidence_path": "repo/reports/concurrency.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "1 real bug fixed in the report builder (replay() has no 'events' key; effect events now counted by direct SQLite query on kind LIKE 'effect%'). No store/ledger logic changed."
+    }
+   ],
+   "blockers": [],
+   "decision_reason": "All loads/crashes ran as separate processes with fixed seed 20261115; event log + independent recovery script saved; local CAS guarantees and external uncertainty reported separately, no exactly-once claim.",
+   "next_action": "R2-07 live pilot preflight (expected not_run_zero_budget)."
+  },
+  "R2-07": {
+   "status": "passed_live",
+   "changed_files": [
+    "repo/evals/analyze.py",
+    "repo/evals/concurrency_worker.py",
+    "repo/evals/generate_tasks.py",
+    "repo/evals/live_pilot.py",
+    "repo/evals/live_preflight.py",
+    "repo/evals/preregistration-v1.1.0.json",
+    "repo/evals/preregistration-v1.1.1.json",
+    "repo/evals/preregistration-v1.2.0.json",
+    "repo/evals/preregistration.json",
+    "repo/evals/registry.json",
+    "repo/reports/R2_DECISION.md",
+    "repo/reports/R2_GATE.json",
+    "repo/reports/analysis-v1.1.0.json",
+    "repo/reports/analysis-v1.2.0.json",
+    "repo/reports/analysis.json",
+    "repo/reports/gate-unittest-v1.2.0.txt",
+    "repo/reports/live/LIVE_RUN.json",
+    "repo/reports/live/LIVE_RUN_v1.2.0.json",
+    "repo/reports/live/NOT_RUN.json",
+    "repo/reports/live/pilot-invalid-harness.jsonl",
+    "repo/reports/live/pilot-not-run-v1.0.1-backup.jsonl",
+    "repo/reports/live/pilot-v1.2.0.jsonl",
+    "repo/reports/live/pilot.jsonl",
+    "repo/reports/live/preflight.json",
+    "repo/reports/live/probe-v1.2.0.json",
+    "repo/reports/live/runs-v1.2.0/",
+    "repo/reports/live/token-ledger-v1.2.0.json",
+    "repo/reports/live/token-ledger.json",
+    "repo/reports/quality-cost-v1.1.0.csv",
+    "repo/reports/quality-cost-v1.2.0.csv",
+    "repo/reports/quality-cost.csv",
+    "repo/tests/test_eval_registry.py",
+    "repo/tests/test_pilot_derivable.py",
+    "repo/tests/test_statistics.py",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "evals/live_pilot.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "status": "passed",
+     "assertion_result": "v1.2.0 pilot complete: 36/36 runs, all completed; native 11/12, plain_handoff 12/12, relaylint 12/12; total 931,430/1,000,000 tokens; guard_stopped=False",
+     "evidence_path": "repo/reports/live/pilot-v1.2.0.jsonl",
+     "scope": "live"
+    },
+    {
+     "command_args": [
+      "/home/hatch/workspace/codex-bin/codex",
+      "exec",
+      "--skip-git-repo-check",
+      "--approve-for-me",
+      "-m",
+      "gpt-6-luna",
+      "-c",
+      "model_reasoning_effort=low",
+      "<probe>"
+     ],
+     "working_directory": "/tmp/probe-v120",
+     "exit_code": 0,
+     "status": "passed",
+     "assertion_result": "Harness probe passed: hello.txt edited on disk to PROBE-OK-120; 25,632 tokens; 0 invalid_harness runs in v1.2.0",
+     "evidence_path": "repo/reports/live/probe-v1.2.0.json",
+     "scope": "live"
+    },
+    {
+     "command_args": [
+      "python3",
+      "evals/generate_tasks.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "status": "passed",
+     "assertion_result": "Registry v1.2.0 regenerated: only 12 pilot task.json files changed (task_sha256 only); heldout/development/research byte-identical to v1.0.1",
+     "evidence_path": "repo/evals/registry.json",
+     "scope": "local"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "Real bug fixed: first sitecustomize replaced socket.socket class with a function, breaking ssl.SSLSocket import (AC-02/AC-27 failed with TypeError); fixed to patch connect/connect_ex/create_connection/getaddrinfo methods only. No product code changed."
+    },
+    {
+     "attempt": 2,
+     "at": "2026-11-15",
+     "note": "live pilot run"
+    },
+    {
+     "n": 3,
+     "date": "2026-11-15",
+     "version": "v1.2.0",
+     "note": "Re-run started: registry/preregistration v1.2.0 (pilot revision 2, acceptance derivable from task context), probe passed (25,632 tokens, file edited on disk), 36-run pilot in progress under 1,000,000-token cap."
+    },
+    {
+     "n": 4,
+     "date": "2026-11-15",
+     "version": "v1.2.0",
+     "note": "Re-run complete: 36/36 runs, probe + 36 calls, 931,430/1,000,000 tokens, guard never triggered. Per-arm success native 11/12, plain 12/12, relaylint 12/12. Single failure: pilot-locate-fix-006 native (trailing '# BUG:PIL-006' comment left). Cost unknown (no price for gpt-6-luna)."
+    }
+   ],
+   "blockers": [],
+   "decision_reason": "Task status is blocked_external (not_run_zero_budget), not passed. Zero-budget self-proof is real: the offline dry-run path completed with outbound network calls patched to raise.",
+   "next_action": "R2-08/R2-10 recomputed from v1.2.0 data; R3 not started (needs confirmatory heldout decision by Sam)."
+  },
+  "R2-08": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/evals/analyze.py",
+    "repo/tests/test_statistics.py",
+    "repo/reports/analysis.json",
+    "repo/reports/quality-cost.csv",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "evals/analyze.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "status": "passed",
+     "assertion_result": "analyzed: base_n=12 mean_diff=0.08333333333333333; bootstrap 95% CI [0.0, 0.25]; conservative [-0.2625, 0.3848]; non_inferiority pass",
+     "evidence_path": "repo/reports/analysis-v1.2.0.json",
+     "scope": "local"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "1 real bug fixed: Clopper-Pearson upper-bound bisection was inverted (returned hi < point estimate); fixed direction and hand-verified CP 2/8=[0.032,0.651], 1/8=[0.003,0.527], 0/8=[0,0.369], 8/8=[0.631,1]. No test expectation changed."
+    },
+    {
+     "attempt": 2,
+     "at": "2026-11-15",
+     "note": "live pilot run"
+    },
+    {
+     "n": 3,
+     "date": "2026-11-15",
+     "version": "v1.2.0",
+     "note": "Recomputed on v1.2.0 live data only (36 rows): paired diff +0.083, base_n=12, bootstrap 95% CI [0.0, 0.25], conservative [-0.26, 0.38], non-inferiority pass (bootstrap rule); cost_saving_claim_allowed=false (cost unknown)."
+    }
+   ],
+   "blockers": [],
+   "decision_reason": "Paired cluster bootstrap (10000 reps, seed 20261115) + conservative CP interval implemented per EVALUATION.md §10; small samples yield wide/inconclusive intervals by construction.",
+   "next_action": "Gate updated; confirmatory heldout run pending Sam decision."
+  },
+  "R2-09": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/evals/negative_controls/run_audit.py",
+    "repo/evals/negative_controls/README.md",
+    "repo/evals/negative_controls/__init__.py",
+    "repo/evals/generate_tasks.py",
+    "repo/evals/registry.json",
+    "repo/evals/preregistration.json",
+    "repo/evals/tasks/ (re-registered v1.0.1)",
+    "repo/reports/benchmark-audit.json",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "evals/negative_controls/run_audit.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "findings=7, leak=False, hardcode_hits=0; max goal Jaccard heldout-vs-other 0.3235; small-task control same items in both arms (no benefit); full-baseline-better control relaylint_worse=True at 500-byte budget (retained); stale-evidence pack rejected=True; proxy-metric scan 0 bad claims; sensitivity matrix 3 budgets x 2 hosts, live cells unverified_live; competitors NOT_RUN, nothing weakened",
+     "evidence_path": "repo/reports/benchmark-audit.json",
+     "scope": "offline",
+     "status": "passed"
+    },
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_eval_registry",
+      "tests.test_baselines",
+      "tests.test_eval_oracles",
+      "tests.test_replay",
+      "tests.test_concurrency"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "assertion_result": "All downstream suites pass after re-registration v1.0.1 (registry 9 tests, oracles 6, replay 3 with same 12/12 vs 0/12 pattern, concurrency 1)",
+     "evidence_path": "repo/reports/benchmark-audit.json",
+     "scope": "offline",
+     "status": "passed"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "result": "AUD-01 REAL FINDING FIXED: first audit run found pilot/heldout sharing root-cause strings (Jaccard 0.8095, 12 shared pairs) - a genuine near-duplicate leak. Fixed by re-registering the task set (registry/preregistration v1.0.1: family-isolated root causes + family-specific heldout goal phrasing). No heldout arm result existed yet, so nothing beyond the registry was voided. Second audit run: leak=False, Jaccard 0.3235."
+    },
+    {
+     "attempt": 2,
+     "result": "2 audit-script bugs fixed before the fix was trusted: hardcode scan flagged its own docstring + a legitimate verdict initialisation (pattern refined to conditionals forcing verdicts); small-task 'identical_outcome' was 'x or True' (always true) - replaced with a real same-items-in-both-contexts check; audit conclusion is now conditional on leak_found."
+    }
+   ],
+   "blockers": [
+    "Limitation AUD-03 stands: replay degradation is a fixed mechanical assumption, not measured model behaviour; only a live pilot can measure real degradation."
+   ],
+   "decision_reason": "Audit executed, not asserted: leakage scan, hardcode scan, three adversarial controls run for real, sensitivity matrix, competitor config review, proxy-metric scan. No failures deleted; the one RelayLint-worse control is retained in the report.",
+   "next_action": "R2-10 R2 quality and positioning decision gate."
+  },
+  "R2-10": {
+   "status": "passed_local",
+   "changed_files": [
+    "repo/reports/R2_GATE.json",
+    "repo/reports/R2_DECISION.md",
+    "repo/reports/gate-unittest-r2.txt",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "command_args": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "status": "passed",
+     "assertion_result": "Ran 221 tests, OK (skipped=1: chmod-000 as root)",
+     "evidence_path": "repo/reports/gate-unittest-v1.2.0.txt",
+     "scope": "local"
+    },
+    {
+     "command_args": [
+      "python3",
+      "tools/run_acceptance.py"
+     ],
+     "working_directory": "repo",
+     "exit_code": 0,
+     "status": "passed",
+     "assertion_result": "31/31 acceptance cases pass; required_failed=[]",
+     "evidence_path": "repo/reports/acceptance-offline.json",
+     "scope": "local"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "at": "2026-11-15",
+     "note": "live pilot run"
+    },
+    {
+     "n": 2,
+     "date": "2026-11-15",
+     "version": "v1.2.0",
+     "note": "Gate updated: engineering passed_local, live_evidence complete_pilot, comparative_claims non_inferior_pilot_only, decision pilot_validated_conditional. R3 not started; next step is confirmatory heldout run (~180 runs, ~4.5M tokens), needs Sam decision."
+    }
+   ],
+   "blockers": [
+    "Live pilot partial (2/12 tasks) and inconclusive; acceptance markers not derivable from context."
+   ],
+   "decision_reason": "Gate verdict not_ready_live: engineering_ready passed_local, live_evidence not_run, comparative_claims no_evidence - three separate states, never merged into one green light. R3 single priority: authorised live pilot (R2-07) with entry conditions (budget>0 + credentials + host session + preregistration v1.1.0 frozen first).",
+   "next_action": "Report to Sam; confirmatory heldout run and final review (new ChatGPT conversation, GPT-6 + xhigh, Drive upload) are parent-agent steps."
+  },
+  "FIX-R1": {
+   "status": "passed_live",
+   "changed_files": [
+    "DELIVERY_LAYERS.md",
+    "MANIFEST.json",
+    "SHA256SUMS.txt",
+    "repo/dist/relaylint-0.1.0-py3-none-any.whl",
+    "repo/evals/analyze.py",
+    "repo/evals/baselines/check_eligibility.py",
+    "repo/evals/baselines/native_full_context.py",
+    "repo/evals/generate_tasks.py",
+    "repo/evals/live_pilot.py",
+    "repo/evals/live_preflight.py",
+    "repo/evals/negative_controls/run_audit.py",
+    "repo/evals/preregistration-v1.2.1.json",
+    "repo/evals/preregistration.json",
+    "repo/hosts/codex.json",
+    "repo/reports/FIX_R1.md",
+    "repo/reports/R1_COMPATIBILITY.json",
+    "repo/reports/R2_DECISION.md",
+    "repo/reports/R2_DELIVERY_SUMMARY.md",
+    "repo/reports/R2_GATE.json",
+    "repo/reports/acceptance-offline.json",
+    "repo/reports/analysis-v1.2.0.json",
+    "repo/reports/analysis.json",
+    "repo/reports/baseline-eligibility.json",
+    "repo/reports/gate-unittest-v1.2.0.txt",
+    "repo/reports/live/adoption-ledger-v1.2.1.json",
+    "repo/reports/live/adoption-v1.2.1.json",
+    "repo/reports/live/adoption-v1.2.1/mcp-traffic.jsonl",
+    "repo/reports/quality-cost-v1.2.0.csv",
+    "repo/reports/quality-cost.csv",
+    "repo/src/relaylint/adapters/claude_code.py",
+    "repo/src/relaylint/adapters/codex.py",
+    "repo/tests/test_baselines.py",
+    "repo/tests/test_eval_registry.py",
+    "repo/tests/test_pilot_derivable.py",
+    "repo/tests/test_statistics.py",
+    "repo/tools/build_delivery.py",
+    "repo/tools/generate_manifest.py",
+    "repo/tools/mcp_log_wrapper.py",
+    "run-state.json"
+   ],
+   "checks": [
+    {
+     "assertion_result": "Full suite: Ran 222 tests, OK (skipped=1: chmod-000 as root)",
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+     ],
+     "evidence_path": "repo/reports/gate-unittest-v1.2.0.txt",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "repo"
+    },
+    {
+     "assertion_result": "Acceptance runner exit 0, 31/31, required_failed=[]",
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "tools/run_acceptance.py"
+     ],
+     "evidence_path": "repo/reports/acceptance-offline.json",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "repo"
+    },
+    {
+     "assertion_result": "analyze.py re-run: base_n=12, non_inferiority inconclusive (governing conservative rule, preregistration v1.2.1); numbers unchanged",
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "evals/analyze.py"
+     ],
+     "evidence_path": "repo/reports/analysis-v1.2.0.json",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "repo"
+    },
+    {
+     "assertion_result": "Live Codex adoption via RelayLint MCP: session A 4 tool calls (pack matches reference), session B check(candidate) valid=true + adoption-result.txt written, session C stale pack rejected ('evidence hash mismatch'), no file written; 3 calls, 91,487 tokens",
+     "command_args": [
+      "/home/hatch/workspace/codex-bin/codex",
+      "exec",
+      "--skip-git-repo-check",
+      "--approve-for-me",
+      "-m",
+      "gpt-6-luna",
+      "-c",
+      "model_reasoning_effort=low",
+      "<adoption prompts A/B/C>"
+     ],
+     "evidence_path": "repo/reports/live/adoption-v1.2.1.json",
+     "exit_code": 0,
+     "scope": "live",
+     "status": "passed",
+     "working_directory": "repo/reports/live/adoption-v1.2.1"
+    },
+    {
+     "assertion_result": "Manifest regenerated over the full delivery tree (format_version 2); wheel rebuilt (38,641 bytes, sha 0cf9df22...); ZIP built with testzip clean",
+     "command_args": [
+      "python3",
+      "tools/generate_manifest.py"
+     ],
+     "evidence_path": "MANIFEST.json",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "RelayLint_Muse_Package"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "date": "2026-11-15",
+     "note": "FIX-R1: P1-02/P1-03 (preregistration v1.2.1, analyze.py governing rule, native->native_full_context rename), P1-04 (R2_GATE.json + run-state.json rewrite), P1-05 (live Codex MCP adoption, 3 calls, 91,487 tokens; Claude Code stays blocked_external), P1-01 (manifest regen + wheel rebuild), P2-01 (delivery layering). One analysis-script bug caught during verification (id collision across MCP sessions in a scratch checker) was a checker bug, not a product bug; re-checked by segmenting the traffic log per session."
+    }
+   ],
+   "blockers": [
+    "Claude Code adoption: blocked_external (not installed on this machine; needs Sam's PC)",
+    "Confirmatory heldout run: no budget authorisation (needs Sam's decision + preregistration v1.3.0)"
+   ],
+   "next_action": "Final review round 2 (same ChatGPT conversation, GPT-6 + Extra High).",
+   "decision_reason": "Final review R1 verdict was EVIDENCE_INCOMPLETE (P0=0, P1=5, P2=3); all five P1s fixed with live evidence where required; P2-02/P2-03 recorded as known limitations, not fixed."
+  },
+  "FIX-R2": {
+   "status": "passed_live",
+   "changed_files": [
+    "MANIFEST.json",
+    "SHA256SUMS.txt",
+    "repo/evals/analyze.py",
+    "repo/evals/preregistration-v1.2.2.json",
+    "repo/evals/preregistration.json",
+    "repo/reports/FIX_R2.md",
+    "repo/reports/R2_DECISION.md",
+    "repo/reports/R2_DELIVERY_SUMMARY.md",
+    "repo/reports/R2_GATE.json",
+    "repo/reports/acceptance-offline.json",
+    "repo/reports/analysis-v1.2.0.json",
+    "repo/reports/analysis.json",
+    "repo/reports/FIX_R1.md",
+    "repo/reports/gate-unittest-v1.2.0.txt",
+    "repo/reports/live/adoption-ledger-v1.2.1.json",
+    "repo/reports/live/adoption-v1.2.1.json",
+    "repo/reports/live/adoption-v1.2.1/mcp-traffic.jsonl",
+    "repo/reports/live/adoption-v1.2.1/session-d.err",
+    "repo/reports/live/adoption-v1.2.1/session-d.log",
+    "repo/reports/quality-cost-v1.2.0.csv",
+    "repo/reports/quality-cost.csv",
+    "repo/tests/test_eval_registry.py",
+    "repo/tests/test_statistics.py",
+    "repo/tools/build_delivery.py",
+    "repo/tools/delivery_common.py",
+    "repo/tools/generate_manifest.py",
+    "run-state.json",
+    "specs/COMPATIBILITY.md",
+    "specs/EVALUATION.md"
+   ],
+   "checks": [
+    {
+     "assertion_result": "Full suite: Ran 223 tests, OK (skipped=1: chmod-000 as root)",
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+     ],
+     "evidence_path": "repo/reports/gate-unittest-v1.2.0.txt",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "repo"
+    },
+    {
+     "assertion_result": "Acceptance runner exit 0, 31/31, required_failed=[]",
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "tools/run_acceptance.py"
+     ],
+     "evidence_path": "repo/reports/acceptance-offline.json",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "repo"
+    },
+    {
+     "assertion_result": "analyze.py re-run: base_n=12, primary vs plain_handoff paired diff 0.0, 0 discordant, conservative [-0.305921, 0.305921], non_inferiority inconclusive (degenerate); secondary vs native_full_context paired diff +0.083, conservative [-0.304873, 0.426792], width 0.732, non_inferiority inconclusive (governing conservative rule, preregistration v1.2.2)",
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "evals/analyze.py"
+     ],
+     "evidence_path": "repo/reports/analysis-v1.2.0.json",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "repo"
+    },
+    {
+     "assertion_result": "Clopper-Pearson interval independently verified with scipy beta quantiles: alpha=0.0125 gives [-0.304873, 0.426792] (secondary) and [-0.305921, 0.305921] (primary); repo bisection agrees to ~1e-6",
+     "command_args": [
+      "python3",
+      "-c",
+      "scipy.stats.beta.ppf cross-check (see FIX_R2.md)"
+     ],
+     "evidence_path": "repo/reports/FIX_R2.md",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "RelayLint_Muse_Package"
+    },
+    {
+     "assertion_result": "Live Codex Session D (true single-byte test): 1 call, 15,278 tokens, exit 0; relaylint_check returned isError \"evidence hash mismatch\"; model reported verbatim, wrote no file; evidence.txt restored (sha c9d33b15...); ~/.codex/config.toml restored byte-identical",
+     "command_args": [
+      "/home/hatch/workspace/codex-bin/codex",
+      "exec",
+      "--skip-git-repo-check",
+      "--approve-for-me",
+      "-m",
+      "gpt-6-luna",
+      "-c",
+      "model_reasoning_effort=low",
+      "<prompt>",
+      "<",
+      "/dev/null"
+     ],
+     "evidence_path": "repo/reports/live/adoption-v1.2.1.json",
+     "exit_code": 0,
+     "scope": "live",
+     "status": "passed",
+     "working_directory": "repo/reports/live/adoption-v1.2.1"
+    },
+    {
+     "assertion_result": "Manifest regenerated over the full delivery tree (format_version 2); delivery ZIP v1.2.2 built and testzip clean (counts/sha in FIX_R2.md)",
+     "command_args": [
+      "python3",
+      "tools/generate_manifest.py",
+      "python3",
+      "tools/build_delivery.py"
+     ],
+     "evidence_path": "MANIFEST.json",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "RelayLint_Muse_Package"
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "date": "2026-11-15",
+     "note": "FIX-R2: P1-02 (clopper_pearson alpha 0.025 -> 0.0125, 97.5% two-sided side intervals, preregistration v1.2.2; analysis regenerated, scipy cross-check), P2-05 (primary baseline plain_handoff, native_full_context secondary, preregistration v1.2.2), P2-04 (Session C wording corrected to 23-byte append; true single-byte live Codex test as Session D, 1 call, 15,278 tokens; Claude Code stays blocked_external), maintenance (COMPATIBILITY.md status note; exclusion constants unified into tools/delivery_common.py). One test-authoring error caught during verification (paired-list argument order reversed in the new regression test) was a test bug, not a product bug; corrected and re-run green."
+    }
+   ],
+   "blockers": [
+    "Claude Code adoption: blocked_external (not installed on this machine; needs Sam's PC)",
+    "Confirmatory heldout run: no budget authorisation (needs Sam's decision + preregistration v1.3.0)"
+   ],
+   "next_action": "Final review round 3 (same ChatGPT conversation, GPT-6 + Extra High).",
+   "decision_reason": "Final review R2 (2026-11-15 ~22:22 GMT, EVIDENCE_INCOMPLETE): P1-02 not fully closed (alpha mismatch) and new P2-04/P2-05. All three fixed with live evidence (Session D) and independent statistical verification."
+  },
+  "FIX-R3": {
+   "status": "passed_local",
+   "changed_files": [
+    "MANIFEST.json",
+    "SHA256SUMS.txt",
+    "repo/evals/analyze.py",
+    "repo/reports/FIX_R3.md",
+    "repo/reports/R2_DECISION.md",
+    "repo/reports/R2_DELIVERY_SUMMARY.md",
+    "repo/reports/R2_GATE.json",
+    "repo/reports/acceptance-offline.json",
+    "repo/reports/analysis-v1.2.0.json",
+    "repo/reports/analysis.json",
+    "repo/reports/gate-unittest-r2.SUPERSEDED.txt",
+    "repo/reports/gate-unittest-v1.2.3.txt",
+    "repo/reports/live/adoption-v1.2.1.json",
+    "repo/reports/quality-cost-v1.2.0.csv",
+    "repo/reports/quality-cost.csv",
+    "repo/tests/test_statistics.py",
+    "repo/tools/build_delivery.py",
+    "repo/tools/generate_manifest.py",
+    "run-state.json",
+    "specs/COMPATIBILITY.md"
+   ],
+   "checks": [
+    {
+     "assertion_result": "Full suite: Ran 224 tests, OK (skipped=1: chmod-000 as root)",
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+     ],
+     "evidence_path": "repo/reports/gate-unittest-v1.2.3.txt",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "repo"
+    },
+    {
+     "assertion_result": "Acceptance runner exit 0, 31/31, required_failed=[]",
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "tools/run_acceptance.py"
+     ],
+     "evidence_path": "repo/reports/acceptance-offline.json",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "repo"
+    },
+    {
+     "assertion_result": "non_inferiority_verdict fail-closed: omitted arg -> inconclusive, None -> inconclusive, 0 -> inconclusive, 1 -> pass; analyze.py re-run outputs unchanged (primary vs plain_handoff 0.0, conservative [-0.305921, 0.305921], inconclusive; secondary vs native_full_context [-0.304873, 0.426792], inconclusive)",
+     "command_args": [
+      "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+      "evals/analyze.py"
+     ],
+     "evidence_path": "repo/reports/analysis-v1.2.0.json",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "repo"
+    },
+    {
+     "assertion_result": "~/.codex/config.toml re-verified on the execution VM at 2026-11-15T23:01:38Z: SHA-256 a520165efbaf49bfe0f064bc5b4d6456547661b885c31fda3fddfd969b8490d5, matching the FIX-R2 recorded restored value; file untouched since the Session D restore (FIX-R3 made no Codex calls)",
+     "command_args": [
+      "sha256sum",
+      "/home/hatch/.codex/config.toml"
+     ],
+     "evidence_path": "repo/reports/FIX_R3.md",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "RelayLint_Muse_Package"
+    },
+    {
+     "assertion_result": "Manifest regenerated over the full delivery tree (format_version 2, delivery 1.2.3, preregistration 1.2.2); delivery ZIP v1.2.3 built and testzip clean (counts/sha in the FIX-R3 completion report and the Drive upload)",
+     "command_args": [
+      "python3",
+      "tools/generate_manifest.py",
+      "python3",
+      "tools/build_delivery.py"
+     ],
+     "evidence_path": "MANIFEST.json",
+     "exit_code": 0,
+     "scope": "local",
+     "status": "passed",
+     "working_directory": "RelayLint_Muse_Package"
+    }
+   ],
+   "blockers": [
+    "Heldout confirmatory run (60 tasks x 3 arms, ~180 runs, ~4.5M tokens) not run: needs Sam budget decision + preregistration v1.3.0 freeze; R3 does not start.",
+    "Claude Code adoption blocked_external (not installed on this machine; needs Sam PC). Hooks, Windows/macOS, competitors unverified.",
+    "Review environment could not independently re-run the full suite (Python 3.13.5, no MCP SDK, time limits) — known limitation; delivery-side evidence is gate-unittest-v1.2.3.txt (224 pass, 1 skip) and acceptance-offline.json (31/31)."
+   ],
+   "next_action": "Final review R4 in the same ChatGPT conversation (GPT-6 + Extra High, round 4 of at most 5); GitHub upload only on FINAL_VERDICT: PASS."
+  }
+ },
+ "task_record_template": {
+  "status": "planned",
+  "changed_files": [],
+  "checks": [],
+  "attempts": [],
+  "blockers": [],
+  "decision_reason": null,
+  "next_action": null
+ },
+ "check_record_template": {
+  "command_args": [],
+  "working_directory": null,
+  "started_at": null,
+  "finished_at": null,
+  "exit_code": null,
+  "assertion_result": null,
+  "evidence_path": null,
+  "source_sha256": null,
+  "scope": "offline",
+  "status": "not_run"
+ },
+ "open_decisions": [],
+ "failed_approaches": [],
+ "external_effects_with_unknown_outcome": [],
+ "next_action": "Final review round 3 (same ChatGPT conversation, GPT-6 + Extra High)."
+}

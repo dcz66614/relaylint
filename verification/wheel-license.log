@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "license_entries": [
+    "relaylint-0.1.0.dist-info/licenses/LICENSE"
+  ],
+  "license_sha256": "4fb064961f4ba126efc87c631a492f0ca67989f0706681546eca7bb98d4fcb0f",
+  "metadata_mit": true
+}

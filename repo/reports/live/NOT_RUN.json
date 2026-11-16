@@ -1,0 +1,11 @@
+{
+  "status": "superseded_by_live_run",
+  "generated_at": "2026-11-15",
+  "live_budget_usd": 0,
+  "any_credential_present": false,
+  "pilot_tasks": 12,
+  "live_results": 0,
+  "note": "Live pilot ran (partial, guard-stopped). See LIVE_RUN.json; the old 36 not_run rows are preserved in pilot-not-run-v1.0.1-backup.jsonl.",
+  "entry_condition_for_a_real_run": "Authorised budget > 0 AND authorised credentials present AND a live host session available; then re-run with a new preregistration version.",
+  "superseded_at": "2026-11-15"
+}

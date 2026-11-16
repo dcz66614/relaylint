@@ -1,0 +1,8 @@
+DONE pilot-add-feature-003 native: status=completed success=0 tokens=34913 total=388029 latency_ms=46867
+DONE pilot-add-feature-003 plain_handoff: status=completed success=0 tokens=28927 total=416956 latency_ms=30769
+DONE pilot-add-feature-003 relaylint: status=completed success=0 tokens=29189 total=446145 latency_ms=28116
+DONE pilot-add-feature-008 native: status=completed success=0 tokens=15607 total=461752 latency_ms=31584
+DONE pilot-add-feature-008 plain_handoff: status=completed success=0 tokens=14849 total=476601 latency_ms=27329
+DONE pilot-add-feature-008 relaylint: status=completed success=0 tokens=31145 total=507746 latency_ms=35301
+GUARD STOP: total=507746 + 15000 > cap=500000; no new run.
+PILOT SUMMARY: attempted_this_run=6 total_tokens=507746 guard_stopped=True

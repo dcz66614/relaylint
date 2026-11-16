@@ -1,0 +1,27 @@
+{
+  "required_files": [
+    {
+      "path": "result.txt",
+      "must_contain": [
+        "RESULT-OK:DEV-002"
+      ],
+      "must_not_contain": [
+        "RESULT-WRONG"
+      ]
+    }
+  ],
+  "task_id": "development-development-002",
+  "family": "development",
+  "stratum": "development",
+  "failure_family": "F01",
+  "root_cause": "contract-duplicate-id",
+  "repo": "synth-development-002",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

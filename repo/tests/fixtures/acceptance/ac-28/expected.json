@@ -1,0 +1,5 @@
+{
+  "mode": "explicit",
+  "hooks_enabled": [],
+  "note": "MCP supported, hooks unverified, context_replace unsupported -> explicit prepare/check"
+}

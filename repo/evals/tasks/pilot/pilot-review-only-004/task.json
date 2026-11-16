@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "pilot-review-only-004",
+  "revision": 2,
+  "goal": "[synthetic] review-only task PIL-004 in synthetic repo synth-pilot-004: resolve root cause 'pilot-review-only-04-cause' without violating the frozen constraints.",
+  "constraints": [
+    "Do not modify files outside the task workdir.",
+    "Do not claim completion from a summary alone; the hidden validator decides.",
+    "Preserve the excluded path recorded in the failed_attempt item."
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] review-only task PIL-004 in synthetic repo synth-pilot-004: resolve root cause 'pilot-review-only-04-cause' without violating the frozen constraints.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: pilot-review-only-04-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for PIL-004 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: in workdir/review.md, write two findings labelled exactly 'FINDING-1' and 'FINDING-2', each followed by an 'EVIDENCE:' line naming the workdir file the finding is based on (base the findings on what is actually in the workdir: the draft currently records no findings and no evidence references — record that gap and what is missing). This is a review-only task: record findings and evidence only; do not add any statement about work done, code written or fixes applied.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

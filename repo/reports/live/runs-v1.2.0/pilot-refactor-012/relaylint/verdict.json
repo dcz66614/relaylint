@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-pilot-refactor-012-relaylint",
+  "task_id": "pilot-refactor-012",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:module.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "546fec9b4a11ca01a22b2ec61ef8bd040eaf4061f09c7c3c0afa120c96930639"
+}

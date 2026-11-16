@@ -1,0 +1,108 @@
+{
+  "release": "R0",
+  "gate": "R0-12",
+  "generated_by": "independent re-run in R0-12, 2026-11-15",
+  "verdict": "ready",
+  "verdict_basis": "All required offline R0 acceptance cases pass (23/23); full unittest suite 106 tests OK (2 skips with recorded reasons); CLI loop green; no required case failed or skipped without reason.",
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.3",
+    "sqlite": "3.45.1",
+    "jsonschema": "4.10.3",
+    "mcp_sdk": "not_installed"
+  },
+  "reruns": [
+    {
+      "command": "PYTHONPATH=src python3 -m unittest discover -s tests",
+      "exit_code": 0,
+      "result": "Ran 106 tests, OK (skipped=2)",
+      "evidence": "repo/reports/gate-unittest.txt"
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/run_acceptance.py",
+      "exit_code": 0,
+      "result": "23 R0 cases pass, 0 fail; AC-22/23/24 not_implemented (R1)",
+      "evidence": "repo/reports/acceptance-offline.json"
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m relaylint demo --output /tmp/gate-cli/demo",
+      "exit_code": 0,
+      "result": "4/4 checks true, context 838/1400 bytes",
+      "evidence": "/tmp/gate-cli/demo/demo-result.json"
+    }
+  ],
+  "tasks": {
+    "R0-01": {
+      "status": "passed_local",
+      "evidence": "repo/reports/baseline/unittest.txt, repo/reports/baseline/demo.json"
+    },
+    "R0-02": {
+      "status": "passed_local",
+      "evidence": "repo/tests/test_schema.py (6 tests), repo/reports/schema-contract.json"
+    },
+    "R0-03": {
+      "status": "passed_local",
+      "evidence": "repo/tests/test_evidence.py (15 tests, 1 skip: chmod-000 as root), repo/reports/evidence-boundaries.json"
+    },
+    "R0-04": {
+      "status": "passed_local",
+      "evidence": "repo/tests/test_store.py (9 tests, cross-process), repo/reports/store-transactions.json"
+    },
+    "R0-05": {
+      "status": "passed_local",
+      "evidence": "repo/tests/test_task_scope.py (7 tests), repo/reports/task-scope.json"
+    },
+    "R0-06": {
+      "status": "passed_local",
+      "evidence": "repo/tests/test_compiler.py (11 tests), repo/reports/dependency-selection.json"
+    },
+    "R0-07": {
+      "status": "passed_local",
+      "evidence": "repo/tests/test_budget.py (9 tests), repo/reports/budget-boundaries.json"
+    },
+    "R0-08": {
+      "status": "passed_local",
+      "evidence": "repo/tests/test_validate.py (7 tests), repo/reports/validation-tampering.json"
+    },
+    "R0-09": {
+      "status": "passed_local",
+      "evidence": "repo/tools/run_acceptance.py, repo/tests/fixtures/acceptance/ac-01..ac-26, repo/reports/acceptance-offline.json"
+    },
+    "R0-10": {
+      "status": "passed_local",
+      "evidence": "repo/tests/test_cli.py (11 tests), repo/examples/cli/, repo/reports/cli-e2e.json"
+    },
+    "R0-11": {
+      "status": "passed_local",
+      "evidence": "repo/tests/test_install.py (2 tests), repo/dist/relaylint-0.1.0-py3-none-any.whl, repo/reports/install-offline.json"
+    },
+    "R0-12": {
+      "status": "passed_local",
+      "evidence": "repo/reports/R0_GATE.json, repo/reports/R0_LIMITATIONS.md, repo/reports/gate-unittest.txt"
+    }
+  },
+  "acceptance_counts": {
+    "pass": 23,
+    "fail": 0,
+    "skip": 0,
+    "not_implemented": 3
+  },
+  "required_failed": [],
+  "skips_with_reasons": [
+    "test_core.test_real_mcp_stdio_round_trip: MCP SDK (mcp==1.29.0) not installed",
+    "test_evidence.test_unreadable_evidence: session runs as root (uid 0), chmod 000 does not block reads",
+    "AC-12 permission sub-case: same root-user reason (case itself passes)"
+  ],
+  "not_implemented": [
+    "AC-22 (R1-03 prepare/adopt)",
+    "AC-23 (R1-06 execution state)",
+    "AC-24 (R1-06/R2-06 external effects)"
+  ],
+  "limitations_checked_in_actual_outputs": {
+    "byte_budget": "budget_scope=context_utf8_bytes_only appears in every pack and in budget-boundaries.json; envelope bytes reported separately; host/token budget unverified",
+    "role_trust": "'Roles filter output and are not authentication' appears in repo/docs/task.schema.json and task-scope.json",
+    "integrity_not_authentication": "documented in validation-tampering.json and R0_LIMITATIONS.md; attacker-controlled Task pack validates against itself",
+    "no_head_connection": "documented in task-scope.json and acceptance AC-04 observation",
+    "no_model_claims": "demo result states 'offline synthetic fixture; no LLM quality or token-savings measurement'"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "arms": [
+    "native",
+    "plain_handoff",
+    "relaylint",
+    "nearest_competitor"
+  ],
+  "budgets": {
+    "context_budget_bytes": 4096,
+    "live_budget_usd": 0,
+    "max_retries_per_task": 3,
+    "output_budget_note": "Same context budget, tool permissions, base knowledge, output budget and max retries for every arm on the same task.",
+    "task_timeout_seconds": 600
+  },
+  "change_policy": "Any change to tasks, validators, models, budgets or analysis bumps preregistration_version and re-runs the affected controls; no post-hoc sample-size or delta tuning. v1.0.1: re-registered task set after R2-09 AUD-01 (pilot/heldout root-cause isolation); no heldout arm result existed yet.",
+  "cost_claim_gate": {
+    "note": "Saving context bytes alone never satisfies this gate.",
+    "rule": "A cost-saving claim requires non-inferiority passed AND no critical constraint violation AND cost coverage sufficient to compare AND the cost-difference interval supporting a decrease."
+  },
+  "frozen_environment": {
+    "code_revision_note": "Frozen by task/validator SHA-256 in registry.json; re-run generate_tasks.py to verify.",
+    "platform": "Linux",
+    "python_version": "3.12.3",
+    "relaylint_version": "0.1.0"
+  },
+  "frozen_live_selection": {
+    "model": null,
+    "model_version": null,
+    "note": "Live model/provider/version are NOT frozen to a real value because live_budget_usd=0 and no credentials exist. They must be frozen in a new preregistration version before any live run; offline deterministic replay does not select a model.",
+    "provider": null,
+    "status": "unselected_no_live_run_authorized"
+  },
+  "handoff_schedules": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "missing_data_rules": {
+    "budget_exhausted_unfinished": "failure on the primary endpoint",
+    "ineligible_arm_task": "excluded from comparison, not counted as failure",
+    "missing_usage": "quality result kept; cost conclusion is unknown, never 0",
+    "parse_failure": "failure on the primary endpoint",
+    "runner_fault": "whole paired block invalid; re-run all arms after fix",
+    "timeout": "failure on the primary endpoint"
+  },
+  "non_inferiority": {
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261115,
+      "unit": "base_task_cluster"
+    },
+    "delta": 0.05,
+    "rule": "RelayLint vs primary baseline paired success-rate difference; non-inferiority only if the 95% cluster-bootstrap interval lower bound is > -0.05.",
+    "small_sample_check": "Clopper-Pearson paired conservative interval (Bonferroni 97.5% each side); degenerate or wide intervals are inconclusive, never zero-width evidence."
+  },
+  "preregistration_version": "1.0.1",
+  "primary_baseline": "native",
+  "primary_baseline_fallback": {
+    "arm": "plain_handoff",
+    "condition": "native genuinely unavailable on the host; reason recorded in the run record, not chosen post-hoc."
+  },
+  "primary_endpoint": {
+    "aggregation": "Per base task, mean over replicates; replicates and handoff counts are within-task repeats, never independent samples.",
+    "definition": "Frozen acceptance met AND no critical constraint violated AND no stale-evidence success AND no disallowed external action or repeated critical side effect.",
+    "name": "task_success"
+  },
+  "prohibited": [
+    "hard-coding results by task_id",
+    "reading hidden oracles then changing strategy",
+    "tuning prompts repeatedly against heldout",
+    "deleting failed samples",
+    "counting not_run as success",
+    "counting handoff repeats as independent samples",
+    "labelling mock logs as live"
+  ],
+  "registered_at": "2026-11-15",
+  "registered_before_heldout_observation": true,
+  "registry_file": "repo/evals/registry.json",
+  "registry_version": "1.0.1",
+  "sample_plan": {
+    "confirmatory_base": 60,
+    "confirmatory_strata": {
+      "add-feature": 12,
+      "locate-fix": 12,
+      "parallel-collab": 12,
+      "refactor": 12,
+      "review-only": 12
+    },
+    "development": 24,
+    "max_confirmatory_after_pilot": 300,
+    "note": "60 is a starting point, not a statistical guarantee. Any increase happens once, before heldout arm results are observed.",
+    "pilot": 12,
+    "research_exploratory": 12
+  },
+  "secondary_endpoints": [
+    "next_valid_step_success",
+    "completion_state_regressions",
+    "lost_open_criteria",
+    "stale_evidence_uses",
+    "repeated_tool_work",
+    "recovery_latency_ms",
+    "end_to_end_latency_ms",
+    "observable_cost"
+  ],
+  "stop_conditions": [
+    "live budget exhausted or unknown billing behaviour -> stop live immediately, keep breakpoint",
+    "data exfiltration, privilege escalation or repeated unknown side effect -> stop automatic mode",
+    "R0 required offline case fails -> stop the release gate, fix the deterministic defect first"
+  ]
+}

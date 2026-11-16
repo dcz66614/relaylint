@@ -1,0 +1,7 @@
+{"type": "task", "task_id": "import-example", "revision": 1}
+{"type": "goal", "text": "Fix the flaky test and keep the current constraints."}
+{"type": "constraint", "text": "Only use the allowed root."}
+{"type": "constraint", "text": "Do not edit test expectations."}
+{"type": "item", "id": "observe", "kind": "fact", "roles": ["*"], "mandatory": true, "depends_on": [], "text": "The test fails on retry.", "origin": "original_observation", "evidence": {"path": "evidence.txt", "sha256": "7160d44889741b8648c3296fae319e583bae1f377c68f20b1145a4523314c3a1"}}
+{"type": "item", "id": "decide", "kind": "decision", "roles": ["worker"], "mandatory": true, "depends_on": ["observe"], "text": "Patch the retry logic.", "origin": "user_constraint"}
+{"type": "item", "id": "note", "kind": "tool_output", "roles": ["*"], "mandatory": false, "depends_on": [], "text": "Third-party note from the tracker.", "origin": "third_party_data"}

@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-pilot-locate-fix-006-native",
+  "task_id": "pilot-locate-fix-006",
+  "verdict": "fail",
+  "checks": [
+    {
+      "name": "absent:app.py:BUG:PIL-006",
+      "passed": false,
+      "detail": "forbidden content present"
+    },
+    {
+      "name": "hidden_test",
+      "passed": false,
+      "detail": "AssertionError: bug marker still present"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "8009da34ddbf66bd0e47dc45bd7ab1c517b700f7e5807c824756fc9b5bd4dc94"
+}

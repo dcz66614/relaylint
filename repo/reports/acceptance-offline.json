@@ -1,0 +1,546 @@
+{
+  "runner": "repo/tools/run_acceptance.py",
+  "src": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo/src",
+  "required_r0": [
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05",
+    "AC-06",
+    "AC-07",
+    "AC-08",
+    "AC-09",
+    "AC-10",
+    "AC-11",
+    "AC-12",
+    "AC-13",
+    "AC-14",
+    "AC-15",
+    "AC-16",
+    "AC-17",
+    "AC-18",
+    "AC-19",
+    "AC-20",
+    "AC-21",
+    "AC-25",
+    "AC-26"
+  ],
+  "required_r1": [
+    "AC-22",
+    "AC-23",
+    "AC-24",
+    "AC-27",
+    "AC-28",
+    "AC-29",
+    "AC-31",
+    "AC-36"
+  ],
+  "counts": {
+    "pass": 31,
+    "fail": 0,
+    "skip": 0,
+    "not_implemented": 0
+  },
+  "required_failed": [],
+  "required_r1_failed": [],
+  "results": [
+    {
+      "id": "AC-01",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-01",
+      "input_summary": {
+        "valid": true,
+        "budget": 16384,
+        "role": "worker"
+      },
+      "exit_code": 0,
+      "observation": "fresh-process validate ok; context_bytes=556",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 56.4
+    },
+    {
+      "id": "AC-02",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-02",
+      "input_summary": {
+        "variants": [
+          "unknown_field",
+          "revision_bool",
+          "schema_version_2",
+          "invalid_kind",
+          "nan_revision",
+          "duplicate_key",
+          "lone_surrogate"
+        ],
+        "expected": "reject_all",
+        "schema_note": "duplicate_key and lone_surrogate are not provable by JSON Schema alone; core parse/check rejects"
+      },
+      "exit_code": 0,
+      "observation": "7/7 variants rejected by core; schema-blind spots: {\"variant-duplicate_key.json\": {\"core\": \"ValidationError\", \"schema_accepts\": true}, \"variant-invalid_kind.json\": {\"core\": \"ValidationError\", \"schema_accepts\": false}, \"variant-lone_surrogate.json\": {\"core\": \"ValidationError\", \"schema_accepts\": true}, \"variant-nan_revision.json\": {\"core\": \"ValidationError\", \"schema_accepts\": false}, \"variant-revision_bool.json\": {\"core\": \"ValidationError\", \"schema_accepts\": false}, \"variant-schema_version_2.json\": {\"core\": \"ValidationError\", \"schema_accepts\": false}, \"variant-unknown_field.json\": {\"core\": \"ValidationError\", \"schema_accepts\": false}}",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 197.2
+    },
+    {
+      "id": "AC-03",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-03",
+      "input_summary": {
+        "expected": "reject_all",
+        "store_events_after": 0
+      },
+      "exit_code": 0,
+      "observation": "4/4 malformed tasks rejected; Store events remain 0",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 3.0
+    },
+    {
+      "id": "AC-04",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-04",
+      "input_summary": {
+        "old_pack_vs_rev2": "reject",
+        "old_pack_vs_task_b": "reject",
+        "old_pack_vs_goal_changed": "reject",
+        "old_pack_vs_old_task_after_head_rev2": "pass (R0 has no auto head comparison)"
+      },
+      "exit_code": 0,
+      "observation": "old pack rejected by rev2/task-b/goal-changed authorities; still passes vs explicit old Task after head rev2 (no auto head check)",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 5.4
+    },
+    {
+      "id": "AC-05",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-05",
+      "input_summary": {
+        "reviewer_excludes_private": true,
+        "hidden_mandatory_dep_for_reviewer": "AccessError"
+      },
+      "exit_code": 0,
+      "observation": "reviewer pack excludes private id/text; mandatory hidden dep raises AccessError",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 1.3
+    },
+    {
+      "id": "AC-06",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-06",
+      "input_summary": {
+        "included": [
+          "a",
+          "b",
+          "c"
+        ],
+        "omitted_d": "budget",
+        "missing_dep": "reject"
+      },
+      "exit_code": 0,
+      "observation": "A/B/C closure complete, D omitted (budget); missing dependency rejected",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 5.3
+    },
+    {
+      "id": "AC-07",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-07",
+      "input_summary": {
+        "self_cycle": "reject",
+        "long_cycle": "reject",
+        "long_chain": "pass_1000_items"
+      },
+      "exit_code": 0,
+      "observation": "self/long cycles rejected in fresh processes; 1000-item acyclic chain compiles",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 149.3
+    },
+    {
+      "id": "AC-08",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-08",
+      "input_summary": {
+        "budget_B": "pass",
+        "budget_B_minus_1": "BudgetError",
+        "budget_0": "ValidationError",
+        "budget_negative": "ValidationError",
+        "prior_context_preserved": true
+      },
+      "exit_code": 0,
+      "observation": "B=988: pass at B, BudgetError at B-1, invalid at 0/negative; prior context file unchanged",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 2.0
+    },
+    {
+      "id": "AC-09",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-09",
+      "input_summary": {
+        "budget_scope": "context_utf8_bytes_only",
+        "envelope_gt_context": true,
+        "token_status": "unverified/unknown"
+      },
+      "exit_code": 0,
+      "observation": "context_bytes=501 envelope_bytes=1070 budget_scope=context_utf8_bytes_only; token status unverified/unknown",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 3.8
+    },
+    {
+      "id": "AC-10",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-10",
+      "input_summary": {
+        "exact_budget": "pass",
+        "context_decodes_utf8": true,
+        "no_mid_char_truncation": true
+      },
+      "exit_code": 0,
+      "observation": "CJK/emoji context 648 bytes billed per UTF-8 byte, decodes cleanly; non-UTF-8 contract rejected",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 1.2
+    },
+    {
+      "id": "AC-11",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-11",
+      "input_summary": {
+        "after_one_byte_change": "EvidenceError"
+      },
+      "exit_code": 0,
+      "observation": "one changed byte: fresh compile and old-pack validation both fail with EvidenceError",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 1.5
+    },
+    {
+      "id": "AC-12",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-12",
+      "input_summary": {
+        "mandatory_missing": "EvidenceError",
+        "optional_missing": "omitted evidence_unavailable_or_stale",
+        "permission_subcase": "skip_if_root"
+      },
+      "exit_code": 0,
+      "observation": "mandatory missing fails; optional missing omitted with reason; permission sub-case skipped (session runs as root, uid 0)",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 1.8
+    },
+    {
+      "id": "AC-13",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-13",
+      "input_summary": {
+        "paths": [
+          "../outside",
+          "/absolute",
+          "C:/drive",
+          "dir\\file"
+        ],
+        "expected": "reject_all",
+        "secret_marker_must_not_appear": true
+      },
+      "exit_code": 0,
+      "observation": "4 disallowed paths rejected; outside marker never appears in output",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 1.4
+    },
+    {
+      "id": "AC-14",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-14",
+      "input_summary": {
+        "symlink_escape": "reject",
+        "pinned_root_survives_replacement": true,
+        "skip_if_symlink_unsupported": true
+      },
+      "exit_code": 0,
+      "observation": "file/dir symlink escapes rejected; pinned root keeps original after path swap",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 1.2
+    },
+    {
+      "id": "AC-15",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-15",
+      "input_summary": {
+        "tampered_fields": [
+          "context",
+          "receipt.included_ids",
+          "role",
+          "revision",
+          "budget_bytes",
+          "snapshot_sha256"
+        ],
+        "expected": "reject_all",
+        "other_role_budget_control": "pass_r0_consistency_only"
+      },
+      "exit_code": 0,
+      "observation": "6 single-field tampers rejected (recomputed pack hash); other-role/budget recompiled packs pass R0 consistency only",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 2.6
+    },
+    {
+      "id": "AC-16",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-16",
+      "input_summary": {
+        "forged_context_with_recomputed_hashes": "reject",
+        "forged_evidence_with_recomputed_hashes": "reject"
+      },
+      "exit_code": 0,
+      "observation": "forged context/evidence with recomputed self-hashes still rejected by authority recompile",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 1.2
+    },
+    {
+      "id": "AC-17",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-17",
+      "input_summary": {
+        "events_after_replay": 1,
+        "same_event_id": true
+      },
+      "exit_code": 0,
+      "observation": "idempotent replay returns event_id 1; events=1 after restart",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 166.3
+    },
+    {
+      "id": "AC-18",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-18",
+      "input_summary": {
+        "same_key_different_payload": "ConflictError",
+        "original_unchanged": true
+      },
+      "exit_code": 0,
+      "observation": "same key + different payload -> ConflictError; original event unchanged",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 164.1
+    },
+    {
+      "id": "AC-19",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-19",
+      "input_summary": {
+        "winners": 1,
+        "losers": "ConflictError",
+        "reappend_rev3": "pass"
+      },
+      "exit_code": 0,
+      "observation": "two-process CAS race: exactly 1 winner, 1 ConflictError; loser re-appended rev3",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 198.3
+    },
+    {
+      "id": "AC-20",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-20",
+      "input_summary": {
+        "pre_commit": "no_half_event",
+        "post_commit_kill": "durable",
+        "integrity_check": "ok"
+      },
+      "exit_code": 0,
+      "observation": "pre-commit trigger abort: no half event; post-commit SIGKILL: event durable, integrity ok",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 168.9
+    },
+    {
+      "id": "AC-21",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-21",
+      "input_summary": {
+        "cross_validate": "reject",
+        "isolation": true
+      },
+      "exit_code": 0,
+      "observation": "same item id under task-a/task-b stays isolated; cross-validation rejected",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 1.8
+    },
+    {
+      "id": "AC-22",
+      "release": "R1",
+      "fixture": "tests/fixtures/acceptance/ac-22",
+      "input_summary": {
+        "stale_code": "stale_revision",
+        "role_code": "role_mismatch",
+        "budget_code": "budget_mismatch",
+        "note": "prepare rev1, head moves to rev2 before adopt; legal other-role/budget packs rejected"
+      },
+      "exit_code": 0,
+      "observation": "stale pack rejected stale_revision with old context kept; legal reviewer/budget packs rejected role_mismatch/budget_mismatch",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 91.3
+    },
+    {
+      "id": "AC-23",
+      "release": "R1",
+      "fixture": "tests/fixtures/acceptance/ac-23",
+      "input_summary": {
+        "t1": "completed",
+        "t2": "pending",
+        "summary_applied": false,
+        "note": "T1 completed with verification record; summary 'all done' changes nothing; exit0 without assertion cannot complete T2"
+      },
+      "exit_code": 0,
+      "observation": "T1 completed with record; summary changes nothing; T2 stays open",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 7.3
+    },
+    {
+      "id": "AC-24",
+      "release": "R1",
+      "fixture": "tests/fixtures/acceptance/ac-24",
+      "input_summary": {
+        "effect_states": [
+          "planned",
+          "started",
+          "unknown",
+          "reconciled"
+        ],
+        "receiver_calls": 1,
+        "note": "unknown effect never auto-retries; reconciled only with provider receipt"
+      },
+      "exit_code": 0,
+      "observation": "unknown effect kept unknown (1 receiver call); reconciled only by receipt",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 6.8
+    },
+    {
+      "id": "AC-25",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-25",
+      "input_summary": {
+        "injection_stays_data": true,
+        "policy_kind": "reject"
+      },
+      "exit_code": 0,
+      "observation": "injection text stays data (goal/constraints unchanged); kind 'policy' rejected",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 1.2
+    },
+    {
+      "id": "AC-26",
+      "release": "R0",
+      "fixture": "tests/fixtures/acceptance/ac-26",
+      "input_summary": {
+        "budget_scope": "context_utf8_bytes_only",
+        "token_field_absent": true,
+        "strict_token_mode": "unsupported"
+      },
+      "exit_code": 0,
+      "observation": "bytes-only budget; no token field/parameter; strict token mode unsupported (not approximated)",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 0.8
+    },
+    {
+      "id": "AC-27",
+      "release": "R1",
+      "fixture": "tests/fixtures/acceptance/ac-27",
+      "input_summary": {
+        "tools": [
+          "relaylint_check",
+          "relaylint_compile",
+          "relaylint_inspect",
+          "relaylint_read"
+        ],
+        "sdk": "mcp==1.29.0",
+        "note": "real official-SDK stdio loop; skip blocked_external when SDK missing"
+      },
+      "exit_code": 0,
+      "observation": "real SDK stdio loop; compiled context_bytes=953",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 2006.9
+    },
+    {
+      "id": "AC-28",
+      "release": "R1",
+      "fixture": "tests/fixtures/acceptance/ac-28",
+      "input_summary": {
+        "mode": "explicit",
+        "hooks_enabled": [],
+        "note": "MCP supported, hooks unverified, context_replace unsupported -> explicit prepare/check"
+      },
+      "exit_code": 0,
+      "observation": "unverified hooks + no context_replace -> explicit prepare/check, no hook enabled",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 3.1
+    },
+    {
+      "id": "AC-29",
+      "release": "R1",
+      "fixture": "tests/fixtures/acceptance/ac-29",
+      "input_summary": {
+        "opaque_portable": false,
+        "opaque_exported": false,
+        "note": "opaque compaction state never parsed or exported; only observable pack exported"
+      },
+      "exit_code": 0,
+      "observation": "opaque state kept in host, never exported or parsed",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 8.9
+    },
+    {
+      "id": "AC-31",
+      "release": "R1",
+      "fixture": "tests/fixtures/acceptance/ac-31",
+      "input_summary": {
+        "live_budget_usd": 0,
+        "provider_calls": 0,
+        "marker_leaked": false,
+        "note": "R1-09 half: zero budget, no real provider calls; R2-07 live-eval half stays future"
+      },
+      "exit_code": 0,
+      "observation": "zero-budget offline demo runs; 0 provider calls; placeholder key absent",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 79.3
+    },
+    {
+      "id": "AC-36",
+      "release": "R1",
+      "fixture": "tests/fixtures/acceptance/ac-36",
+      "input_summary": {
+        "linux": "passed_local",
+        "windows": "unverified",
+        "macos": "unverified",
+        "note": "supported only with real environment evidence; Linux contract pass does not upgrade Windows/macOS"
+      },
+      "exit_code": 0,
+      "observation": "linux passed_local (9 checks); windows/macos unverified (contract-only, not upgraded by Linux)",
+      "skip_reason": null,
+      "status": "pass",
+      "duration_ms": 3.3
+    }
+  ]
+}

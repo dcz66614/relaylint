@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "project": "RelayLint",
+  "meaning": "Muse execution checkpoint, not the core Task v1 contract",
+  "started_at": null,
+  "updated_at": null,
+  "current_release": "R0",
+  "current_task_id": "R0-01",
+  "source_revision_or_manifest": null,
+  "environment": {
+    "os": null,
+    "python_version": null,
+    "mcp_sdk_version": null,
+    "available_hosts": []
+  },
+  "authorization": {
+    "local_project_edits": true,
+    "live_api_budget_usd": 0,
+    "external_publication": false,
+    "external_messages": false,
+    "notes": "Replace only with evidence of authority in the actual execution environment."
+  },
+  "tasks": {},
+  "task_record_template": {
+    "status": "planned",
+    "changed_files": [],
+    "checks": [],
+    "attempts": [],
+    "blockers": [],
+    "decision_reason": null,
+    "next_action": null
+  },
+  "check_record_template": {
+    "command_args": [],
+    "working_directory": null,
+    "started_at": null,
+    "finished_at": null,
+    "exit_code": null,
+    "assertion_result": null,
+    "evidence_path": null,
+    "source_sha256": null,
+    "scope": "offline",
+    "status": "not_run"
+  },
+  "open_decisions": [],
+  "failed_approaches": [],
+  "external_effects_with_unknown_outcome": [],
+  "next_action": "Read BOOT_PROMPT and the project documents, then execute R0-01 in the local repo."
+}

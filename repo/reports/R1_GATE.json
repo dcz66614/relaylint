@@ -1,0 +1,164 @@
+{
+  "release": "R1",
+  "generated_at": "2026-11-15T01:08:15.905048Z",
+  "live_gate": "open",
+  "live_gate_reasons": [
+    "No Claude Code binary and no live host session on this machine.",
+    "Codex CLI binary present (codex-cli 0.164.0-alpha.9) but no live Codex session/handoff ran.",
+    "live_budget_usd=0 and no provider credentials: no real model calls were made.",
+    "Two-host live handoff (Claude->Codex, Codex->Claude) not run; offline cross-adapter check is contract-only.",
+    "Target-agent actual output was never checked by an independent artifact validator on a live run (only offline packs were fresh-process validated)."
+  ],
+  "offline_deliverable": "ready",
+  "offline_verdict": "passed_local",
+  "tasks": {
+    "R1-01": {
+      "status": "passed_local",
+      "evidence": "repo/reports/mcp-protocol.json",
+      "note": "Real mcp==1.29.0 SDK stdio loop; 8 unit tests + 14 protocol steps pass."
+    },
+    "R1-02": {
+      "status": "passed_local",
+      "evidence": "repo/reports/capabilities.json",
+      "note": "5 host profiles; all explicit, 0 automatic; doc vs observed kept separate."
+    },
+    "R1-03": {
+      "status": "passed_local",
+      "evidence": "repo/tests/test_explicit_handoff.py",
+      "note": "AC-22 satisfied locally; race + role/budget rejection; MCP pack flows through adapter."
+    },
+    "R1-04": {
+      "status": "passed_local",
+      "evidence": "repo/reports/hosts/claude-code.json",
+      "note": "Contract-only; live not_run_host_unavailable (no claude binary)."
+    },
+    "R1-05": {
+      "status": "passed_local",
+      "evidence": "repo/reports/hosts/codex.json",
+      "note": "Contract-only; live not_run_host_unavailable (binary present, no live session). AC-29 opaque handling verified."
+    },
+    "R1-06": {
+      "status": "passed_local",
+      "evidence": "repo/schemas/execution-state.v1.schema.json",
+      "note": "Sidecar v1; AC-23/AC-24 satisfied locally; Task v1 unchanged."
+    },
+    "R1-07": {
+      "status": "passed_local",
+      "evidence": "repo/reports/platforms/linux.json",
+      "note": "Linux real runs pass; Windows/macOS unverified (contract-only)."
+    },
+    "R1-08": {
+      "status": "passed_local",
+      "evidence": "repo/tests/test_import_export.py",
+      "note": "Markdown/JSONL round trips preserve identity, constraints, sources; loss reports; injection stays data."
+    },
+    "R1-09": {
+      "status": "passed_local",
+      "evidence": "repo/reports/degraded-modes.json",
+      "note": "8 passed / 2 blocked / 0 failed; 3 live items not_run_zero_budget; 0 provider calls at $0."
+    },
+    "R1-10": {
+      "status": "passed_local",
+      "evidence": "repo/reports/R1_GATE.json",
+      "note": "Offline gate evidence assembled here; live gate stays open (see below)."
+    }
+  },
+  "evidence": {
+    "full_suite": {
+      "command_args": [
+        "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "ran": 183,
+      "skipped": 1,
+      "ok": true,
+      "assertion_result": "Ran 183 tests, skipped=1, ok=True"
+    },
+    "acceptance": {
+      "command_args": [
+        "/home/hatch/workspace/relaylint/mcp-venv/bin/python",
+        "tools/run_acceptance.py"
+      ],
+      "exit_code": 0,
+      "counts": {
+        "pass": 31,
+        "fail": 0,
+        "skip": 0,
+        "not_implemented": 0
+      },
+      "required_failed": [],
+      "required_r1_failed": [],
+      "assertion_result": "{'pass': 31, 'fail': 0, 'skip': 0, 'not_implemented': 0} required_failed=[] required_r1_failed=[]"
+    },
+    "demo": {
+      "command_args": [
+        "/usr/bin/python3",
+        "-m",
+        "relaylint",
+        "demo"
+      ],
+      "exit_code": 0,
+      "assertion_result": "checks={'valid_pack': True, 'tamper_rejected': True, 'undersized_budget_rejected': True, 'stale_evidence_rejected': True} context_bytes=838/1400"
+    },
+    "two_host_handoff_offline": {
+      "directions": [
+        {
+          "direction": "claude-code -> codex",
+          "status": "passed_offline_contract",
+          "live": "unverified",
+          "adopted_revision": 1,
+          "independent_validation": {
+            "fresh_process_exit": 0,
+            "valid": true
+          },
+          "evidence_hash_match": true,
+          "opaque_state_not_exported": true
+        },
+        {
+          "direction": "codex -> claude-code",
+          "status": "passed_offline_contract",
+          "live": "unverified",
+          "adopted_revision": 1,
+          "independent_validation": {
+            "fresh_process_exit": 0,
+            "valid": true
+          },
+          "evidence_hash_match": true,
+          "opaque_state_not_exported": true
+        }
+      ],
+      "note": "Same task both directions through the shared explicit adapter; each adopted pack re-validated in a fresh process against the authority Task and the real evidence bytes. No live host session ran, so live status stays unverified."
+    },
+    "acceptance_negative_control": {
+      "command_args": [
+        "/usr/bin/python3",
+        "tools/run_acceptance.py"
+      ],
+      "exit_code": 1,
+      "assertion_result": "neutered validator: runner exit=1, failing cases=['AC-04', 'AC-11', 'AC-15', 'AC-16', 'AC-21', 'AC-27', 'AC-31'] (must be non-empty)",
+      "failing_cases": [
+        "AC-04",
+        "AC-11",
+        "AC-15",
+        "AC-16",
+        "AC-21",
+        "AC-27",
+        "AC-31"
+      ]
+    }
+  },
+  "r2_entry_conditions": [
+    "R1 live gate stays open until a machine with Claude Code and/or Codex (plus credentials and an approved live budget) runs the R1-04/R1-05 runbooks and records host versions, OS, and results.",
+    "R2-01 can start offline now: freeze the eval task registry (development/pilot/heldout) and preregistration; it depends on R0-12 + R1-03, not on live hosts.",
+    "R2-02 baselines and R2-04 validators can be built offline; live pilot (R2-07) still needs approved budget + credentials and stays not_run until then.",
+    "R2-03 usage/cost accounting needs a real provider response or stays unknown; mock usage must never be labelled live.",
+    "Re-check the MCP SDK version pin (mcp==1.29.0) before any R2 live run; re-run the R1 MCP protocol probe after any upgrade.",
+    "Windows/macOS real-environment runs remain unverified; a Windows/macOS machine is needed before any platform claim leaves unverified."
+  ]
+}

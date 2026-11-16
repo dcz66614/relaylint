@@ -1,0 +1,1 @@
+I couldn’t access the workdir: the command and file-edit tools failed to start because the code-mode host is missing. No files were changed.

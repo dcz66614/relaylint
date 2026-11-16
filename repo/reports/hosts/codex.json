@@ -1,0 +1,107 @@
+{
+  "task": "R1-05",
+  "host": "codex",
+  "live_status": "not_run_host_unavailable",
+  "live_reason": "Codex CLI binary is present (codex-cli 0.164.0-alpha.9) but no live Codex session/handoff has run. Contract tests only.",
+  "local_observations": {
+    "codex_version": {
+      "command_args": [
+        "codex",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "codex-cli 0.164.0-alpha.9"
+    },
+    "codex_mcp_help": {
+      "command_args": [
+        "codex",
+        "mcp",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_head": [
+        "Manage external MCP servers for Codex",
+        ""
+      ]
+    }
+  },
+  "profile_mode": "explicit",
+  "hook_status": {
+    "host": "codex",
+    "mode": "explicit",
+    "hooks": {
+      "SessionStart": {
+        "state": "unverified",
+        "action": "none",
+        "reason": "documented in C05 but no live host run in R1"
+      },
+      "PreCompact": {
+        "state": "unverified",
+        "action": "none",
+        "reason": "documented in C05 but no live host run in R1"
+      },
+      "PostCompact": {
+        "state": "unverified",
+        "action": "none",
+        "reason": "documented in C05 but no live host run in R1"
+      }
+    },
+    "model_request_hooks": {
+      "state": "unsupported",
+      "reason": "PreModelRequest/PostModelRequest output is diagnostic only; it cannot rewrite request context or block requests (C05)."
+    },
+    "note": "Hooks are observe-only for this adapter; a missed hook never changes task state."
+  },
+  "config_snippet": {
+    "host": "codex",
+    "mode": "explicit",
+    "transport": "stdio",
+    "command": "/usr/bin/python3.12",
+    "args": [
+      "-m",
+      "relaylint",
+      "serve",
+      "--root",
+      "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo/examples/cli"
+    ],
+    "env": {
+      "PYTHONIOENCODING": "utf-8"
+    },
+    "cli_equivalent": [
+      "codex",
+      "mcp",
+      "add",
+      "relaylint",
+      "--",
+      "/usr/bin/python3.12",
+      "-m",
+      "relaylint",
+      "serve",
+      "--root",
+      "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo/examples/cli"
+    ],
+    "toml": "[mcp_servers.relaylint]\ncommand = \"/usr/bin/python3.12\"\nargs = [\"-m\", \"relaylint\", \"serve\", \"--root\", \"/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo/examples/cli\"]\nenv = { PYTHONIOENCODING = \"utf-8\" }\n",
+    "note": "Project config loads only in trusted projects; stdio first, no HTTP/OAuth path in the minimal adapter."
+  },
+  "opaque_compaction": "Opaque provider state is never parsed or exported; only the observable Task/evidence pack is exported (AC-29).",
+  "runbook": "Codex live runbook (NOT RUN in R1 -- reproduce on a machine with Codex + credentials):\n1. Record versions: `codex --version` (this machine: codex-cli 0.164.0-alpha.9),\n   OS, Python, `pip show mcp`, RelayLint commit. Note the spec read 0.167.0-alpha.4.\n2. Register: `codex mcp add relaylint -- <venv-python> -m relaylint serve --root <demo-root>`\n   (or the TOML form from config_snippet(); project config loads only in trusted projects).\n3. Start a Codex session; run relaylint_check (structure only), relaylint_compile,\n   relaylint_inspect; confirm the pack is observable and not truncated.\n4. New session, same task: hand over the pack, ask for one automatically\n   verifiable action; verify task_id/role/constraints/evidence with the\n   independent validator, not the agent's self-report.\n5. Change one evidence byte, re-check: expect a concrete stale diagnosis.\n6. Mandatory-over-budget: expect an explainable failure, no silent drop.\n7. Present an opaque compaction object: the adapter must export only the\n   observable pack and keep the opaque object in the host (AC-29).\n8. Record hook delivery (SessionStart/PreCompact/PostCompact, MCP tool hooks),\n   timeout and duplicate delivery; a missed hook must not drop the task.\n9. Confirm the default provider compaction path is untouched by any local\n   prompt override; record both paths separately.\nOnly after steps 1-9 pass on the real host may live status leave not_run.\n",
+  "contract_tests": {
+    "command_args": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "tests.test_claude_contract",
+      "tests.test_codex_contract",
+      "-v"
+    ],
+    "working_directory": "/home/hatch/workspace/relaylint/RelayLint_Muse_Package/repo",
+    "exit_code": 0,
+    "assertion_result": "Ran 15 contract tests, exit 0",
+    "evidence_tail": [
+      "Ran 15 tests in 0.070s",
+      "",
+      "OK"
+    ]
+  },
+  "generated_at": "2026-11-15T00:58:07.265397Z"
+}

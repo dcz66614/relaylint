@@ -1,0 +1,13 @@
+{
+  "variants": [
+    "unknown_field",
+    "revision_bool",
+    "schema_version_2",
+    "invalid_kind",
+    "nan_revision",
+    "duplicate_key",
+    "lone_surrogate"
+  ],
+  "expected": "reject_all",
+  "schema_note": "duplicate_key and lone_surrogate are not provable by JSON Schema alone; core parse/check rejects"
+}

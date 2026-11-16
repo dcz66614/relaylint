@@ -1,0 +1,5 @@
+{
+  "opaque_portable": false,
+  "opaque_exported": false,
+  "note": "opaque compaction state never parsed or exported; only observable pack exported"
+}

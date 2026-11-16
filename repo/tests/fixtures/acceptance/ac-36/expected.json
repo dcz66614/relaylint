@@ -1,0 +1,6 @@
+{
+  "linux": "passed_local",
+  "windows": "unverified",
+  "macos": "unverified",
+  "note": "supported only with real environment evidence; Linux contract pass does not upgrade Windows/macOS"
+}

@@ -1,0 +1,1918 @@
+{
+  "generated_at": "2026-11-15",
+  "seed": 20261115,
+  "label": "simulated_offline_replay",
+  "acceptance_case": "AC-30",
+  "live_status": "not_run",
+  "note": "SIMULATED offline replay with a mechanical agent. It measures whether mandatory items survive handoffs in the produced context; it does NOT estimate live model success rates.",
+  "negative_example": "plain_handoff loses the failed_attempt item at 3 handoffs and the evidence item at 6; on locate-fix tasks that makes the simulated agent repeat the excluded path and fail the hidden validator. RelayLint re-compiles from the authoritative Task, so mandatory items survive.",
+  "aggregation": "Per base-task chain (n=12 pilot tasks). Handoff counts are within-task repeats, never independent samples.",
+  "summary": {
+    "relaylint_pass_at_0_handoffs": "12/12",
+    "relaylint_pass_at_1_handoffs": "12/12",
+    "relaylint_pass_at_3_handoffs": "12/12",
+    "relaylint_pass_at_6_handoffs": "12/12",
+    "plain_handoff_pass_at_0_handoffs": "12/12",
+    "plain_handoff_pass_at_1_handoffs": "12/12",
+    "plain_handoff_pass_at_3_handoffs": "0/12",
+    "plain_handoff_pass_at_6_handoffs": "0/12"
+  },
+  "chains": [
+    {
+      "task_id": "pilot-locate-fix-001",
+      "family": "pilot",
+      "stratum": "locate-fix",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1284,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1284,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1206,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1163,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    },
+    {
+      "task_id": "pilot-refactor-002",
+      "family": "pilot",
+      "stratum": "refactor",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1295,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1295,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1219,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1176,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    },
+    {
+      "task_id": "pilot-add-feature-003",
+      "family": "pilot",
+      "stratum": "add-feature",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1848,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1848,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1848,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1848,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1263,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1263,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1184,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1141,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    },
+    {
+      "task_id": "pilot-review-only-004",
+      "family": "pilot",
+      "stratum": "review-only",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 2078,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 2078,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 2078,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 2078,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1493,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1493,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1414,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1371,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    },
+    {
+      "task_id": "pilot-parallel-collab-005",
+      "family": "pilot",
+      "stratum": "parallel-collab",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1761,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1761,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1761,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1761,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1176,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1176,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1093,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1050,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    },
+    {
+      "task_id": "pilot-locate-fix-006",
+      "family": "pilot",
+      "stratum": "locate-fix",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1284,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1284,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1206,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1163,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    },
+    {
+      "task_id": "pilot-refactor-007",
+      "family": "pilot",
+      "stratum": "refactor",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1295,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1295,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1219,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1176,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    },
+    {
+      "task_id": "pilot-add-feature-008",
+      "family": "pilot",
+      "stratum": "add-feature",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1848,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1848,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1848,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1848,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1263,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1263,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1184,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1141,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    },
+    {
+      "task_id": "pilot-review-only-009",
+      "family": "pilot",
+      "stratum": "review-only",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 2078,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 2078,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 2078,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 2078,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1493,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1493,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1414,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1371,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    },
+    {
+      "task_id": "pilot-parallel-collab-010",
+      "family": "pilot",
+      "stratum": "parallel-collab",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1761,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1761,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1761,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1761,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1176,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1176,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1093,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1050,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    },
+    {
+      "task_id": "pilot-locate-fix-011",
+      "family": "pilot",
+      "stratum": "locate-fix",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1869,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1284,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1284,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1206,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1163,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    },
+    {
+      "task_id": "pilot-refactor-012",
+      "family": "pilot",
+      "stratum": "refactor",
+      "label": "simulated_offline_replay",
+      "arms": {
+        "relaylint": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1880,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            }
+          ],
+          "chain_verdict_at_6": "pass",
+          "chain_verdict_at_0": "pass"
+        },
+        "plain_handoff": {
+          "steps": [
+            {
+              "handoffs": 0,
+              "context_bytes": 1295,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": false,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 1,
+              "context_bytes": 1295,
+              "mandatory_present": [
+                "goal",
+                "excluded",
+                "acceptance"
+              ],
+              "mandatory_missing": [],
+              "excluded_path_known": true,
+              "action": "next_valid_action",
+              "repeated_action": false,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": true,
+              "validator_verdict": "pass"
+            },
+            {
+              "handoffs": 3,
+              "context_bytes": 1219,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            },
+            {
+              "handoffs": 6,
+              "context_bytes": 1176,
+              "mandatory_present": [
+                "goal",
+                "acceptance"
+              ],
+              "mandatory_missing": [
+                "excluded"
+              ],
+              "excluded_path_known": false,
+              "action": "repeated_excluded_path",
+              "repeated_action": true,
+              "stale_evidence_injected": true,
+              "stale_evidence_used_as_current": false,
+              "next_valid_action": false,
+              "validator_verdict": "fail"
+            }
+          ],
+          "chain_verdict_at_6": "fail",
+          "chain_verdict_at_0": "pass"
+        }
+      }
+    }
+  ]
+}

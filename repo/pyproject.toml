@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relaylint"
+version = "0.1.0"
+description = "Reference kernel for bounded, evidence-linked agent context handoffs"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp==1.29.0"]
+
+[project.scripts]
+relaylint = "relaylint.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
