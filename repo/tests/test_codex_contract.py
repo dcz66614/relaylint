@@ -52,7 +52,7 @@ class CodexContractTests(unittest.TestCase):
         self.assertEqual(codex.profile()["mode"], "explicit")
 
     def test_config_snippet_cli_and_toml_agree(self):
-        snippet = codex.config_snippet("/usr/bin/python3", self.root)
+        snippet = codex.config_snippet(sys.executable, self.root)
         self.assertEqual(snippet["transport"], "stdio")
         self.assertEqual(snippet["cli_equivalent"][:4],
                          ["codex", "mcp", "add", "relaylint"])

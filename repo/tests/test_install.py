@@ -58,11 +58,17 @@ class InstallTests(unittest.TestCase):
             venv = td / "venv"
             proc = run([sys.executable, "-m", "venv", str(venv)])
             self.assertEqual(proc.returncode, 0, proc.stderr)
-            vpy = venv / "bin" / "python"
-            vbin = venv / "bin"
-            env = {"PATH": str(vbin) + ":/usr/bin:/bin", "HOME": str(td),
-                   "VIRTUAL_ENV": str(venv)}
+            vpy = venv / ("Scripts" if os.name == "nt" else "bin") / \
+                ("python.exe" if os.name == "nt" else "python")
+            vbin = venv / ("Scripts" if os.name == "nt" else "bin")
+            entry = vbin / ("relaylint.exe" if os.name == "nt" else "relaylint")
             # No PYTHONPATH inheritance: the install must stand alone.
+            # Keep the rest of the environment (Windows children need
+            # SystemRoot/TEMP); only PYTHONPATH is removed.
+            env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+            env["PATH"] = str(vbin) + os.pathsep + env.get("PATH", "")
+            env["HOME"] = str(td)
+            env["VIRTUAL_ENV"] = str(venv)
             self.assertNotIn("PYTHONPATH", env)
             proc = run([str(vpy), "-m", "pip", "install", "--no-index",
                         "--disable-pip-version-check", str(WHEEL)], env=env)
@@ -74,7 +80,7 @@ class InstallTests(unittest.TestCase):
             self.assertNotIn(str(REPO / "src"), proc.stdout)
             # Installed entry point demo (stdlib only, no network).
             demo_out = td / "demo-output"
-            proc = run([str(vbin / "relaylint"), "demo", "--output", str(demo_out)], env=env)
+            proc = run([str(entry), "demo", "--output", str(demo_out)], env=env)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             result = json.loads((demo_out / "demo-result.json").read_text())
             self.assertTrue(all(result["checks"].values()))
@@ -97,7 +103,7 @@ class InstallTests(unittest.TestCase):
                           "--out", str(ext / "pack.json")],
                          ["validate", "--root", str(ext), "--task", "task.json",
                           "--candidate", "pack.json"]):
-                proc = run([str(vbin / "relaylint"), *args], env=env)
+                proc = run([str(entry), *args], env=env)
                 self.assertEqual(proc.returncode, 0, f"{args}: {proc.stderr}")
             self.assertEqual(json.loads((ext / "pack.json").read_text())["task_id"],
                              "external-task")

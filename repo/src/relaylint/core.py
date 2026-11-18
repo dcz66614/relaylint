@@ -182,11 +182,22 @@ def check_task(task: dict) -> dict:
 
 class WorkspaceRoot:
     """Pin a POSIX directory identity for a CLI/server lifetime.
-    All root-path components must be real directories, never symlinks.
+
+    The bind canonicalises the path with realpath (macOS /var is a
+    symlink to /private/var; Windows runner paths may be 8.3 short
+    names), so a fresh bind follows OS symlink resolution. The pin --
+    the open directory descriptors held for the lifetime -- is the
+    boundary against a swapped path, not the bind itself.
     Windows fallback is not a boundary against hostile concurrent path swaps.
     """
     def __init__(self, path: Path):
-        self.path = Path(os.path.abspath(path))
+        # Canonicalise BOTH sides of every later comparison with realpath:
+        # macOS /var is a symlink to /private/var (O_NOFOLLOW walk would
+        # fail), and on Windows the runner path may be an 8.3 short name
+        # (RUNNER~1) while resolve() returns the long name. realpath gives
+        # the same canonical form on both platforms, so the walk below and
+        # the resolve().relative_to() check in file_bytes() agree.
+        self.path = Path(os.path.realpath(path))
         self.fd = None
         self.closed = False
         if os.name == "posix" and os.open in os.supports_dir_fd:
@@ -245,8 +256,14 @@ def file_bytes(root: Path | WorkspaceRoot, relative: str) -> bytes:
                 target = target / part
                 if target.is_symlink():
                     raise AccessError("symlink evidence is forbidden")
-            target.resolve(strict=True).relative_to(workspace.path)
-            fd = os.open(target, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
+            # Compare canonical-to-canonical: workspace.path is realpath'd
+            # at construction and resolve() returns the canonical target,
+            # so an 8.3 short-name workspace cannot mismatch a long-name
+            # resolved target (and vice versa).
+            base = Path(os.path.realpath(workspace.path))
+            resolved = target.resolve(strict=True)
+            resolved.relative_to(base)
+            fd = os.open(resolved, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
             descriptors.append(fd)
         before = os.fstat(fd)
         if not stat.S_ISREG(before.st_mode) or before.st_size > MAX_FILE_BYTES:

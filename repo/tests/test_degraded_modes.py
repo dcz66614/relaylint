@@ -43,9 +43,19 @@ def make_task(root: Path):
 
 
 def cleared_env(extra=None):
-    env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
-           "HOME": os.environ.get("HOME", "/tmp"),
-           "TMPDIR": os.environ.get("TMPDIR", "/tmp")}
+    # Minimal environment: no inherited PYTHONPATH, no credentials.
+    # Platform-aware defaults: Windows children need SystemRoot/TEMP and
+    # use os.pathsep; POSIX children keep the /usr/bin:/bin fallback.
+    if os.name == "nt":
+        env = {"PATH": os.environ.get("PATH", ""),
+               "SystemRoot": os.environ.get("SystemRoot", r"C:\Windows"),
+               "TEMP": os.environ.get("TEMP", os.environ.get("TMP", "")),
+               "TMP": os.environ.get("TMP", os.environ.get("TEMP", "")),
+               "USERPROFILE": os.environ.get("USERPROFILE", "")}
+    else:
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+               "HOME": os.environ.get("HOME", "/tmp"),
+               "TMPDIR": os.environ.get("TMPDIR", "/tmp")}
     if extra:
         env.update(extra)
     return env
@@ -100,7 +110,7 @@ class DegradedModeTests(unittest.TestCase):
         block_dir.mkdir()
         (block_dir / "sitecustomize.py").write_text(SITECUSTOMIZE, encoding="utf-8")
         env = cleared_env()
-        env["PYTHONPATH"] = f"{block_dir}:{SRC}"
+        env["PYTHONPATH"] = os.pathsep.join((str(block_dir), str(SRC)))
         out = self.root / "demo-blocked"
         demo = cli("demo", "--output", str(out), env=env)
         self.assertEqual(demo.returncode, 0, demo.stderr)
@@ -109,13 +119,24 @@ class DegradedModeTests(unittest.TestCase):
         self.assertEqual(compiled.returncode, 0, compiled.stderr)
 
     def test_missing_sdk_serve_fails_cleanly(self):
-        # The system python has no mcp package: serve must fail with a
-        # machine-readable ImportError, not a traceback or a hang.
-        proc = subprocess.run(["/usr/bin/python3", "-m", "relaylint", "serve",
+        # The SDK must be missing: shadow the real `mcp` package with a
+        # stub that raises ImportError on import, so the test does not
+        # depend on which interpreter the suite runs under (the venv
+        # python running this suite HAS mcp installed; the old
+        # "/usr/bin/python3" assumed a POSIX system python without it).
+        # serve must fail with a machine-readable ImportError, not a
+        # traceback or a hang.
+        block_dir = self.root / "block-mcp"
+        (block_dir / "mcp").mkdir(parents=True)
+        (block_dir / "mcp" / "__init__.py").write_text(
+            "raise ImportError('mcp SDK blocked by degraded-mode test')\n",
+            encoding="utf-8")
+        env = {**os.environ,
+               "PYTHONPATH": os.pathsep.join((str(block_dir), str(SRC)))}
+        proc = subprocess.run([sys.executable, "-m", "relaylint", "serve",
                                "--root", str(self.root)],
                               capture_output=True, text=True, timeout=30,
-                              env={**os.environ, "PYTHONPATH": str(SRC)},
-                              stdin=subprocess.DEVNULL)
+                              env=env, stdin=subprocess.DEVNULL)
         self.assertEqual(proc.returncode, 2)
         self.assertEqual(proc.stdout, "")
         self.assertEqual(json.loads(proc.stderr)["error"], "ImportError")
@@ -137,9 +158,12 @@ class DegradedModeTests(unittest.TestCase):
                                root=self.root)["status"], "adopted")
 
     def test_readonly_output_fails_with_machine_readable_error(self):
-        # /proc is a read-only filesystem even for root: the demo must fail
-        # with a JSON error, not a traceback on stdout.
-        proc = cli("demo", "--output", "/proc/relaylint-degraded-test")
+        # A path below a regular file can never be created on any platform
+        # (POSIX /proc is not portable): the demo must fail with a JSON
+        # error, not a traceback on stdout.
+        blocker = self.root / "blocker"
+        blocker.write_bytes(b"not a directory\n")
+        proc = cli("demo", "--output", str(blocker / "relaylint-degraded-test"))
         self.assertNotEqual(proc.returncode, 0)
         self.assertEqual(proc.stdout, "")
         self.assertIn("error", proc.stderr)

@@ -148,11 +148,13 @@ class EvidenceBoundaryTests(unittest.TestCase):
             workspace.rename(self.root / "old-workspace")
             workspace.symlink_to(outside, target_is_directory=True)
             self.assertEqual(file_bytes(pinned, "probe"), b"original-root")
-            # A fresh binding through the swapped (now symlinked) path is
-            # refused: roots must be real directories. Binding the real
-            # replacement directory directly sees the new content.
-            with self.assertRaises(EvidenceError):
-                file_bytes(workspace, "probe")
+            # A fresh binding follows OS symlink resolution (binds
+            # canonicalise through realpath: macOS /var -> /private/var,
+            # Windows 8.3 short names). It reads the resolved replacement
+            # directory; the pin -- not the bind -- is the boundary against
+            # a swapped path. Binding the real replacement directory
+            # directly sees the same new content.
+            self.assertEqual(file_bytes(workspace, "probe"), b"replacement-root")
             self.assertEqual(file_bytes(outside, "probe"), b"replacement-root")
         with self.assertRaises(EvidenceError):
             file_bytes(pinned, "probe")

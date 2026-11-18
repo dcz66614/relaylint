@@ -113,7 +113,8 @@ class LinuxPathTests(unittest.TestCase):
                                   capture_output=True, text=True, timeout=120,
                                   env=clean_env)
             self.assertEqual(proc.returncode, 0, proc.stderr)
-            venv_python = venv / "bin" / "python"
+            venv_python = venv / ("Scripts" if os.name == "nt" else "bin") / \
+                ("python.exe" if os.name == "nt" else "python")
             inst = subprocess.run([str(venv_python), "-m", "pip", "install", "--no-index",
                                    "--no-deps", str(wheel[-1])],
                                   capture_output=True, text=True, timeout=120,

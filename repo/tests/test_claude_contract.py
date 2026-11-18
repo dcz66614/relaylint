@@ -8,6 +8,7 @@ never present a synthetic payload pass as a real-host pass.
 import hashlib
 import json
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -49,7 +50,7 @@ class ClaudeContractTests(unittest.TestCase):
         self.assertEqual(claude_code.profile()["mode"], "explicit")
 
     def test_config_snippet_is_array_args_and_absolute_paths(self):
-        snippet = claude_code.config_snippet("/usr/bin/python3", self.root)
+        snippet = claude_code.config_snippet(sys.executable, self.root)
         self.assertEqual(snippet["transport"], "stdio")
         self.assertEqual(snippet["mode"], "explicit")
         self.assertTrue(Path(snippet["command"]).is_absolute())

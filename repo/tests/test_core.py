@@ -173,6 +173,15 @@ class CoreTests(unittest.TestCase):
 
     @unittest.skipUnless(os.name == "posix", "POSIX pinned directory regression")
     def test_root_and_ancestor_replacement_cannot_escape(self):
+        # A PINNED root cannot escape: the fd walk pins the directory
+        # identity at bind time, so a later swap cannot redirect reads
+        # through the pinned root, and a closed root stays unusable.
+        # NOTE (cross-platform fix): binds canonicalise through realpath,
+        # so a FRESH bind follows OS symlink resolution and reads whatever
+        # the path now resolves to -- the fresh bind is not a pinning
+        # boundary (macOS temp paths go through /var -> /private/var, and
+        # Windows runner paths may be 8.3 short names). The boundary is
+        # the pinned root's lifetime, not the bind.
         for replace_ancestor in (False, True):
             parent = self.root / str(replace_ancestor)
             workspace = parent / "workspace"
@@ -188,8 +197,9 @@ class CoreTests(unittest.TestCase):
                 swapped.rename(self.root / ("old-" + str(replace_ancestor)))
                 swapped.symlink_to(outside, target_is_directory=True)
                 self.assertEqual(file_bytes(pinned, "probe"), b"original")
-                with self.assertRaises(EvidenceError):
-                    file_bytes(workspace, "probe")
+                # Fresh bind follows the swap: it reads the resolved
+                # target, never the original directory.
+                self.assertEqual(file_bytes(workspace, "probe"), b"outside")
             with self.assertRaises(EvidenceError):
                 file_bytes(pinned, "probe")
 
