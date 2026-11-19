@@ -1,6 +1,9 @@
 name: Reference kernel checks
 
-# Prepared workflow. Hosted GitHub Actions has not been run for this delivery.
+# CI runs on every push/PR. The wheel is rebuilt from current source before
+# tests (FIX-CI round 2, 2026-11-18): CI run #6 failed on macOS because the
+# committed wheel was stale (built 2026-11-15, pre-round-1 core.py) and the
+# venv-installed demo hit the old WorkspaceRoot on the /var symlink.
 on:
   push:
   pull_request:
@@ -24,6 +27,9 @@ jobs:
       - name: Install local project and optional MCP SDK
         working-directory: repo
         run: python -m pip install ".[mcp]"
+      - name: Rebuild wheel from current source
+        working-directory: repo
+        run: python -m pip wheel --no-deps --no-build-isolation -w dist .
       - name: Run tests
         working-directory: repo
         run: python -m unittest discover -s tests -v
