@@ -28,7 +28,7 @@ def utcnow() -> str:
 
 
 def run(cmd, env=None, cwd=None, timeout=300):
-    return subprocess.run(cmd, capture_output=True, text=True,
+    return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
                           env=env or os.environ, cwd=cwd or REPO, timeout=timeout)
 
 

@@ -51,7 +51,7 @@ def cleared_env(extra=None):
 
 
 def run(cmd, env, timeout=120, stdin=None):
-    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+    return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", timeout=timeout,
                           env=env, stdin=stdin)
 
 

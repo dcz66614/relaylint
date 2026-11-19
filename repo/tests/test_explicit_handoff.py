@@ -145,12 +145,12 @@ class ExplicitHandoffTests(unittest.TestCase):
         prepared_path = self.root / "prepared.json"
         prep = subprocess.run([sys.executable, str(WORKER), "prepare", str(self.db),
                                "handoff-task", str(self.root), "worker", "16384",
-                               str(prepared_path)], capture_output=True, text=True, timeout=30)
+                               str(prepared_path)], capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(prep.returncode, 0, prep.stderr)
         self.assertTrue(prepared_path.exists())
         adop = subprocess.run([sys.executable, str(WORKER), "adopt", str(self.db),
                                str(self.root), str(prepared_path), "worker", "16384",
-                               "handoff-task"], capture_output=True, text=True, timeout=30)
+                               "handoff-task"], capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(adop.returncode, 0, adop.stderr)
         self.assertEqual(json.loads(adop.stdout)["status"], "adopted")
 
@@ -158,18 +158,18 @@ class ExplicitHandoffTests(unittest.TestCase):
         prepared_path = self.root / "prepared.json"
         prep = subprocess.run([sys.executable, str(WORKER), "prepare", str(self.db),
                                "handoff-task", str(self.root), "worker", "16384",
-                               str(prepared_path)], capture_output=True, text=True, timeout=30)
+                               str(prepared_path)], capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(prep.returncode, 0, prep.stderr)
         # A different process appends revision 2 before adoption.
         rev2 = make_workspace(self.root, 2, goal="Do the handoff task, revised.")
         rev2_path = self.root / "task-rev2.json"
         app = subprocess.run([sys.executable, str(STORE_WORKER), "append", str(self.db),
                               str(rev2_path), "1", "second"],
-                             capture_output=True, text=True, timeout=30)
+                             capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(app.returncode, 0, app.stderr)
         adop = subprocess.run([sys.executable, str(WORKER), "adopt", str(self.db),
                                str(self.root), str(prepared_path), "worker", "16384",
-                               "handoff-task"], capture_output=True, text=True, timeout=30)
+                               "handoff-task"], capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(adop.returncode, 2, adop.stdout)
         payload = json.loads(adop.stdout)
         self.assertEqual(payload["code"], "stale_revision")

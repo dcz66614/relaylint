@@ -91,7 +91,7 @@ class LinuxPathTests(unittest.TestCase):
                     "print(json.dumps(Store(sys.argv[2]).load('path-task')))")
             proc = subprocess.run([sys.executable, "-c", code,
                                    str(REPO / "src"), str(db)],
-                                  capture_output=True, text=True, timeout=30)
+                                  capture_output=True, text=True, encoding="utf-8", timeout=30)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             loaded = json.loads(proc.stdout)
             self.assertEqual(loaded["revision"], 1)
@@ -110,27 +110,27 @@ class LinuxPathTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             venv = spaced_root(Path(td)) / ".venv"
             proc = subprocess.run([sys.executable, "-m", "venv", str(venv)],
-                                  capture_output=True, text=True, timeout=120,
+                                  capture_output=True, text=True, encoding="utf-8", timeout=120,
                                   env=clean_env)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             venv_python = venv / ("Scripts" if os.name == "nt" else "bin") / \
                 ("python.exe" if os.name == "nt" else "python")
             inst = subprocess.run([str(venv_python), "-m", "pip", "install", "--no-index",
                                    "--no-deps", str(wheel[-1])],
-                                  capture_output=True, text=True, timeout=120,
+                                  capture_output=True, text=True, encoding="utf-8", timeout=120,
                                   env=clean_env)
             self.assertEqual(inst.returncode, 0, inst.stderr)
             imported = subprocess.run(
                 [str(venv_python), "-c",
                  "import relaylint; print(relaylint.__file__)"],
-                capture_output=True, text=True, timeout=30, env=clean_env)
+                capture_output=True, text=True, encoding="utf-8", timeout=30, env=clean_env)
             self.assertEqual(imported.returncode, 0, imported.stderr)
             self.assertIn("site-packages", imported.stdout,
                           "must import from the venv site-packages, not repo/src")
             demo_out = spaced_root(Path(td)) / "demo-output"
             demo = subprocess.run([str(venv_python), "-m", "relaylint", "demo",
                                    "--output", str(demo_out)],
-                                  capture_output=True, text=True, timeout=60,
+                                  capture_output=True, text=True, encoding="utf-8", timeout=60,
                                   env=clean_env)
             self.assertEqual(demo.returncode, 0, demo.stderr)
             result = json.loads((demo_out / "demo-result.json").read_text())

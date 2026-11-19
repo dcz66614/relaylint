@@ -64,7 +64,7 @@ def cleared_env(extra=None):
 def cli(*args, env=None, timeout=60):
     run_env = dict(env) if env is not None else {**os.environ, "PYTHONPATH": str(SRC)}
     return subprocess.run([sys.executable, "-m", "relaylint", *args],
-                          capture_output=True, text=True, timeout=timeout, env=run_env)
+                          capture_output=True, text=True, encoding="utf-8", timeout=timeout, env=run_env)
 
 
 class DegradedModeTests(unittest.TestCase):
@@ -135,7 +135,7 @@ class DegradedModeTests(unittest.TestCase):
                "PYTHONPATH": os.pathsep.join((str(block_dir), str(SRC)))}
         proc = subprocess.run([sys.executable, "-m", "relaylint", "serve",
                                "--root", str(self.root)],
-                              capture_output=True, text=True, timeout=30,
+                              capture_output=True, text=True, encoding="utf-8", timeout=30,
                               env=env, stdin=subprocess.DEVNULL)
         self.assertEqual(proc.returncode, 2)
         self.assertEqual(proc.stdout, "")

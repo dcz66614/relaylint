@@ -1,0 +1,8 @@
+# Force LF line endings on checkout on every platform. Windows checkouts
+# otherwise convert text files to CRLF, which broke the validator registry
+# hash check (hidden_test.py / acceptance.json) in CI run #6: validate()
+# returned invalid_validator on Windows only.
+* text=auto eol=lf
+*.whl binary
+*.docx binary
+*.zip binary

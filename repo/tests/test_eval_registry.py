@@ -14,7 +14,11 @@ from relaylint.core import check_task  # noqa: E402
 
 
 def _sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # CRLF-tolerant: a Windows checkout converts LF to CRLF, while the
+    # registry records LF hashes; normalize line endings before hashing
+    # (CI run #6, Windows: all 3 replay failures were hash mismatches).
+    # A real content change still changes the normalized hash.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 class TestEvalRegistry(unittest.TestCase):

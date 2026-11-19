@@ -3,12 +3,12 @@
 Modes:
   append        -- Store.append(task, expected_revision, idempotency_key);
                    exit 0 on success, 2 on ConflictError, 3 on other errors.
-  crash_prepare -- create ledger task, start a criterion, then SIGKILL self
+  crash_prepare -- create ledger task, start a criterion, then kill itself abruptly
                    (interrupted between prepare and adopt).
-  crash_effect  -- record + start an external effect, then SIGKILL self
+  crash_effect  -- record + start an external effect, then kill itself abruptly
                    (interrupted after external started, before confirmation).
-  kill_before_append -- SIGKILL self before any write (pre-commit crash).
-  kill_after_append  -- append, then SIGKILL self (post-commit crash).
+  kill_before_append -- kill itself abruptly before any write (pre-commit crash).
+  kill_after_append  -- append, then kill itself abruptly (post-commit crash).
 Stdout is one JSON line describing the outcome.
 """
 from __future__ import annotations
@@ -17,6 +17,21 @@ import json
 import os
 import signal
 import sys
+
+def _kill_self():
+    """Abrupt self-termination, the SIGKILL equivalent.
+
+    signal.SIGKILL does not exist on Windows; os._exit(137) is the
+    portable abrupt termination there (no cleanup, exit code 137, which
+    the parent counts as killed because rc != 0). On POSIX, real SIGKILL.
+    """
+    if os.name == "posix":
+        os.kill(os.getpid(), signal.SIGKILL)
+    else:
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(137)
+
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -60,7 +75,7 @@ def main():
                       owner="owner")
         ledger.start(task["task_id"], "c1", actor=worker)
         _out({"worker": worker, "mode": mode, "outcome": "started_then_killed"})
-        os.kill(os.getpid(), signal.SIGKILL)
+        _kill_self()
         return 0
     if mode == "crash_effect":
         ledger = ExecutionLedger(store_path)
@@ -71,10 +86,10 @@ def main():
         ledger.record_effect(task["task_id"], "send-notify", reentrant=False)
         ledger.start_effect(task["task_id"], "send-notify")
         _out({"worker": worker, "mode": mode, "outcome": "effect_started_then_killed"})
-        os.kill(os.getpid(), signal.SIGKILL)
+        _kill_self()
         return 0
     if mode == "kill_before_append":
-        os.kill(os.getpid(), signal.SIGKILL)
+        _kill_self()
         return 0
     if mode == "kill_after_append":
         store = Store(store_path)
@@ -86,7 +101,7 @@ def main():
         variant["revision"] = 1
         result = store.append(variant, 0, f"key-{worker}")
         _out({"worker": worker, "mode": mode, "outcome": "appended_then_killed", "result": result})
-        os.kill(os.getpid(), signal.SIGKILL)
+        _kill_self()
         return 0
     raise ValueError(f"unknown mode {mode}")
 

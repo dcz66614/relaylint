@@ -66,6 +66,14 @@ def demo(output: Path) -> dict:
 
 
 def main(argv=None) -> int:
+    # Windows console default encoding is cp1252: reconfigure stdio to
+    # UTF-8 so non-ASCII results (e.g. CJK goals/evidence paths) print
+    # instead of raising UnicodeEncodeError (CI run #6, Windows).
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
     parser = argparse.ArgumentParser(prog="relaylint")
     commands = parser.add_subparsers(dest="command", required=True)
     demo_parser = commands.add_parser("demo")

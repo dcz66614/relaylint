@@ -78,13 +78,13 @@ def fresh_validate(task, root, pack):
         (td / "pack.json").write_text(canonical(pack), encoding="utf-8")
         proc = subprocess.run([sys.executable, "-c", code, str(SRC), str(td / "task.json"),
                                str(td / "pack.json"), str(root)],
-                              capture_output=True, text=True, timeout=30)
+                              capture_output=True, text=True, encoding="utf-8", timeout=30)
     return proc.returncode, proc.stdout.strip(), proc.stderr.strip()
 
 
 def store_run(*args, timeout=30):
     proc = subprocess.run([sys.executable, str(WORKER), *map(str, args)],
-                          capture_output=True, text=True, timeout=timeout)
+                          capture_output=True, text=True, encoding="utf-8", timeout=timeout)
     payload = {}
     if proc.stdout.strip():
         payload = json.loads(proc.stdout.strip().splitlines()[-1])
@@ -207,7 +207,7 @@ def ac07(fx):
                     "from relaylint.core import check_task, parse_json;"
                     "from pathlib import Path; check_task(parse_json(Path(sys.argv[2]).read_text()))")
         proc = subprocess.run([sys.executable, "-c", code_src, str(SRC), str(fx / name)],
-                              capture_output=True, text=True, timeout=15)
+                              capture_output=True, text=True, encoding="utf-8", timeout=15)
         assert proc.returncode != 0, f"{name} accepted in fresh process"
     task = load(fx, "long-chain.json")
     start = time.monotonic()
@@ -431,7 +431,7 @@ def ac19(fx):
             procs.append(subprocess.Popen(
                 [sys.executable, str(WORKER), "append", str(db), str(p), "1",
                  f"writer-{i}", str(go)], stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE, text=True))
+                stderr=subprocess.PIPE, text=True, encoding="utf-8"))
         go.touch()
         outcomes = []
         for proc in procs:
@@ -469,17 +469,16 @@ def ac20(fx):
         with sqlite3.connect(db) as conn:
             assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 1
             assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
-        # Post-commit kill: worker appends then is SIGKILLed.
+        # Post-commit kill: worker appends then is killed abruptly.
         db2 = root / "state2.sqlite"
         task_path = root / "task.json"
         task_path.write_text(canonical(task), encoding="utf-8")
         proc = subprocess.Popen([sys.executable, str(WORKER), "append_then_sleep",
                                  str(db2), str(task_path), "0", "k-kill", "30"],
-                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
         line = proc.stdout.readline()
         assert json.loads(line)["task_id"] == "task-acceptance"
-        import signal as _signal
-        proc.send_signal(_signal.SIGKILL)
+        proc.kill()  # portable: SIGKILL on POSIX, TerminateProcess on Windows
         proc.wait(timeout=10)
         proc.stdout.close(); proc.stderr.close()
         code, loaded = store_run("load", db2, "task-acceptance")
@@ -713,7 +712,7 @@ def ac31(fx):
         root = Path(td)
         demo = subprocess.run([sys.executable, "-m", "relaylint", "demo",
                                "--output", str(root / "demo")],
-                              capture_output=True, text=True, timeout=60, env=env)
+                              capture_output=True, text=True, encoding="utf-8", timeout=60, env=env)
         assert demo.returncode == 0, demo.stderr
         combined = demo.stdout + demo.stderr + (root / "demo" / "demo-result.json").read_text()
         assert marker not in combined, "placeholder key leaked into output"

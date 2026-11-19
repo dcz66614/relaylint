@@ -7,7 +7,6 @@ pre-commit fault injection, and post-commit kill -9 durability.
 """
 import json
 import os
-import signal
 import sqlite3
 import subprocess
 import sys
@@ -31,7 +30,7 @@ def base_task(revision=1, goal="Store work"):
 
 def run_worker(*args, timeout=30):
     proc = subprocess.run([sys.executable, str(WORKER), *map(str, args)],
-                          capture_output=True, text=True, timeout=timeout)
+                          capture_output=True, text=True, encoding="utf-8", timeout=timeout)
     try:
         payload = json.loads(proc.stdout.strip().splitlines()[-1]) if proc.stdout.strip() else {}
     except json.JSONDecodeError:
@@ -80,7 +79,7 @@ class StoreTransactionTests(unittest.TestCase):
             proc = subprocess.Popen(
                 [sys.executable, str(WORKER), "append", str(self.db), str(path),
                  "1", f"writer-{i}", str(go)],
-                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
             procs.append((i, proc))
         go.touch()
         for i, proc in procs:
@@ -140,16 +139,16 @@ class StoreTransactionTests(unittest.TestCase):
             self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone()[0], "ok")
 
     def test_post_commit_kill_does_not_lose_event(self):
-        """Process killed with SIGKILL after a successful append: the
+        """Process killed abruptly after a successful append: the
         committed event and snapshot survive; the DB passes integrity_check."""
         proc = subprocess.Popen(
             [sys.executable, str(WORKER), "append_then_sleep", str(self.db),
              str(self.task1_path), "0", "k-kill", "30"],
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
         line = proc.stdout.readline()
         payload = json.loads(line)
         self.assertEqual(payload["task_id"], "store-task")
-        proc.send_signal(signal.SIGKILL)
+        proc.kill()  # portable: SIGKILL on POSIX, TerminateProcess on Windows
         proc.wait(timeout=10)
         proc.stdout.close()
         proc.stderr.close()

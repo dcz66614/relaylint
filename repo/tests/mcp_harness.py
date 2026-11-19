@@ -35,7 +35,7 @@ def sdk_available() -> tuple[bool, str]:
     try:
         proc = subprocess.run(
             [python, "-c", "import mcp; print(mcp.__file__)"],
-            capture_output=True, text=True, timeout=30)
+            capture_output=True, text=True, encoding="utf-8", timeout=30)
     except Exception as exc:  # noqa: BLE001 - discovery failure is a skip reason
         result = (False, f"cannot run SDK python {python}: {exc}")
         _SDK_CACHE["result"] = result

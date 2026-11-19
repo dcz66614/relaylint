@@ -116,7 +116,7 @@ class CodexContractTests(unittest.TestCase):
         binary = shutil.which("codex")
         if binary is None:
             self.skipTest("codex binary not on PATH on this machine")
-        proc = subprocess.run(["codex", "--version"], capture_output=True, text=True,
+        proc = subprocess.run(["codex", "--version"], capture_output=True, text=True, encoding="utf-8",
                               timeout=15)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("codex-cli 0.164.0-alpha.9", proc.stdout)

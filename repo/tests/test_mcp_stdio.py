@@ -232,7 +232,8 @@ class McpStdioTests(unittest.IsolatedAsyncioTestCase):
         stdin stays open while requests are exchanged (the server exits on
         stdin EOF, so closing it too early would drop later responses).
         """
-        import select
+        import queue
+        import threading
         env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
         proc = subprocess.Popen(server_command(self.root),
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -243,9 +244,24 @@ class McpStdioTests(unittest.IsolatedAsyncioTestCase):
                 proc.stdin.flush()
 
             def read_line(timeout=15.0):
-                ready, _, _ = select.select([proc.stdout], [], [], timeout)
-                self.assertTrue(ready, "server produced no stdout line in time")
-                line = proc.stdout.readline()
+                # select.select does not work on pipes on Windows (sockets
+                # only); use a reader thread with a timeout instead.
+                result = queue.Queue()
+
+                def _read():
+                    try:
+                        result.put(proc.stdout.readline())
+                    except Exception as exc:
+                        result.put(exc)
+
+                thread = threading.Thread(target=_read, daemon=True)
+                thread.start()
+                try:
+                    line = result.get(timeout=timeout)
+                except queue.Empty:
+                    self.fail("server produced no stdout line in time")
+                if isinstance(line, Exception):
+                    raise line
                 self.assertTrue(line, "server closed stdout")
                 return json.loads(line.decode("utf-8"))
 

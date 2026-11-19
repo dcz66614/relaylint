@@ -31,7 +31,7 @@ WORKER = REPO / "evals" / "concurrency_worker.py"
 
 def _run_worker(args, cwd):
     proc = subprocess.run([sys.executable, str(WORKER), *args],
-                          capture_output=True, text=True, timeout=60, cwd=cwd)
+                          capture_output=True, text=True, encoding="utf-8", timeout=60, cwd=cwd)
     line = (proc.stdout or "").strip().splitlines()
     payload = json.loads(line[-1]) if line else {"outcome": "no-output", "stderr": proc.stderr}
     return proc.returncode, payload
@@ -140,7 +140,7 @@ def main():
         # Recovery script on the surviving DBs (independent check).
         rec = subprocess.run([sys.executable, str(REPO / "evals" / "recovery.py"),
                               str(store3), str(ledger2)],
-                             capture_output=True, text=True, timeout=60)
+                             capture_output=True, text=True, encoding="utf-8", timeout=60)
         recovery = json.loads(rec.stdout) if rec.returncode == 0 else {"error": rec.stderr}
 
         report = {

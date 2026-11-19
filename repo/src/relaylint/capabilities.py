@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import sys
 from pathlib import Path
 
 CAPABILITIES = (
@@ -164,6 +165,13 @@ def build_report(hosts_dir: Path) -> dict:
 
 
 def main(argv=None) -> int:
+    # Windows console default encoding is cp1252: reconfigure stdout to
+    # UTF-8 so non-ASCII report content prints instead of raising
+    # UnicodeEncodeError (CI run #6, Windows).
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
     parser = argparse.ArgumentParser(prog="relaylint-capabilities")
     parser.add_argument("--hosts", required=True)
     parser.add_argument("--out", required=True)

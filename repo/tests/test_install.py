@@ -21,7 +21,8 @@ WHEEL = next(REPO.glob("dist/relaylint-*.whl"), None)
 
 
 def run(cmd, env=None, timeout=180):
-    return subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=timeout)
+    return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                          env=env, timeout=timeout)
 
 
 class InstallTests(unittest.TestCase):
@@ -49,6 +50,24 @@ class InstallTests(unittest.TestCase):
         for module in ("relaylint/__init__.py", "relaylint/__main__.py",
                        "relaylint/core.py", "relaylint/store.py", "relaylint/mcp_server.py"):
             self.assertIn(module, names)
+
+    def test_wheel_matches_source(self):
+        """The wheel must be rebuilt from current src/ (CI round-2 guard).
+
+        CI run #6 failed on macOS because the wheel still carried the
+        pre-round-1 core.py: venv-installed runs hit the old WorkspaceRoot
+        on the /var symlink. If this fails, rebuild the wheel
+        (python -m pip wheel --no-deps --no-build-isolation -w dist .)
+        and re-upload it.
+        """
+        with zipfile.ZipFile(WHEEL) as zf:
+            for name in zf.namelist():
+                if not name.startswith("relaylint/") or not name.endswith(".py"):
+                    continue
+                src = REPO / "src" / name
+                self.assertTrue(src.is_file(), f"wheel file has no source: {name}")
+                self.assertEqual(zf.read(name), src.read_bytes(),
+                                 f"stale wheel: {name} differs from src/; rebuild the wheel")
 
     def test_clean_venv_install_and_external_task(self):
         if WHEEL is None:

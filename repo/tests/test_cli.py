@@ -21,7 +21,7 @@ ENV = {**os.environ, "PYTHONPATH": str(SRC)}
 
 def cli(*args, cwd=None, timeout=30):
     return subprocess.run([sys.executable, "-m", "relaylint", *args],
-                          capture_output=True, text=True, cwd=cwd or REPO,
+                          capture_output=True, text=True, encoding="utf-8", cwd=cwd or REPO,
                           env=ENV, timeout=timeout)
 
 
@@ -194,7 +194,7 @@ class CliTests(unittest.TestCase):
             # stdio server must exit 0 with empty stdout.
             proc = subprocess.run(
                 [sys.executable, "-m", "relaylint", "serve", "--root", str(self.root)],
-                capture_output=True, text=True, cwd=REPO, env=ENV,
+                capture_output=True, text=True, encoding="utf-8", cwd=REPO, env=ENV,
                 stdin=subprocess.DEVNULL, timeout=30)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertEqual(proc.stdout, "")

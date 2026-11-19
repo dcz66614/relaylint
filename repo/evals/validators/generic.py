@@ -24,7 +24,12 @@ EVALS = REPO / "evals"
 
 
 def _sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # CRLF-tolerant: a Windows checkout converts LF to CRLF, while the
+    # registry records LF hashes; normalize line endings before hashing
+    # (CI run #6, Windows: validate() returned invalid_validator for all
+    # 12 pilot tasks, failing all 3 replay tests). A real content change
+    # still changes the normalized hash.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _registry_entry(task_id: str) -> dict:
@@ -90,7 +95,7 @@ def validate(evaluation_id: str, workdir: Path, task_id: str) -> dict:
         [sys.executable, "-c",
          f"import sys; sys.path.insert(0, {str(tdir)!r}); "
          f"import hidden_test; hidden_test.check({str(workdir)!r}); print('hidden_test:pass')"],
-        capture_output=True, text=True, timeout=60)
+        capture_output=True, text=True, encoding="utf-8", timeout=60)
     hidden_passed = driver.returncode == 0 and "hidden_test:pass" in driver.stdout
     detail = "hidden test passed" if hidden_passed else (
         (driver.stderr or driver.stdout).strip().splitlines()[-1]

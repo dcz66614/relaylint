@@ -201,7 +201,7 @@ def main() -> int:
             "RELAYLINT_MCP_PYTHON": mcp_python()}
     ex = subprocess.run([mcp_python(), "examples/mcp/client.py", "--root",
                          str(REPO / "examples" / "mcp")],
-                        capture_output=True, text=True, cwd=REPO, env=env2, timeout=60)
+                        capture_output=True, text=True, encoding="utf-8", cwd=REPO, env=env2, timeout=60)
     try:
         out = json.loads(ex.stdout)
         ok = (ex.returncode == 0 and out["tools"] == [
