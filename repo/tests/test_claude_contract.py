@@ -7,6 +7,8 @@ never present a synthetic payload pass as a real-host pass.
 """
 import hashlib
 import json
+import sqlite3
+from contextlib import closing
 import shutil
 import sys
 import tempfile
@@ -66,7 +68,7 @@ class ClaudeContractTests(unittest.TestCase):
         status = claude_code.hook_status()
         for hook in ("SessionStart", "PreCompact", "PostCompact"):
             self.assertEqual(status["hooks"][hook]["state"], "unverified")
-        with __import__("sqlite3").connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn:
             before = conn.execute("SELECT COUNT(*) FROM events").fetchone()[0]
         for event in ({"hook": "SessionStart", "source": "startup"},
                       {"hook": "PreCompact", "duplicate": True},
@@ -76,7 +78,7 @@ class ClaudeContractTests(unittest.TestCase):
             self.assertEqual(result["action"], "none")
             self.assertTrue(result["task_preserved"])
             self.assertFalse(result["store_write"])
-        with __import__("sqlite3").connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn:
             after = conn.execute("SELECT COUNT(*) FROM events").fetchone()[0]
         self.assertEqual(before, after, "hook events must not write Store events")
         self.assertEqual(Store(self.db).load("claude-task"), self.task)

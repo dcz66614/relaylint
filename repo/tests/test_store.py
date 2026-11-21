@@ -8,6 +8,7 @@ pre-commit fault injection, and post-commit kill -9 durability.
 import json
 import os
 import sqlite3
+from contextlib import closing
 import subprocess
 import sys
 import tempfile
@@ -127,14 +128,15 @@ class StoreTransactionTests(unittest.TestCase):
         no half event, no revision jump, snapshot intact."""
         store = Store(self.db)
         store.append(self.task1, 0, "initial")
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn:
             conn.execute("CREATE TRIGGER sabotage BEFORE UPDATE ON tasks "
                          "BEGIN SELECT RAISE(ABORT,'fixture'); END")
+            conn.commit()
         second = base_task(2)
         with self.assertRaises(sqlite3.IntegrityError):
             store.append(second, 1, "second")
         self.assertEqual(store.load("store-task"), self.task1)
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn:
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM events").fetchone()[0], 1)
             self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone()[0], "ok")
 
@@ -163,7 +165,7 @@ class StoreTransactionTests(unittest.TestCase):
         run_worker("append", self.db, self.task1_path, 0, "k1")
         code, check = run_worker("integrity", self.db)
         self.assertEqual(check, {"integrity_check": ["ok"]})
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn:
             rows = conn.execute("SELECT revision, snapshot_sha256 FROM tasks").fetchall()
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0][0], 1)
@@ -179,10 +181,45 @@ class StoreTransactionTests(unittest.TestCase):
     def test_corrupt_snapshot_detected_on_load(self):
         Store(self.db).append(self.task1, 0, "initial")
         tampered = base_task(1, goal="tampered snapshot")
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn:
             conn.execute("UPDATE tasks SET snapshot_json=?", (canonical(tampered),))
+            conn.commit()
         with self.assertRaises(ValidationError):
             Store(self.db).load("store-task")
+
+    @unittest.skipUnless(os.name == "posix" and os.path.isdir("/proc/self/fd"),
+                         "open-fd audit needs /proc (Linux-only)")
+    def test_no_open_handles_remain_after_store_and_direct_queries(self):
+        """Every sqlite connection opened by a test must be closed.
+
+        `with sqlite3.connect(...) as conn` only commits/rolls back; it
+        never closes, and the Connection sits in a reference cycle, so
+        even dropping the name leaves the file open until cyclic GC
+        (verified: the old pattern left 5 fds open, and gc.collect()
+        still left 4). On Linux the leak is invisible (unlink works on
+        open files); on Windows the still-open state.sqlite blocks
+        TemporaryDirectory cleanup with WinError 32 (CI run #8, 9x).
+        This test scans /proc/self/fd for this test's db dir after
+        exercising the Store + direct-query paths and fails if any
+        handle remains -- it fails on the old `with sqlite3.connect`
+        pattern and passes with closing().
+        """
+        store = Store(self.db)
+        store.append(self.task1, 0, "initial")
+        self.assertEqual(store.load("store-task"), self.task1)
+        with closing(sqlite3.connect(self.db)) as conn:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM events").fetchone()[0], 1)
+        with closing(sqlite3.connect(self.db)) as conn:
+            self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+        leaked = []
+        for fd in os.listdir("/proc/self/fd"):
+            try:
+                target = os.readlink(f"/proc/self/fd/{fd}")
+            except OSError:
+                continue
+            if target.startswith(str(self.root)):
+                leaked.append((fd, target))
+        self.assertEqual(leaked, [], f"open handles remain on test db dir: {leaked}")
 
 
 if __name__ == "__main__":

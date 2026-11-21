@@ -136,6 +136,34 @@ class EvidenceBoundaryTests(unittest.TestCase):
         self.assertEqual(result["read_bytes"], 6)
         self.assertFalse(result["has_more"])
 
+    @unittest.skipUnless(hasattr(os, "O_BINARY"), "O_BINARY is Windows-only")
+    def test_file_bytes_opens_binary_mode(self):
+        """file_bytes must pass O_BINARY to os.open on Windows.
+
+        On Windows os.open defaults to text mode (MSVCRT _O_TEXT), so
+        os.read translates CRLF to LF and evidence hashes no longer
+        match the raw bytes (CI run #8, Windows: CRLF evidence hashed
+        as LF, bytes(range(256)) mismatched, 5 MCP errors downstream).
+        This pins the flag directly: on Linux the bug is invisible
+        (os.open is always binary there) and the behavioural tests
+        pass either way, so only the flag assertion can catch a
+        regression of the fix on the platform where it matters.
+        """
+        import unittest.mock as mock
+        real_open = os.open
+        seen = []
+
+        def spy(path, flags, *args, **kwargs):
+            seen.append(flags)
+            return real_open(path, flags, *args, **kwargs)
+
+        with mock.patch("os.open", spy):
+            file_bytes(self.root, "evidence.bin")
+        self.assertTrue(seen, "file_bytes did not call os.open")
+        for flags in seen:
+            self.assertTrue(flags & os.O_BINARY,
+                            "file_bytes must open evidence with O_BINARY on Windows")
+
     @unittest.skipUnless(os.name == "posix", "POSIX pinned-root fixture")
     def test_pinned_root_survives_path_replacement(self):
         workspace = self.root / "workspace"

@@ -43,6 +43,15 @@ def inspect_ledger(path: Path) -> dict:
 
 
 def main():
+    # The result JSON prints ensure_ascii=False and includes str(path),
+    # which can be non-ASCII: reconfigure stdio to UTF-8 first, as in
+    # relaylint.__main__, so a cp1252 Windows pipe cannot raise
+    # UnicodeEncodeError here (CI run #8, Windows, same class).
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
     store = inspect_store(Path(sys.argv[1]))
     result = {"store": store, "exactly_once_claim": False,
               "note": "Local SQLite transactions guarantee at-most-one committed revision per CAS winner; external effects are at-least-once-unknown unless a receipt exists. No exactly-once claim is made."}

@@ -2,6 +2,7 @@
 import asyncio
 import base64
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from copy import deepcopy
 import hashlib
 import importlib.util
@@ -287,20 +288,28 @@ class CoreTests(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(update, [1, 2]))
         self.assertEqual(sum(x is not None for x in results), 1)
-        with sqlite3.connect(store.path) as db:
+        # closing() is load-bearing: `with sqlite3.connect() as db` only
+        # commits/rolls back, it never closes -- and the Connection is
+        # caught in a reference cycle, so even dropping the name leaves
+        # the file open until cyclic GC. On Windows the still-open
+        # state.sqlite then blocks TemporaryDirectory cleanup with
+        # WinError 32 (CI run #8, 9 errors). Same pattern at every
+        # sqlite3.connect site in this file.
+        with closing(sqlite3.connect(store.path)) as db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM events").fetchone()[0], 2)
 
     def test_transaction_failure_rolls_back_event_and_snapshot(self):
         store = Store(self.root / "state.sqlite")
         store.append(self.task, 0, "initial")
-        with sqlite3.connect(store.path) as db:
+        with closing(sqlite3.connect(store.path)) as db:
             db.execute("CREATE TRIGGER sabotage BEFORE UPDATE ON tasks BEGIN SELECT RAISE(ABORT,'fixture'); END")
+            db.commit()
         second = deepcopy(self.task)
         second["revision"] = 2
         with self.assertRaises(sqlite3.IntegrityError):
             store.append(second, 1, "second")
         self.assertEqual(store.load("test"), self.task)
-        with sqlite3.connect(store.path) as db:
+        with closing(sqlite3.connect(store.path)) as db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM events").fetchone()[0], 1)
 
     def test_database_snapshot_corruption_detected(self):
@@ -308,8 +317,9 @@ class CoreTests(unittest.TestCase):
         store.append(self.task, 0, "initial")
         changed = deepcopy(self.task)
         changed["goal"] = "tampered"
-        with sqlite3.connect(store.path) as db:
+        with closing(sqlite3.connect(store.path)) as db:
             db.execute("UPDATE tasks SET snapshot_json=?", (canonical(changed),))
+            db.commit()
         with self.assertRaises(ValidationError):
             store.load("test")
 

@@ -248,7 +248,8 @@ def file_bytes(root: Path | WorkspaceRoot, relative: str) -> bytes:
                 directory = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
                                     dir_fd=directory)
                 descriptors.append(directory)
-            fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+            fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK |
+                         getattr(os, "O_BINARY", 0), dir_fd=directory)
             descriptors.append(fd)
         else:
             target = workspace.path
@@ -263,7 +264,14 @@ def file_bytes(root: Path | WorkspaceRoot, relative: str) -> bytes:
             base = Path(os.path.realpath(workspace.path))
             resolved = target.resolve(strict=True)
             resolved.relative_to(base)
-            fd = os.open(resolved, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
+            # Binary mode is load-bearing on Windows: os.open defaults to
+            # text mode there (MSVCRT _O_TEXT), so os.read translates
+            # CRLF to LF and the hash no longer matches the raw bytes
+            # (CI run #8, Windows: CRLF evidence hashed as LF, and
+            # bytes(range(256)) evidence mismatched). O_BINARY is 0/absent
+            # on POSIX, so getattr keeps this a no-op there.
+            fd = os.open(resolved, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) |
+                         getattr(os, "O_BINARY", 0))
             descriptors.append(fd)
         before = os.fstat(fd)
         if not stat.S_ISREG(before.st_mode) or before.st_size > MAX_FILE_BYTES:

@@ -107,6 +107,12 @@ class LinuxPathTests(unittest.TestCase):
         # relaylint is "already installed" (via repo/src/*.egg-info) and skip
         # the venv install, while the demo then cannot import it at all.
         clean_env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+        # The venv python prints its own __file__ (a CJK path here) to a
+        # pipe: without an explicit stdio encoding it uses the Windows
+        # locale (cp1252) and the print raises UnicodeEncodeError
+        # (CI run #8, Windows). Force UTF-8 stdio for every venv-python
+        # probe in this test; the parent already decodes as UTF-8.
+        clean_env["PYTHONIOENCODING"] = "utf-8"
         with tempfile.TemporaryDirectory() as td:
             venv = spaced_root(Path(td)) / ".venv"
             proc = subprocess.run([sys.executable, "-m", "venv", str(venv)],

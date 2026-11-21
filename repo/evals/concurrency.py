@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+from contextlib import closing
 import sys
 import tempfile
 from pathlib import Path
@@ -124,7 +125,8 @@ def main():
         t34 = _pilot_task("pilot-refactor-002", tmp)
         rc3, _ = _run_worker(["kill_before_append", str(store34), str(t34), "pre"], tmp)
         import sqlite3
-        integ3 = sqlite3.connect(str(store34)).execute("PRAGMA integrity_check").fetchone()[0]
+        with closing(sqlite3.connect(str(store34))) as _c3:
+            integ3 = _c3.execute("PRAGMA integrity_check").fetchone()[0]
         try:
             Store(store34).load("pilot-refactor-002")
             pre_head = "unexpected-present"
@@ -132,7 +134,8 @@ def main():
             pre_head = "absent"
         rc4, _ = _run_worker(["kill_after_append", str(store34), str(t34), "post"], tmp)
         post_head = Store(store34).load("pilot-refactor-002")["revision"]
-        integ4 = sqlite3.connect(str(store34)).execute("PRAGMA integrity_check").fetchone()[0]
+        with closing(sqlite3.connect(str(store34))) as _c4:
+            integ4 = _c4.execute("PRAGMA integrity_check").fetchone()[0]
         log("C3_C4_commit_boundaries", {"kill_before_exit": rc3, "kill_after_exit": rc4})
         c34 = {"kill_before_commit": {"worker_killed": rc3 != 0, "integrity": integ3, "head": pre_head},
                "kill_after_commit": {"worker_killed": rc4 != 0, "integrity": integ4, "head_revision": post_head}}

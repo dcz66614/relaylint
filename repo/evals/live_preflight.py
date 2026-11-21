@@ -52,8 +52,8 @@ def _run_blocked(cmd, cwd, env_extra=None):
         env["PYTHONPATH"] = f"{tmp}:src"
         if env_extra:
             env.update(env_extra)
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600,
-                              cwd=cwd, env=env)
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                              timeout=600, cwd=cwd, env=env)
         return proc
 
 

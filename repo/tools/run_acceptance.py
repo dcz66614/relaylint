@@ -18,6 +18,7 @@ the gate, but the R1 report must say so).
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -151,7 +152,7 @@ def ac03(fx):
             assert err, f"{name} accepted"
         db = root / "state.sqlite"
         store = Store(db)
-        with sqlite3.connect(db) as conn:
+        with closing(sqlite3.connect(db)) as conn:
             assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
         return "pass", "4/4 malformed tasks rejected; Store events remain 0"
 
@@ -456,9 +457,10 @@ def ac20(fx):
         db = root / "state.sqlite"
         store = Store(db)
         store.append(task, 0, "initial")
-        with sqlite3.connect(db) as conn:
+        with closing(sqlite3.connect(db)) as conn:
             conn.execute("CREATE TRIGGER sabotage BEFORE UPDATE ON tasks "
                          "BEGIN SELECT RAISE(ABORT,'fixture'); END")
+            conn.commit()
         second = deepcopy(task); second["revision"] = 2
         try:
             store.append(second, 1, "second")
@@ -466,7 +468,7 @@ def ac20(fx):
         except sqlite3.IntegrityError:
             pass
         assert store.load("task-acceptance") == task
-        with sqlite3.connect(db) as conn:
+        with closing(sqlite3.connect(db)) as conn:
             assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 1
             assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         # Post-commit kill: worker appends then is killed abruptly.

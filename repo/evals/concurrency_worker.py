@@ -47,6 +47,15 @@ def _out(obj):
 
 
 def main():
+    # _out() prints ensure_ascii=False JSON (task-derived error text can
+    # be non-ASCII): reconfigure stdio to UTF-8 first, as in
+    # relaylint.__main__, so a cp1252 Windows pipe cannot raise
+    # UnicodeEncodeError here (CI run #8, Windows, same class).
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
     mode, store_path, task_path = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     worker = sys.argv[4] if len(sys.argv) > 4 else "w0"
     task = json.loads(task_path.read_text(encoding="utf-8"))

@@ -102,7 +102,7 @@ def run_codex(prompt: str, cwd: Path):
     t0 = time.monotonic()
     try:
         proc = subprocess.run(cmd, cwd=str(cwd), stdin=subprocess.DEVNULL,
-                              capture_output=True, text=True, timeout=TIMEOUT)
+                              capture_output=True, text=True, encoding="utf-8", timeout=TIMEOUT)
         return proc.returncode, proc.stdout, proc.stderr, time.monotonic() - t0
     except subprocess.TimeoutExpired as exc:
         return None, exc.stdout or "", exc.stderr or "", time.monotonic() - t0

@@ -85,6 +85,11 @@ class InstallTests(unittest.TestCase):
             # Keep the rest of the environment (Windows children need
             # SystemRoot/TEMP); only PYTHONPATH is removed.
             env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+            # The venv python prints its own __file__ to a pipe: force
+            # UTF-8 stdio so a non-ASCII install path (e.g. a CJK
+            # username in %TEMP%) cannot raise UnicodeEncodeError on
+            # Windows (same class as CI run #8, test_path_portability).
+            env["PYTHONIOENCODING"] = "utf-8"
             env["PATH"] = str(vbin) + os.pathsep + env.get("PATH", "")
             env["HOME"] = str(td)
             env["VIRTUAL_ENV"] = str(venv)

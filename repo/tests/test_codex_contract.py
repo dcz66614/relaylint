@@ -7,6 +7,7 @@ portable plaintext; only the observable Task/evidence pack is exported.
 """
 import hashlib
 import json
+from contextlib import closing
 import shutil
 import subprocess
 import sys
@@ -71,14 +72,14 @@ class CodexContractTests(unittest.TestCase):
 
     def test_hook_events_never_write_or_drop(self):
         import sqlite3
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn:
             before = conn.execute("SELECT COUNT(*) FROM events").fetchone()[0]
         for event in ({"hook": "SessionStart"}, {"hook": "PreCompact", "timed_out": True},
                       {"hook": "PostCompact", "duplicate": True}):
             result = codex.handle_hook_event(event, store_path=self.db)
             self.assertEqual(result["action"], "none")
             self.assertTrue(result["task_preserved"])
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn:
             after = conn.execute("SELECT COUNT(*) FROM events").fetchone()[0]
         self.assertEqual(before, after)
         self.assertEqual(Store(self.db).load("codex-task"), self.task)
