@@ -20,6 +20,26 @@ REPO = Path(__file__).resolve().parents[1]
 WHEEL = next(REPO.glob("dist/relaylint-*.whl"), None)
 
 
+def canonical_requirement(line):
+    """Canonicalize a Requires-Dist line for comparison.
+
+    setuptools normalizes requirement spellings when it writes wheel
+    METADATA, and the spelling depends on the setuptools version: an
+    old setuptools (e.g. 68.1.2) emits ``mcp ==1.29.0 ; extra == 'mcp'``
+    while a current one (e.g. 84.2.1, as CI installs) emits
+    ``mcp==1.29.0; extra == "mcp"`` — same requirement, different
+    cosmetics. Comparing raw strings therefore passes locally and fails
+    in CI. Strip all whitespace and normalize quotes so only the
+    requirement itself (name, specifier, marker) is compared.
+    Stdlib-only: the test venv has no ``packaging`` installed.
+    """
+    value = line.split(":", 1)[1].strip()
+    req, sep, marker = value.partition(";")
+    req = "".join(req.split())
+    marker = "".join(marker.split()).replace("'", '"')
+    return req + (sep + marker if sep else "")
+
+
 def run(cmd, env=None, timeout=180):
     return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
                           env=env, timeout=timeout)
@@ -42,14 +62,38 @@ class InstallTests(unittest.TestCase):
         self.assertIn("Requires-Python: >=3.11", self.metadata)
         self.assertIn("License: MIT", self.metadata)
         # Core has no required dependencies; MCP is an optional extra only.
+        # Compare canonicalized requirements, not raw strings: setuptools
+        # re-spells the same requirement across versions (see
+        # canonical_requirement); the wheel must still declare exactly
+        # mcp==1.29.0 under the mcp extra, and nothing else.
         requires = [l for l in self.metadata.splitlines() if l.startswith("Requires-Dist:")]
-        self.assertEqual(requires, ["Requires-Dist: mcp ==1.29.0 ; extra == 'mcp'"])
+        self.assertEqual([canonical_requirement(l) for l in requires],
+                         ['mcp==1.29.0;extra=="mcp"'])
         self.assertIn("relaylint = relaylint.__main__:main", self.entry_points)
         with zipfile.ZipFile(WHEEL) as zf:
             names = zf.namelist()
         for module in ("relaylint/__init__.py", "relaylint/__main__.py",
                        "relaylint/core.py", "relaylint/store.py", "relaylint/mcp_server.py"):
             self.assertIn(module, names)
+
+    def test_requires_dist_canonicalization_ignores_setuptools_spelling(self):
+        """Both setuptools spellings of the mcp requirement must compare equal.
+
+        Pins the run #12 failure: the old spelling
+        ``mcp ==1.29.0 ; extra == 'mcp'`` (setuptools 68.1.2, the tree
+        wheel) and the new spelling ``mcp==1.29.0; extra == "mcp"``
+        (setuptools 84.2.1, the CI rebuild) are the same requirement.
+        A different name, version, extra, or an additional requirement
+        must still compare unequal.
+        """
+        old = "Requires-Dist: mcp ==1.29.0 ; extra == 'mcp'"
+        new = 'Requires-Dist: mcp==1.29.0; extra == "mcp"'
+        self.assertEqual(canonical_requirement(old), canonical_requirement(new))
+        self.assertEqual(canonical_requirement(old), 'mcp==1.29.0;extra=="mcp"')
+        self.assertNotEqual(canonical_requirement(old),
+                            canonical_requirement("Requires-Dist: mcp==1.30.0; extra == \"mcp\""))
+        self.assertNotEqual(canonical_requirement(old),
+                            canonical_requirement("Requires-Dist: mcp==1.29.0; extra == \"other\""))
 
     def test_wheel_matches_source(self):
         """The wheel must be rebuilt from current src/ (CI round-2 guard).
