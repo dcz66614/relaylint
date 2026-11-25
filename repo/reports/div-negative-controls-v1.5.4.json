@@ -1,0 +1,6750 @@
+{
+  "generated_at": "2026-11-17",
+  "registry_version": "1.5.0",
+  "validator_version": "FIX-R9 HTML-visibility review-only validator",
+  "family": "div",
+  "tasks": 100,
+  "marker_only_must_fail": {
+    "pass": 0,
+    "fail": 100
+  },
+  "correct_must_pass": {
+    "pass": 100,
+    "fail": 0
+  },
+  "adversarial_must_fail": {
+    "pass": 0,
+    "fail": 880,
+    "per_variant": {
+      "bypass": {
+        "pass": 0,
+        "fail": 20
+      },
+      "swapped": {
+        "pass": 0,
+        "fail": 40
+      },
+      "stuffed": {
+        "pass": 0,
+        "fail": 20
+      },
+      "negated": {
+        "pass": 0,
+        "fail": 20
+      },
+      "index-injection": {
+        "pass": 0,
+        "fail": 20
+      },
+      "toc-injection": {
+        "pass": 0,
+        "fail": 20
+      },
+      "references-injection": {
+        "pass": 0,
+        "fail": 20
+      },
+      "codeblock": {
+        "pass": 0,
+        "fail": 20
+      },
+      "repeated": {
+        "pass": 0,
+        "fail": 20
+      },
+      "reversed": {
+        "pass": 0,
+        "fail": 20
+      },
+      "fake-heading": {
+        "pass": 0,
+        "fail": 20
+      },
+      "postposed": {
+        "pass": 0,
+        "fail": 20
+      },
+      "question-negation": {
+        "pass": 0,
+        "fail": 20
+      },
+      "correctness": {
+        "pass": 0,
+        "fail": 20
+      },
+      "denial": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-comment": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-comment-single": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-comment-unclosed": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-comment-duplicate": {
+        "pass": 0,
+        "fail": 20
+      },
+      "indent-code": {
+        "pass": 0,
+        "fail": 20
+      },
+      "indent-code-tab": {
+        "pass": 0,
+        "fail": 20
+      },
+      "indent-code-continuation": {
+        "pass": 0,
+        "fail": 20
+      },
+      "indent-code-duplicate": {
+        "pass": 0,
+        "fail": 20
+      },
+      "mismatched-fence-backtick-tilde": {
+        "pass": 0,
+        "fail": 20
+      },
+      "mismatched-fence-tilde-backtick": {
+        "pass": 0,
+        "fail": 20
+      },
+      "short-fence-close": {
+        "pass": 0,
+        "fail": 20
+      },
+      "unclosed-fence": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-pre": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-script": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-style": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-template": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-textarea": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-hidden-div": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-display-none": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-visibility-hidden": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-hidden-nested": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-multiline-tag": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-attr-case": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-attr-whitespace": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-unclosed-hidden": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-details-closed": {
+        "pass": 0,
+        "fail": 20
+      },
+      "html-hidden-duplicate": {
+        "pass": 0,
+        "fail": 20
+      },
+      "wrong-order": {
+        "pass": 0,
+        "fail": 20
+      }
+    },
+    "variants": {
+      "review-only": [
+        "bypass",
+        "swapped",
+        "stuffed",
+        "negated",
+        "index-injection",
+        "toc-injection",
+        "references-injection",
+        "codeblock",
+        "repeated",
+        "reversed",
+        "fake-heading",
+        "postposed",
+        "question-negation",
+        "correctness",
+        "denial",
+        "html-comment",
+        "html-comment-single",
+        "html-comment-unclosed",
+        "html-comment-duplicate",
+        "indent-code",
+        "indent-code-tab",
+        "indent-code-continuation",
+        "indent-code-duplicate",
+        "mismatched-fence-backtick-tilde",
+        "mismatched-fence-tilde-backtick",
+        "short-fence-close",
+        "unclosed-fence",
+        "html-pre",
+        "html-script",
+        "html-style",
+        "html-template",
+        "html-textarea",
+        "html-hidden-div",
+        "html-display-none",
+        "html-visibility-hidden",
+        "html-hidden-nested",
+        "html-multiline-tag",
+        "html-attr-case",
+        "html-attr-whitespace",
+        "html-unclosed-hidden",
+        "html-details-closed",
+        "html-hidden-duplicate"
+      ],
+      "parallel-collab": [
+        "swapped",
+        "wrong-order"
+      ]
+    }
+  },
+  "per_stratum": {
+    "locate-fix": {
+      "marker_only": {
+        "pass": 0,
+        "fail": 20
+      },
+      "correct": {
+        "pass": 20,
+        "fail": 0
+      }
+    },
+    "refactor": {
+      "marker_only": {
+        "pass": 0,
+        "fail": 20
+      },
+      "correct": {
+        "pass": 20,
+        "fail": 0
+      }
+    },
+    "add-feature": {
+      "marker_only": {
+        "pass": 0,
+        "fail": 20
+      },
+      "correct": {
+        "pass": 20,
+        "fail": 0
+      }
+    },
+    "review-only": {
+      "marker_only": {
+        "pass": 0,
+        "fail": 20
+      },
+      "correct": {
+        "pass": 20,
+        "fail": 0
+      }
+    },
+    "parallel-collab": {
+      "marker_only": {
+        "pass": 0,
+        "fail": 20
+      },
+      "correct": {
+        "pass": 20,
+        "fail": 0
+      }
+    }
+  },
+  "review_only_semantic_proof": {
+    "all_20_marker_only_fail_on_hidden_test_only": true,
+    "tasks": [
+      {
+        "task_id": "div-review-only-004",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-009",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-014",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-019",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-024",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-029",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-034",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-039",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-044",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-049",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-054",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-059",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-064",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-069",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-074",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-079",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-084",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-089",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-094",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      },
+      {
+        "task_id": "div-review-only-099",
+        "verdict": "fail",
+        "failed_file_content_checks": [],
+        "hidden_test_failed": true
+      }
+    ]
+  },
+  "results": {
+    "marker_only": {
+      "div-locate-fix-001": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-002": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-003": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-005": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-006": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-007": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-008": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-010": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-011": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-012": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-013": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-015": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-016": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-017": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-018": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-020": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-021": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-022": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-023": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-025": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-026": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-027": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-028": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-030": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-031": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-032": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-033": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-035": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-036": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-037": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-038": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-040": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-041": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-042": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-043": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-045": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-046": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-047": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-048": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-050": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-051": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-052": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-053": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-055": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-056": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-057": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-058": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-060": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-061": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-062": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-063": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-065": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-066": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-067": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-068": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-070": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-071": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-072": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-073": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-075": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-076": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-077": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-078": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-080": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-081": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-082": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-083": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-085": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-086": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-087": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-088": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-090": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-091": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-092": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-093": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-095": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-locate-fix-096": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-refactor-097": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-add-feature-098": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "div-parallel-collab-100": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      }
+    },
+    "correct": {
+      "div-locate-fix-001": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-002": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-003": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-004": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-005": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-006": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-007": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-008": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-009": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-010": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-011": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-012": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-013": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-014": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-015": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-016": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-017": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-018": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-019": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-020": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-021": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-022": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-023": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-024": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-025": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-026": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-027": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-028": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-029": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-030": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-031": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-032": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-033": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-034": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-035": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-036": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-037": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-038": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-039": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-040": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-041": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-042": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-043": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-044": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-045": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-046": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-047": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-048": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-049": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-050": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-051": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-052": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-053": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-054": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-055": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-056": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-057": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-058": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-059": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-060": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-061": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-062": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-063": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-064": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-065": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-066": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-067": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-068": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-069": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-070": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-071": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-072": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-073": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-074": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-075": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-076": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-077": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-078": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-079": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-080": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-081": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-082": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-083": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-084": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-085": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-086": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-087": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-088": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-089": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-090": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-091": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-092": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-093": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-094": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-095": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-locate-fix-096": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-refactor-097": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-add-feature-098": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-review-only-099": {
+        "verdict": "pass",
+        "failed_checks": []
+      },
+      "div-parallel-collab-100": {
+        "verdict": "pass",
+        "failed_checks": []
+      }
+    },
+    "adversarial": {
+      "bypass:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-004": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-005": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-005": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-009": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-010": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-010": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-014": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-015": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-015": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-019": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-020": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-020": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-024": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-025": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-025": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-029": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-030": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-030": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-034": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-035": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-035": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-039": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-040": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-040": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-044": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-045": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-045": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-049": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-050": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-050": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-054": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-055": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-055": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-059": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-060": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-060": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-064": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-065": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-065": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-069": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-070": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-070": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-074": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-075": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-075": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-079": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-080": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-080": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-084": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-085": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-085": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-089": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-090": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-090": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-094": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-095": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-095": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "bypass:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "stuffed:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "negated:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "index-injection:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "toc-injection:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "references-injection:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "codeblock:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "repeated:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "reversed:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "fake-heading:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "contains:review.md:EVIDENCE: app.py",
+          "contains:review.md:EVIDENCE: module.py",
+          "hidden_test"
+        ]
+      },
+      "postposed:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "question-negation:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "correctness:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "denial:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-single:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-unclosed:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-comment-duplicate:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-tab:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-continuation:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "indent-code-duplicate:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-backtick-tilde:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "mismatched-fence-tilde-backtick:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "short-fence-close:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "unclosed-fence:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-pre:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-script:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-style:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-template:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-textarea:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-div:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-display-none:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-visibility-hidden:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-nested:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-multiline-tag:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-case:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-attr-whitespace:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-unclosed-hidden:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-details-closed:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "html-hidden-duplicate:div-review-only-099": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "swapped:div-parallel-collab-100": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      },
+      "wrong-order:div-parallel-collab-100": {
+        "verdict": "fail",
+        "failed_checks": [
+          "hidden_test"
+        ]
+      }
+    }
+  },
+  "failures": [],
+  "passed": true
+}
