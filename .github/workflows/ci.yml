@@ -13,6 +13,15 @@ permissions:
 
 jobs:
   core:
+    env:
+      # UTF-8 mode for every step (FIX-CI round 3): on Windows runners
+      # stdio defaults to the cp1252 console encoding, so any process
+      # printing non-ASCII (a CJK path, a task-derived message, or a
+      # unittest failure traceback) raises UnicodeEncodeError. Forcing
+      # UTF-8 at the job level closes the whole class, including
+      # grandchildren the code cannot reconfigure; Linux/macOS are
+      # already UTF-8 so this is a no-op there.
+      PYTHONUTF8: "1"
     strategy:
       fail-fast: false
       matrix:
@@ -29,7 +38,15 @@ jobs:
         run: python -m pip install ".[mcp]"
       - name: Rebuild wheel from current source
         working-directory: repo
-        run: python -m pip wheel --no-deps --no-build-isolation -w dist .
+        # FIX-CI round 3: a fresh setup-python environment has no
+        # setuptools, and --no-build-isolation stops pip fetching it,
+        # so the bare wheel command fails with "No module named
+        # 'setuptools'" (CI run #9, all 6 jobs, 42s). Install the build
+        # backend explicitly first; the network is already required by
+        # the ".[mcp]" install step above.
+        run: |
+          python -m pip install setuptools wheel
+          python -m pip wheel --no-deps --no-build-isolation -w dist .
       - name: Run tests
         working-directory: repo
         run: python -m unittest discover -s tests -v
