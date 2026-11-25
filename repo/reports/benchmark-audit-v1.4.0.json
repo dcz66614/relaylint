@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-11-16",
+  "registry_version": "1.4.0",
+  "target_family": "hard",
+  "hard_tasks": 100,
+  "goal_jaccard": {
+    "max_hard_vs_other": 0.3077,
+    "worst_pair": [
+      "hard-locate-fix-001",
+      "pilot-locate-fix-001"
+    ],
+    "worst_family": "pilot",
+    "per_family_max": {
+      "development": 0.2143,
+      "pilot": 0.2895,
+      "heldout": 0.2889,
+      "research": 0.2564
+    },
+    "threshold": 0.8
+  },
+  "shared_repo_or_root_cause_pairs": [],
+  "cross_family_marker_leaks": [],
+  "generic_stratum_vocabulary_overlaps_informational": 3940,
+  "hardcode_scan_hits": [],
+  "leak_found": false,
+  "conclusion": "No leakage: hard family is isolated from all other families (max goal Jaccard 0.3077, 0 shared repo/root-cause pairs, 0 cross-family marker leaks, 0 hard-code scan hits)."
+}

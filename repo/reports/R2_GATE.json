@@ -1,134 +1,467 @@
 {
-  "gate": "R2",
-  "generated_at": "2026-11-15",
-  "preregistration_version": "1.2.2",
-  "decision": "pilot_inconclusive_conditional",
-  "decision_note": "The v1.2.0 live pilot ran cleanly (36/36 runs, harness validated, 0 invalid runs) and Codex MCP adoption is live-verified, but the comparative verdict is inconclusive under the governing conservative-interval rule (preregistration v1.2.2): primary comparison vs plain_handoff is paired diff 0.0 with 0 discordant pairs (degenerate); secondary comparison vs native_full_context has a conservative interval [-0.30, 0.43], width 0.73. No expansion until the confirmatory heldout run.",
-  "engineering_ready": "passed_local",
-  "live_evidence": "complete_pilot",
-  "comparative_claims": "inconclusive_pilot_only",
-  "verdict": "not_ready_live",
-  "verdict_note": "Live pilot evidence exists and is complete; what is NOT ready is any live product advantage claim: non-inferiority is inconclusive and the confirmatory heldout run has not run.",
-  "applicability": {
-    "frozen": {
-      "budget_bytes": 4096,
-      "handoff_schedules": [
-        0,
-        1,
-        3,
-        6
-      ],
-      "hosts": "codex only (~/workspace/codex-bin/codex, codex-cli 0.164.0-alpha.9)",
-      "live_budget_usd": 10,
-      "models": "gpt-6-luna",
-      "platform": "Linux / Python 3.12.3",
-      "preregistration_version": "1.2.2",
-      "registry_version": "1.2.0",
-      "relaylint_version": "0.1.0",
-      "live_token_cap": 1000000
-    },
-    "unverified": [
-      "live cost on any provider (unknown: no price snapshot for gpt-6-luna)",
-      "confirmatory-scale quality difference (60 heldout tasks, not run)",
-      "Windows / macOS execution",
-      "any nearest competitor run",
-      "Claude Code adoption (blocked_external: not installed on this machine; needs Sam's PC)",
-      "host lifecycle hooks (SessionStart/PreCompact/PostCompact)"
-    ]
+ "applicability": {
+  "frozen": {
+   "budget_bytes": 4096,
+   "handoff_schedules": [
+    0,
+    1,
+    3,
+    6
+   ],
+   "hosts": "codex only (~/workspace/codex-bin/codex, codex-cli 0.164.0-alpha.9)",
+   "live_budget_usd": null,
+   "live_token_cap": 7500000,
+   "models": "gpt-6-luna",
+   "platform": "Linux / Python 3.12.3",
+   "preregistration_version": "1.5.0",
+   "registry_version": "1.5.0",
+   "relaylint_version": "0.1.0"
   },
-  "checks": {
-    "comparative_claims_supported": false,
-    "cost_saving_claim_allowed": false,
-    "critical_constraint_violations_offline": 0,
-    "live_model_calls_made": 37,
-    "adoption_live_calls": 4,
-    "non_inferiority": "inconclusive (primary vs plain_handoff: conservative CI [-0.31, 0.31], width 0.61, 0 discordant pairs — degenerate; secondary vs native_full_context: conservative CI [-0.30, 0.43], width 0.73, lower bound -0.30 < -0.05; bootstrap 95% CI [0.0, 0.25] is descriptive only, preregistration v1.2.2)",
-    "primary_endpoint_live": "analyzed (base_n=12, 36/36 runs complete)",
-    "valid_live_runs": 36,
-    "adoption_live_tokens": 106765
+  "unverified": [
+   "live cost on any provider (unknown: no price snapshot for gpt-6-luna)",
+   "superiority at any scale (point estimates +0.01/0.00; bootstrap intervals include 0.0)",
+   "cost saving (cost unknown; relaylint used ~3.5% more tokens than plain_handoff in the div round)",
+   "non-inferiority on the div pool (inconclusive: conservative lower bounds -0.060/-0.062 vs the -0.05 margin; the pool landed at 96-97% per-arm success, above the ~80-90% design target; a baseline-only discordant pair, div-review-only-044, appears in both comparisons)",
+   "Windows / macOS execution",
+   "any nearest competitor run",
+   "Claude Code adoption (blocked_external: not installed on this machine; needs Sam's PC)",
+   "host lifecycle hooks (SessionStart/PreCompact/PostCompact)"
+  ]
+ },
+ "checks": {
+  "adoption_live_calls": 4,
+  "adoption_live_tokens": 106765,
+  "comparative_claims_supported": false,
+  "cost_saving_claim_allowed": false,
+  "critical_constraint_violations_offline": 0,
+  "live_model_calls_made": 301,
+  "non_inferiority": "INCONCLUSIVE on the div pool (2026-11-16, preregistration v1.5.0 / procedure v1.2.2 verbatim): primary vs plain_handoff conservative CI [-0.060, +0.079], width 0.139, 3 discordant pairs (2 relaylint-only, 1 baseline-only); secondary vs native_full_context conservative CI [-0.062, +0.062], width 0.124, 2 discordant pairs (1 relaylint-only, 1 baseline-only). Both lower bounds are inside the -0.05 margin, so the rule fails closed. Non-inferiority is NOT confirmed; the R4 hard-pool PASS stays voided as a confirmatory conclusion (R5 P0-01) regardless.",
+  "primary_endpoint_live": "analyzed (base_n=100, 300/300 div runs complete) — both comparisons inconclusive (see checks.non_inferiority)",
+  "valid_live_runs": 300
+ },
+ "comparative_claims": "unproven",
+ "decision": "final_review_pass_v1.5.17",
+ "decision_note": "Final review R23 (fifth conversation, round 3), GPT-6 + Extra High, verdict received 18:19 GMT 2026-11-17: FINAL_VERDICT: PASS for v1.5.17, P1-01 CLOSED. PASS scope: engineering fixes + offline engineering acceptance + delivery integrity only; NOT confirmatory non-inferiority (comparative_claims stays unproven, P2-06 PARTIAL), NOT cross-platform execution, NOT real-browser rendering, NOT cost advantage. Reviewer used the ORIGINAL R22 attack fonts: v1.5.16 wrongly accepted 120/120, v1.5.17 wrongly accepted 0/60, including the system-font-index path. P2-08, P2-12, P2-13 CLOSED. P2-R23-01 (R22_DELIVERY.md Drive copy 'fileId TBD on upload') fixed in close-out by re-uploading the current local file under the same fileId. R4 PASS for v1.2.3 unaffected.",
+ "engineering_ready": "passed_final_review",
+ "evidence": {
+  "acceptance": "31 pass / 0 skip / 0 fail in mcp-venv (Python 3.12.3, MCP SDK 1.29.0) — AC-27 passes (real SDK stdio loop, 3434.9 ms); AC-12 permission sub-case skipped (session runs as root, uid 0) (repo/reports/acceptance-offline.json).",
+  "adoption": "Codex MCP adoption live-verified (FIX-R1 + FIX-R2 Session D): prepare -> validate -> adopt on the demo task, 4 live calls, 106,765 tokens; stale pack correctly rejected after a 23-byte append (Session C) and after a true single-byte change (Session D) (repo/reports/live/adoption-v1.2.1.json, repo/reports/live/adoption-ledger-v1.2.1.json, repo/reports/live/adoption-v1.2.1/mcp-traffic.jsonl)",
+  "analysis": "analyzed base_n=100 (div, preregistration v1.5.0 / procedure v1.2.2): primary vs plain_handoff paired diff +0.01, bootstrap 95% CI [-0.02, +0.05] (descriptive), conservative [-0.060, +0.079], width 0.139, 3 discordant pairs (2 relaylint-only, 1 baseline-only), non-inferiority INCONCLUSIVE (lower bound -0.060 < -0.05); secondary vs native_full_context paired diff 0.00, bootstrap 95% CI [-0.03, +0.03] (descriptive), conservative [-0.062, +0.062], width 0.124, 2 discordant pairs (1 relaylint-only, 1 baseline-only), non-inferiority INCONCLUSIVE (lower bound -0.062 < -0.05) (repo/reports/analysis-v1.5.0.json; v1.4.0 hard analysis archived at analysis-v1.4.0.json — its PASS is voided as confirmatory by R5 P0-01; v1.3.0 heldout at analysis-v1.3.0.json; v1.2.0 pilot at analysis-v1.2.0.json)",
+  "audit": "7 findings, leak=False after re-registration v1.0.1 (repo/reports/benchmark-audit.json)",
+  "baselines": "100 div tasks; real native compaction not_run x100 (native_full_context stand-in used, 97/100); competitors NOT_RUN (repo/reports/baseline-eligibility.json)",
+  "concurrency": "L1 1 winner/1 conflict; L2 3/3; L3 1 winner/3 conflicts + rev3; crashes recovered (repo/reports/concurrency.json)",
+  "live_preflight": "div_run_complete; 301 live calls (probe + 300 runs); 5,739,129/7,500,000 tokens (76.5%); guard never triggered; 0 retries; 0 transport failures; no VM-restart interruption (repo/reports/live/LIVE_RUN_v1.5.0.json, pilot-v1.5.0.jsonl, token-ledger-v1.5.0.json)",
+  "oracles": "12/12 negative controls as expected (repo/reports/oracle-negative-controls.json)",
+  "replay": "simulated offline only; relaylint 12/12 at 0/1/3/6 handoffs, plain 12/12 at 0/1, 0/12 at 3/6 (repo/reports/replay-offline.json)",
+  "task_revision": "div tasks are a NEW family (registry v1.5.0): 100 tasks, 5 strata x 20, revision 2 from birth, 100 independently authored scenarios, 100 unique template_ids = 100 independent clusters; derivability tested by tests/test_div_derivable.py (5 tests, 100 tasks); dedup audit 20/20 distinct digit-normalised task.json and hidden_test.py bodies per stratum (repo/reports/benchmark-audit-v1.5.0.json); review-only hidden tests now check semantic content (repo/reports/div-negative-controls-v1.5.11.json); hard tasks retained as a 5-template parameterised experiment, never merged",
+  "unittest": "Ran 248 tests in 33.314s, OK (skipped=1), mcp-venv Python 3.12.3 (repo/reports/gate-unittest-v1.5.17.txt)",
+  "negative_controls_r18": "marker-only pass=0 fail=100 | correct pass=100 fail=0 | positive pass=380 fail=0 | adversarial pass=0 fail=4500 (225 variants x 20 tasks; review-only semantic proof=True, failures=[]) (repo/reports/div-negative-controls-v1.5.13.json); battery_r18 194/194 (76 positives + 118 attacks, 1.92 s) and battery_r17 169/169 on the new validator; all 13 new R18 attacks pass on the old v1.5.12 validator (repo/evals/negative_controls/battery_r18.py, battery_r17.py); 60 frozen review-only live outputs re-verify 51/9, 0 mismatches (repo/evals/negative_controls/reverify_review_only_live.py)",
+  "negative_controls_r19": "marker-only pass=0 fail=100 | correct pass=100 fail=0 | positive pass=440 fail=0 | adversarial pass=0 fail=4640 (232 variants x 20 tasks; review-only semantic proof=True, failures=[]) (repo/reports/div-negative-controls-v1.5.14.json); battery_r19 204/204 (79 positives + 125 attacks) and battery_r18 194/194 and battery_r17 169/169 on the new validator; 6 of the 7 new R19 attacks pass on the old v1.5.13 validator (repo/evals/negative_controls/battery_r19.py, battery_r18.py, battery_r17.py); 60 frozen review-only live outputs re-verify 51/9, 0 mismatches; validator_version label now FIX-R19",
+  "negative_controls_r20": "marker-only pass=0 fail=100 | correct pass=100 fail=0 | positive pass=560 fail=0 | adversarial pass=0 fail=4780 (239 variants x 20 tasks; review-only semantic proof=True, failures=[]) (repo/reports/div-negative-controls-v1.5.15.json); battery_r20 217/217 (85 positives + 132 attacks) and battery_r19 204/204 and battery_r18 194/194 and battery_r17 169/169 on the new validator; exactly the 7 new R20 entries pass on the old v1.5.14 validator (repo/evals/negative_controls/battery_r20.py, battery_r19.py, battery_r18.py, battery_r17.py); 60 frozen review-only live outputs re-verify 51/9, 0 mismatches; validator_version label now FIX-R20",
+  "negative_controls_r21": "marker-only pass=0 fail=100 | correct pass=100 fail=0 | positive pass=620 fail=0 (31 positive variants x 20 tasks) | adversarial pass=0 fail=5020 (251 adversarial variants x 20 tasks; review-only semantic proof=True, failures=[]) (repo/reports/div-negative-controls-v1.5.16.json); battery_r21 232/232 (88 positives + 144 attacks) and battery_r20 217/217 and battery_r19 204/204 and battery_r18 194/194 and battery_r17 169/169 on the new validator; exactly the 11 new R21 attacks pass on the old v1.5.15 validator (repo/evals/negative_controls/battery_r21.py, battery_r20.py, battery_r19.py, battery_r18.py, battery_r17.py); 60 frozen review-only live outputs re-verify 51/9, 0 mismatches; validator_version label now FIX-R21",
+  "negative_controls_r22": "marker-only pass=0 fail=100 | correct pass=100 fail=0 | positive pass=660 fail=0 (33 positive variants x 20 tasks) | adversarial pass=0 fail=5180 (259 adversarial variants x 20 tasks; review-only semantic proof=True, failures=[]) (repo/reports/div-negative-controls-v1.5.17.json); battery_r22 242/242 (90 positives + 152 attacks) and battery_r21 232/232 and battery_r20 217/217 and battery_r19 204/204 and battery_r18 194/194 and battery_r17 169/169 on the new validator; exactly the 6 new R22 attacks pass on the old v1.5.16 validator (repo/evals/negative_controls/battery_r22.py, battery_r21.py, battery_r20.py, battery_r19.py, battery_r18.py, battery_r17.py); 60 frozen review-only live outputs re-verify 51/9, 0 mismatches; validator_version label now FIX-R22"
+ },
+ "gate": "R23-final-review-PASS",
+ "generated_at": "2026-11-17T18:30:00Z",
+ "live_evidence": "complete_div_inconclusive",
+ "live_heldout": {
+  "base_n": 60,
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "conservative_interval_coverage": "each Clopper-Pearson side interval is 97.5% two-sided (alpha=0.0125); Bonferroni joint coverage >=95% (preregistration v1.2.2, carried into v1.3.0)",
+  "guard_overshoot_tokens": 0,
+  "guard_triggered": false,
+  "host": "codex",
+  "interruption": "VM restart killed the first runner invocation at 176/180 (SIGTERM ~01:13 UTC 2026-11-16); resume-safe relaunch completed the final 4 runs (exit 0). The in-flight call's tokens are uncounted and unknown (not 0); the ledger counts only the 181 completed calls.",
+  "invalid_harness_runs": 0,
+  "key_finding": "All 180 runs completed; the only failure in the entire run is heldout-parallel-collab-015 native_full_context (validator fail, exit 0). Relaylint never lost a task and is the only arm with a discordant win, yet non-inferiority is still inconclusive because near-ceiling success rates at n=60 leave the conservative lower bounds at about -0.070, inside the -0.05 margin. The heldout run validates the harness and the paired-analysis pipeline at confirmatory scale; it does not establish non-inferiority.",
+  "live_model_calls_made": 181,
+  "model": "gpt-6-luna",
+  "non_inferiority": "inconclusive",
+  "non_inferiority_note": "Governing rule (preregistration v1.3.0, procedure v1.2.2 verbatim): pass requires conservative lower bound > -0.05 AND width <= 0.20 AND at least one discordant pair. Primary fails on lower bound and discordant count; secondary fails on lower bound only. Widths pass (0.141 / 0.172). The point estimates never favour a baseline, but the rule is fail-closed and cannot declare non-inferiority.",
+  "observable_cost_usd": null,
+  "per_arm_success": {
+   "native_full_context": "59/60",
+   "plain_handoff": "60/60",
+   "relaylint": "60/60"
   },
-  "evidence": {
-    "acceptance": "31/31 cases pass (repo/reports/acceptance-offline.json)",
-    "analysis": "analyzed base_n=12, primary vs plain_handoff paired diff 0.0, bootstrap 95% CI [0.0, 0.0] (descriptive), conservative [-0.31, 0.31], 0 discordant (degenerate), non-inferiority inconclusive; secondary vs native_full_context paired diff +0.083, bootstrap 95% CI [0.0, 0.25] (descriptive), conservative [-0.30, 0.43], non-inferiority inconclusive (governing rule, preregistration v1.2.2) (repo/reports/analysis-v1.2.0.json; canonical analysis.json updated; v1.1.0 analysis archived at analysis-v1.1.0.json)",
-    "audit": "7 findings, leak=False after re-registration v1.0.1 (repo/reports/benchmark-audit.json)",
-    "baselines": "12 pilot tasks; real native compaction not_run x12 (native_full_context stand-in used, 11/12); competitors NOT_RUN (repo/reports/baseline-eligibility.json)",
-    "concurrency": "L1 1 winner/1 conflict; L2 3/3; L3 1 winner/3 conflicts + rev3; crashes recovered (repo/reports/concurrency.json)",
-    "live_preflight": "live_run_complete; 37 live calls (probe + 36 runs); 931,430/1,000,000 tokens; guard never triggered (repo/reports/live/preflight.json, LIVE_RUN_v1.2.0.json, pilot-v1.2.0.jsonl, token-ledger-v1.2.0.json)",
-    "adoption": "Codex MCP adoption live-verified (FIX-R1 + FIX-R2 Session D): prepare -> validate -> adopt on the demo task, 4 live calls, 106,765 tokens; stale pack correctly rejected after a 23-byte append (Session C) and after a true single-byte change (Session D) (repo/reports/live/adoption-v1.2.1.json, repo/reports/live/adoption-ledger-v1.2.1.json, repo/reports/live/adoption-v1.2.1/mcp-traffic.jsonl)",
-    "oracles": "12/12 negative controls as expected (repo/reports/oracle-negative-controls.json)",
-    "replay": "simulated offline only; relaylint 12/12 at 0/1/3/6 handoffs, plain 12/12 at 0/1, 0/12 at 3/6 (repo/reports/replay-offline.json)",
-    "unittest": "Ran 224 tests, OK (skipped=1: chmod-000 as root) (repo/reports/gate-unittest-v1.2.3.txt)",
-    "task_revision": "pilot tasks revised to revision 2 (registry v1.2.0): acceptance stated in task context; derivability tested by tests/test_pilot_derivable.py (4 tests); heldout/development/research byte-identical to v1.0.1"
+  "per_arm_tokens": {
+   "native_full_context": 1421893,
+   "plain_handoff": 1422261,
+   "relaylint": 1420342
   },
-  "notes": [
-    "The three states are deliberately separate: offline engineering is verified, live pilot evidence is complete, and the comparative claim is inconclusive. They must not be merged into one green light.",
-    "No superiority over native_full_context or any competitor is claimed. No cost saving is claimed.",
-    "The replay result is a simulated offline measurement of context survival, not a live model success rate.",
-    "R2-09 AUD-01 found and fixed a real pilot/heldout root-cause leak by re-registering the task set (v1.0.1); no heldout arm result existed, so nothing beyond the registry was voided.",
-    "LIVE PILOT v1.2.0 (2026-11-15 evening): 36/36 runs complete, no guard stop, 931,430/1,000,000 tokens. Per-arm success: native_full_context 11/12, plain_handoff 12/12, relaylint 12/12. Primary comparison (RelayLint - plain_handoff, preregistration v1.2.2) paired diff 0.0, base_n=12, bootstrap 95% CI [0.0, 0.0] (descriptive only), conservative interval [-0.31, 0.31], width 0.612, 0 discordant pairs (degenerate): non-inferiority inconclusive. Secondary comparison (RelayLint - native_full_context) paired diff +0.083, bootstrap 95% CI [0.0, 0.25] (descriptive only); non-inferiority is inconclusive under the governing conservative-interval rule (preregistration v1.2.2): conservative interval [-0.30, 0.43] (97.5% two-sided side intervals, alpha=0.0125, Bonferroni joint >=95%), width 0.732 > 0.20, lower bound -0.30 < -0.05. Pilot-scale evidence only, not confirmatory.",
-    "The single failure is pilot-locate-fix-006 native_full_context: FIXED marker added but the trailing '# BUG:PIL-006' comment was left on the return line; both other arms on the same task removed it. No invalid_harness runs in v1.2.0 (harness probe passed first).",
-    "Raw live rows in pilot-v1.2.0.jsonl carry the legacy arm label 'native' (frozen at collection under preregistration v1.2.0); evals/analyze.py maps it to 'native_full_context' at read time (LEGACY_ARM_LABELS). Numbers unchanged.",
-    "v1.1.x live results (6 valid runs + 14 invalid_harness runs, 507,746 tokens vs a 500,000 cap) are archived separately (analysis-v1.1.0.json, pilot.jsonl, pilot-invalid-harness.jsonl) and never merged with v1.2.0.",
-    "FIX-R1 (2026-11-15, after final review R1 EVIDENCE_INCOMPLETE): P1-01 manifest regenerated over the full delivery tree; P1-02 non-inferiority rule unified (conservative governs, preregistration v1.2.1); P1-03 native arm renamed native_full_context; P1-04 this gate and run-state.json cleared of v1.1.1 leftovers; P1-05 Codex MCP adoption live-verified (see evidence.adoption). Detail: repo/reports/FIX_R1.md.",
-    "Confirmatory evidence still missing: 60 heldout tasks x 3 arms (~180 runs, ~4.5M tokens at the observed ~25k/run) have not run. R3 does not start on pilot evidence alone.",
-    "FIX-R2 (2026-11-15, after final review R2 EVIDENCE_INCOMPLETE): P1-02 Clopper-Pearson alpha corrected 0.025 -> 0.0125 (97.5% two-sided side intervals, Bonferroni joint >=95%, preregistration v1.2.2); P2-05 primary baseline unified to plain_handoff (native_full_context is a secondary comparison); P2-04 Session C wording corrected (23-byte append, not a 1-byte change) and a true single-byte live Codex test added as Session D (15,278 tokens); COMPATIBILITY.md status note for the live-verified Codex MCP/CLI; exclusion constants unified into tools/delivery_common.py. Detail: repo/reports/FIX_R2.md.",
-    "FIX-R3 (2026-11-15, after final review R3 EVIDENCE_INCOMPLETE): P1-02-R3 non_inferiority_verdict() now fails closed on a missing discordant count (None treated like 0: inconclusive; previously non_inferiority_verdict(0.0, 0.10) with the argument omitted returned pass). Regression test added (omitted/None/0/1). Both comparisons unchanged (primary vs plain_handoff 0.0, inconclusive; secondary vs native_full_context [-0.305, 0.427], inconclusive). P2-R3-01 version metadata corrected (delivery 1.2.3, preregistration 1.2.2); P2-R3-02 analyze.py header now cites preregistration v1.2.2; P2-R3-03 COMPATIBILITY.md now records 4 live adoption sessions (A/B/C/D), Codex row LIVE_VERIFIED, stale NOT_RUN wording marked superseded; P2-R3-04 ~/.codex/config.toml verified on the execution VM (SHA-256 a520165e..., 2026-11-15T23:01:38Z), not on the owner PC; P2-R3-05 old 217-test report renamed gate-unittest-r2.SUPERSEDED.txt. Detail: repo/reports/FIX_R3.md."
+  "planned_runs": 180,
+  "preregistration": "v1.3.0 (statistical procedure v1.2.2 verbatim; analyzer hardcodes the v1.2.2 label, see notes)",
+  "primary_baseline": "plain_handoff",
+  "primary_bootstrap_95_ci": [
+   0.0,
+   0.0
   ],
-  "positioning": "Hold as an offline engineering preview (deterministic context compiler + blinded validators + replay/statistics harness) with a completed live pilot and a live-verified Codex MCP adoption on a demo task. Do NOT position as a proven live product advantage, and do NOT expand scope to mask the missing confirmatory evidence. If the confirmatory heldout run later shows no significant real advantage, shrink per the preregistered plan to a context test/compatibility tool or contribute the harness upstream.",
-  "r3_single_priority": {
-    "entry_condition": "Sam authorises a confirmatory heldout budget (~4.5M tokens at the observed ~25k/run; cost unknown without a gpt-6-luna price) AND preregistration v1.3.0 is frozen BEFORE any heldout arm result is observed (heldout task set unchanged, model/host/budget updated).",
-    "task": "Run the confirmatory heldout run: 60 heldout tasks x 3 arms (native_full_context, plain_handoff, relaylint), real provider usage, blinded validators, paired analysis under preregistration v1.3.0. Nothing else in R3 starts before the confirmatory verdict."
+  "primary_bootstrap_role": "descriptive only (preregistration v1.3.0 / procedure v1.2.2)",
+  "primary_conservative_interval": [
+   -0.07043056879850479,
+   0.07043056879850479
+  ],
+  "primary_conservative_interval_width": 0.14086113759700958,
+  "primary_discordant": {
+   "discordant_baseline_only": 0,
+   "discordant_relaylint_only": 0,
+   "n": 60
   },
-  "live_pilot": {
-    "preregistration": "v1.2.0 (analysis under v1.2.2 governing rule)",
-    "model": "gpt-6-luna",
-    "provider": "openai-api",
-    "host": "codex",
-    "codex_binary": "/home/hatch/workspace/codex-bin/codex",
-    "planned_runs": 36,
-    "valid_runs": 36,
-    "valid_tasks_complete": 12,
-    "invalid_harness_runs": 0,
-    "per_arm_success": {
-      "native_full_context": "11/12",
-      "plain_handoff": "12/12",
-      "relaylint": "12/12"
-    },
-    "paired_mean_difference": 0.08333333333333333,
-    "base_n": 12,
-    "bootstrap_95_ci": [
-      0.0,
-      0.25
-    ],
-    "bootstrap_role": "descriptive only (preregistration v1.2.2)",
-    "conservative_interval": [
-      -0.30487289682523083,
-      0.42679152309692936
-    ],
-    "conservative_interval_width": 0.7316644199221602,
-    "non_inferiority": "inconclusive",
-    "non_inferiority_note": "Per preregistration v1.2.2 the conservative interval governs: primary vs plain_handoff is degenerate (0 discordant pairs); secondary vs native_full_context has lower bound -0.30 < -0.05 and width 0.73 > 0.20, so the v1.2.0 verdict is inconclusive (reclassified from the bootstrap-rule pass). Numbers unchanged except the corrected alpha widening the secondary interval from [-0.26, 0.38] to [-0.30, 0.43].",
-    "total_tokens": 931430,
-    "token_cap": 1000000,
-    "guard_overshoot_tokens": 0,
-    "observable_cost_usd": null,
-    "key_finding": "All 36 runs completed; the only failure is pilot-locate-fix-006 native_full_context (trailing '# BUG:PIL-006' comment left on the return line). The pilot validates the harness and the paired-analysis pipeline at pilot scale; it does not establish non-inferiority.",
-    "r3": "not_started: the confirmatory heldout run (60 tasks x 3 arms, ~4.5M tokens) needs Sam's budget decision and a frozen preregistration v1.3.0.",
-    "primary_baseline": "plain_handoff",
-    "primary_paired_mean_difference": 0.0,
-    "primary_conservative_interval": [
-      -0.30592057947271034,
-      0.30592057947271034
-    ],
-    "primary_conservative_interval_width": 0.6118411589454207,
-    "primary_discordant": {
-      "n": 12,
-      "discordant_relaylint_only": 0,
-      "discordant_baseline_only": 0
-    },
-    "primary_non_inferiority": "inconclusive (degenerate: zero discordant pairs)",
-    "paired_mean_difference_baseline": "native_full_context (secondary comparison)",
-    "conservative_interval_baseline": "native_full_context (secondary comparison)",
-    "conservative_interval_coverage": "each Clopper-Pearson side interval is 97.5% two-sided (alpha=0.0125); Bonferroni joint coverage >=95% (preregistration v1.2.2)"
-  }
+  "primary_non_inferiority": "inconclusive (degenerate: zero discordant pairs; lower bound -0.070 < -0.05)",
+  "primary_paired_mean_difference": 0.0,
+  "provider": "openai-api",
+  "retries": 0,
+  "secondary_baseline": "native_full_context",
+  "secondary_bootstrap_95_ci": [
+   0.0,
+   0.05
+  ],
+  "secondary_conservative_interval": [
+   -0.07022094440265503,
+   0.1017027839547065
+  ],
+  "secondary_conservative_interval_width": 0.17192372835736153,
+  "secondary_discordant": {
+   "discordant_baseline_only": 0,
+   "discordant_relaylint_only": 1,
+   "n": 60
+  },
+  "secondary_non_inferiority": "inconclusive (lower bound -0.070 < -0.05; width and discordant-count conditions pass)",
+  "secondary_paired_mean_difference": 0.016666666666666666,
+  "token_cap": 5000000,
+  "token_cap_fraction": 0.855468,
+  "total_tokens": 4277340,
+  "transport_failures": 0,
+  "valid_runs": 180,
+  "valid_tasks_complete": 60
+ },
+ "live_pilot": {
+  "base_n": 12,
+  "bootstrap_95_ci": [
+   0.0,
+   0.25
+  ],
+  "bootstrap_role": "descriptive only (preregistration v1.2.2)",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "conservative_interval": [
+   -0.30487289682523083,
+   0.42679152309692936
+  ],
+  "conservative_interval_baseline": "native_full_context (secondary comparison)",
+  "conservative_interval_coverage": "each Clopper-Pearson side interval is 97.5% two-sided (alpha=0.0125); Bonferroni joint coverage >=95% (preregistration v1.2.2)",
+  "conservative_interval_width": 0.7316644199221602,
+  "guard_overshoot_tokens": 0,
+  "host": "codex",
+  "invalid_harness_runs": 0,
+  "key_finding": "All 36 runs completed; the only failure is pilot-locate-fix-006 native_full_context (trailing '# BUG:PIL-006' comment left on the return line). The pilot validates the harness and the paired-analysis pipeline at pilot scale; it does not establish non-inferiority.",
+  "model": "gpt-6-luna",
+  "non_inferiority": "inconclusive",
+  "non_inferiority_note": "Per preregistration v1.2.2 the conservative interval governs: primary vs plain_handoff is degenerate (0 discordant pairs); secondary vs native_full_context has lower bound -0.30 < -0.05 and width 0.73 > 0.20, so the v1.2.0 verdict is inconclusive (reclassified from the bootstrap-rule pass). Numbers unchanged except the corrected alpha widening the secondary interval from [-0.26, 0.38] to [-0.30, 0.43].",
+  "observable_cost_usd": null,
+  "paired_mean_difference": 0.08333333333333333,
+  "paired_mean_difference_baseline": "native_full_context (secondary comparison)",
+  "per_arm_success": {
+   "native_full_context": "11/12",
+   "plain_handoff": "12/12",
+   "relaylint": "12/12"
+  },
+  "planned_runs": 36,
+  "preregistration": "v1.2.0 (analysis under v1.2.2 governing rule)",
+  "primary_baseline": "plain_handoff",
+  "primary_conservative_interval": [
+   -0.30592057947271034,
+   0.30592057947271034
+  ],
+  "primary_conservative_interval_width": 0.6118411589454207,
+  "primary_discordant": {
+   "discordant_baseline_only": 0,
+   "discordant_relaylint_only": 0,
+   "n": 12
+  },
+  "primary_non_inferiority": "inconclusive (degenerate: zero discordant pairs)",
+  "primary_paired_mean_difference": 0.0,
+  "provider": "openai-api",
+  "r3": "completed 2026-11-16 (see live_heldout)",
+  "token_cap": 1000000,
+  "total_tokens": 931430,
+  "valid_runs": 36,
+  "valid_tasks_complete": 12
+ },
+ "notes": [
+  "[HISTORY — R2 state, superseded. At R2 the comparative claim was inconclusive (pilot scale only). R4 then passed the non-inferiority rule on the hard pool, and R5 (2026-11-16) voided that PASS as a confirmatory conclusion (P0-01: 5-template pool). Current decision: comparative claims are UNPROVEN, see decision_note. Original text follows: ]The three states are deliberately separate: offline engineering is verified, live heldout evidence is complete, and the comparative claim is inconclusive. They must not be merged into one green light.",
+  "No superiority over native_full_context or any competitor is claimed. No cost saving is claimed.",
+  "The replay result is a simulated offline measurement of context survival, not a live model success rate.",
+  "R2-09 AUD-01 found and fixed a real pilot/heldout root-cause leak by re-registering the task set (v1.0.1); no heldout arm result existed, so nothing beyond the registry was voided.",
+  "LIVE PILOT v1.2.0 (2026-11-15 evening): 36/36 runs complete, no guard stop, 931,430/1,000,000 tokens. Per-arm success: native_full_context 11/12, plain_handoff 12/12, relaylint 12/12. Primary comparison (RelayLint - plain_handoff, preregistration v1.2.2) paired diff 0.0, base_n=12, bootstrap 95% CI [0.0, 0.0] (descriptive only), conservative interval [-0.31, 0.31], width 0.612, 0 discordant pairs (degenerate): non-inferiority inconclusive. Secondary comparison (RelayLint - native_full_context) paired diff +0.083, bootstrap 95% CI [0.0, 0.25] (descriptive only); non-inferiority is inconclusive under the governing conservative-interval rule (preregistration v1.2.2): conservative interval [-0.30, 0.43] (97.5% two-sided side intervals, alpha=0.0125, Bonferroni joint >=95%), width 0.732 > 0.20, lower bound -0.30 < -0.05. Pilot-scale evidence only, not confirmatory.",
+  "The single failure is pilot-locate-fix-006 native_full_context: FIXED marker added but the trailing '# BUG:PIL-006' comment was left on the return line; both other arms on the same task removed it. No invalid_harness runs in v1.2.0 (harness probe passed first).",
+  "Raw live rows in pilot-v1.2.0.jsonl carry the legacy arm label 'native' (frozen at collection under preregistration v1.2.0); evals/analyze.py maps it to 'native_full_context' at read time (LEGACY_ARM_LABELS). Numbers unchanged.",
+  "v1.1.x live results (6 valid runs + 14 invalid_harness runs, 507,746 tokens vs a 500,000 cap) are archived separately (analysis-v1.1.0.json, pilot.jsonl, pilot-invalid-harness.jsonl) and never merged with v1.2.0.",
+  "FIX-R1 (2026-11-15, after final review R1 EVIDENCE_INCOMPLETE): P1-01 manifest regenerated over the full delivery tree; P1-02 non-inferiority rule unified (conservative governs, preregistration v1.2.1); P1-03 native arm renamed native_full_context; P1-04 this gate and run-state.json cleared of v1.1.1 leftovers; P1-05 Codex MCP adoption live-verified (see evidence.adoption). Detail: repo/reports/FIX_R1.md.",
+  "[HISTORY — R2 state, superseded. The heldout run completed 2026-11-16 (180/180 runs, inconclusive) and the hard run completed the same day (300/300 runs). Current state: see live_heldout / live_hard. Original text follows: ]Confirmatory evidence still missing: 60 heldout tasks x 3 arms (~180 runs, ~4.5M tokens at the observed ~25k/run) have not run. R3 does not start on pilot evidence alone.",
+  "FIX-R2 (2026-11-15, after final review R2 EVIDENCE_INCOMPLETE): P1-02 Clopper-Pearson alpha corrected 0.025 -> 0.0125 (97.5% two-sided side intervals, Bonferroni joint >=95%, preregistration v1.2.2); P2-05 primary baseline unified to plain_handoff (native_full_context is a secondary comparison); P2-04 Session C wording corrected (23-byte append, not a 1-byte change) and a true single-byte live Codex test added as Session D (15,278 tokens); COMPATIBILITY.md status note for the live-verified Codex MCP/CLI; exclusion constants unified into tools/delivery_common.py. Detail: repo/reports/FIX_R2.md.",
+  "FIX-R3 (2026-11-15, after final review R3 EVIDENCE_INCOMPLETE): P1-02-R3 non_inferiority_verdict() now fails closed on a missing discordant count (None treated like 0: inconclusive; previously non_inferiority_verdict(0.0, 0.10) with the argument omitted returned pass). Regression test added (omitted/None/0/1). Both comparisons unchanged (primary vs plain_handoff 0.0, inconclusive; secondary vs native_full_context [-0.305, 0.427], inconclusive). P2-R3-01 version metadata corrected (delivery 1.2.3, preregistration 1.2.2); P2-R3-02 analyze.py header now cites preregistration v1.2.2; P2-R3-03 COMPATIBILITY.md now records 4 live adoption sessions (A/B/C/D), Codex row LIVE_VERIFIED, stale NOT_RUN wording marked superseded; P2-R3-04 ~/.codex/config.toml verified on the execution VM (SHA-256 a520165e..., 2026-11-15T23:01:38Z), not on the owner PC; P2-R3-05 old 217-test report renamed gate-unittest-r2.SUPERSEDED.txt. Detail: repo/reports/FIX_R3.md.",
+  "HELDOUT CONFIRMATORY RUN v1.3.0 (2026-11-16, Sam authorised ~00:26 GMT): 180/180 runs complete, no guard stop, 4,277,340/5,000,000 tokens (85.5%), 181 live calls incl. probe, 0 retries, 0 transport failures. Per-arm success: native_full_context 59/60, plain_handoff 60/60, relaylint 60/60. Primary (relaylint - plain_handoff) paired diff 0.0, bootstrap 95% CI [0.0, 0.0] (descriptive), conservative [-0.070, 0.070], width 0.141, 0 discordant pairs (degenerate), lower bound -0.070 < -0.05: non-inferiority INCONCLUSIVE. Secondary (relaylint - native_full_context) paired diff +0.0167, bootstrap 95% CI [0.0, 0.05] (descriptive), conservative [-0.070, 0.102], width 0.172, 1 discordant pair (relaylint-only), lower bound -0.070 < -0.05: non-inferiority INCONCLUSIVE. The point estimates never favour a baseline (relaylint tied or beat both baselines on every task), but the preregistered conservative rule cannot declare non-inferiority: with 60 tasks at near-ceiling success the Clopper-Pearson lower bounds sit at about -0.070, inside the -0.05 margin. The single failure is heldout-parallel-collab-015 native_full_context (validator fail, exit 0, 1 attempt; model failure, not retried). Per-arm tokens are effectively equal (native 1,421,893 / plain 1,422,261 / relaylint 1,420,342); no cost claim is possible (cost unknown). VM restart killed the first runner invocation at 176/180 (SIGTERM ~01:13 UTC); resume-safe relaunch completed the final 4 runs; the in-flight call's tokens are uncounted and unknown, not 0. v1.2.0 pilot rows stay archived separately and are never merged with heldout rows. Detail: repo/reports/R3_HELDOUT_SUMMARY.md, analysis-v1.3.0.json, LIVE_RUN_v1.3.0.json.",
+  "ANALYZER LABEL QUIRK (known, documented, not a defect in the numbers): evals/analyze.py is frozen and hardcodes preregistration_version '1.2.2' and a baseline_label_note mentioning pilot-v1.2.0.jsonl. The statistical procedure it implements is v1.2.2 verbatim, carried unchanged into preregistration v1.3.0; this run's preregistration is v1.3.0 and analysis-v1.3.0.json recomputable_from correctly names pilot-v1.3.0.jsonl. Do not edit analyze.py to fix the label; the mapping is recorded here and in R3_HELDOUT_SUMMARY.md.",
+  "HARD CONFIRMATORY RUN v1.4.0 (2026-11-16, option C: harder task pool; Sam delegated the next-step choice to Muse ~11:22 GMT, Sam confirmed gpt-6-luna + Muse-set budget ~11:25 GMT): 300/300 runs complete, no guard stop, 6,104,600/7,500,000 tokens (81.4%), 301 live calls incl. probe, 0 retries, 0 transport failures, no interruption. Per-arm success: native_full_context 96/100, plain_handoff 99/100, relaylint 100/100. Primary (relaylint - plain_handoff) paired diff +0.01, bootstrap 95% CI [0.0, 0.03] (descriptive), conservative [-0.043, +0.062], width 0.105, 1 discordant pair (relaylint-only, hard-refactor-072), lower bound -0.043 > -0.05: non-inferiority PASS. Secondary (relaylint - native_full_context) paired diff +0.04, bootstrap 95% CI [0.01, 0.08] (descriptive), conservative [-0.034, +0.109], width 0.143, 4 discordant pairs (relaylint-only), lower bound -0.034 > -0.05: non-inferiority PASS. The primary margin is thin (one discordant pair) and the pool landed easier than the ~80-90% design target (per-arm 96-100%); the honest read is a rule-pass on a still-easy pool, not a wide win. No superiority claim (point estimates +0.01/+0.04) and no cost-saving claim (cost unknown; relaylint used ~7% more tokens than plain_handoff). v1.2.0 pilot and v1.3.0 heldout rows stay archived separately and are never merged with hard rows. Detail: repo/reports/R4_HARD_SUMMARY.md, analysis-v1.4.0.json, LIVE_RUN_v1.4.0.json.",
+  "[HISTORY — superseded by FIX-R5 P2-04 (2026-11-16). evals/analyze.py now takes --preregistration-version (default 1.2.2, so old re-runs stay byte-identical); the statistical procedure is still v1.2.2 verbatim and the procedure strings still say v1.2.2. The v1.5.0 run passes --preregistration-version 1.5.0. Original text follows: ]ANALYZER LABEL QUIRK (known, documented, not a defect in the numbers): evals/analyze.py is frozen and hardcodes preregistration_version '1.2.2' and a baseline_label_note mentioning pilot-v1.2.0.jsonl. The statistical procedure it implements is v1.2.2 verbatim, carried unchanged into preregistration v1.4.0; this run's preregistration is v1.4.0 and analysis-v1.4.0.json recomputable_from correctly names pilot-v1.4.0.jsonl. Do not edit analyze.py to fix the label; the mapping is recorded here and in R4_HARD_SUMMARY.md.",
+  "FINAL REVIEW R5 (2026-11-16, v1.4.0): FINAL_VERDICT: FAIL, v1.4.0 only; does NOT revoke the R4 PASS for v1.2.3. P0-01 (decisive): 100 hard tasks are 5 templates x 20 copies (effective n = 5 clusters; 5-cluster sensitivity lower bounds -0.5812/-0.5470). P1-01: review-only validators check labels/filenames only (marker-only workdir passes all 20; live outputs themselves correct). P2-01: non_inferiority_verdict() returns 'pass' for discordant_total -1, 0.5, True, '1'. P2-02: this gate retained unlabelled history (now labelled [HISTORY]). P2-03: R4_HARD_SUMMARY.md diff scope was task-corpus only and the token mean lacked its basis; 'marker-only 5/5 fail' does not hold for review-only. P2-04: analysis-v1.4.0.json labels preregistration_version 1.2.2. P2-05: full unittest not independently re-run in the reviewer's env; smoke-test script was only in /tmp. Detail: repo/reports/FINAL_REVIEW_R5.md.",
+  "FIX-R5 (2026-11-16, after final review R5 FAIL): P0-01 fixed with a new div pool — 100 independently authored tasks (repo/evals/div_scenarios.py), 20 per stratum, 100 unique template_ids = 100 independent clusters, dedup audit 20/20 distinct digit-normalised task.json and hidden_test.py bodies per stratum, intra-pool max goal Jaccard 0.7297 (digit-stripped 0.7714), cross-family max goal Jaccard 0.4, 0 shared repo/root-cause pairs, 0 marker leaks, 0 hard-code hits (repo/reports/benchmark-audit-v1.5.0.json). P1-01 fixed: review-only hidden tests now require the buggy function name and a defect descriptor in words; negative controls prove marker-only fails 100/100 (all 20 review-only fail on the hidden-test semantic check only) and correct workdirs pass 100/100 (repo/reports/div-negative-controls-v1.5.0.json; script in repo/evals/negative_controls/). P2-01 fixed: non_inferiority_verdict() now requires a non-bool int >= 1 (regression test added; v1.2.0/v1.3.0/v1.4.0 analyses re-run byte-identical). P2-02 fixed: gate history labelled [HISTORY]. P2-03 fixed: R4_HARD_SUMMARY.md corrected (full-tree diff 14 modified / 2,697 added / 0 deleted; token means 20,263 per formal run and 20,281 per live call incl. probe, both with basis; marker-only corrected to 4/5 sampled strata). P2-04 fixed: analyze.py takes --preregistration-version (default 1.2.2; procedure unchanged); the v1.5.0 run passes 1.5.0. P2-05 fixed: negative-control script is in the delivery package. Preregistration v1.5.0 to be frozen before any div live run. Detail: repo/reports/FIX_R5.md.",
+  "PREREGISTRATION v1.5.0 FROZEN (2026-11-16, FIX-R5 Step 4, before any div live call): div confirmatory run, 100 div tasks x 3 arms = 300 runs, token cap 7,500,000, live_budget_usd null, model gpt-6-luna, host codex. Statistical procedure is v1.2.2 verbatim (CP_ALPHA 0.0125, delta 0.05, width <= 0.20, >= 1 discordant, fail-closed; primary plain_handoff, secondary native_full_context), except the P2-01 validation layer in analyze.py (non_inferiority_verdict() requires a non-bool int >= 1; v1.2.0/v1.3.0/v1.4.0 analyses re-run byte-identical). Pool: 100 div tasks, 100 unique template_ids = 100 independent clusters; dedup audit 20/20 per stratum. Detail: repo/evals/preregistration-v1.5.0.json (canonical repo/evals/preregistration.json).",
+  "DIV CONFIRMATORY RUN v1.5.0 (2026-11-16): 300/300 runs complete, no guard stop, 5,739,129/7,500,000 tokens (76.5%), 301 live calls incl. probe, 0 retries, 0 transport failures, no interruption. Per-arm success: native_full_context 97/100, plain_handoff 96/100, relaylint 97/100. Primary (relaylint - plain_handoff) paired diff +0.01, bootstrap 95% CI [-0.02, +0.05] (descriptive), conservative [-0.060, +0.079], width 0.139, 3 discordant pairs (2 relaylint-only: div-add-feature-013, div-review-only-019; 1 baseline-only: div-review-only-044), lower bound -0.060 < -0.05: non-inferiority INCONCLUSIVE. Secondary (relaylint - native_full_context) paired diff 0.00, bootstrap 95% CI [-0.03, +0.03] (descriptive), conservative [-0.062, +0.062], width 0.124, 2 discordant pairs (1 relaylint-only: div-review-only-039; 1 baseline-only: div-review-only-044), lower bound -0.062 < -0.05: non-inferiority INCONCLUSIVE. The pool landed near ceiling again (per-arm 96-97%); all 10 failures are review-only (17/20 every arm; div-review-only-009 and div-review-only-094 fail all 3 arms) plus one add-feature plain_handoff miss. No superiority claim (point estimates +0.01/0.00) and no cost-saving claim (cost unknown; relaylint used ~3.5% more tokens than plain_handoff). Harness fix before the run: live_div.py line 143 pointed at tasks/hard/ instead of tasks/div/ (see live_div.harness_fix). v1.2.0 pilot, v1.3.0 heldout and v1.4.0 hard rows stay archived separately and are never merged with div rows. Detail: repo/reports/R5_HARD_SUMMARY.md, analysis-v1.5.0.json, LIVE_RUN_v1.5.0.json.",
+  "R5-RUN HARNESS NOTE (2026-11-16): the run coordinator found live_div.py line 143 reading evals/tasks/hard/ while TASKS listed evals/tasks/div/ (copy error from live_hard.py); fixed to evals/tasks/div/ before any div live call, after the probe passed. One line changed; no task, validator, prompt, model or preregistration change. The probe (PROBE-OK-150, 25,561 tokens, 26.8 s) and all 300 runs used the fixed harness.",
+  "[FIX-R6 P2-06 — preregistration external-timestamp limitation, 2026-11-17] Final review R6 noted that preregistration v1.5.0 has no independent third-party timestamp proving it existed before the div run: the file inside the ZIP is dated 22:20:02Z, the probe first called at 22:27:54Z and the first formal record at 22:27:58Z, but the Drive copy of the preregistration was created at 23:49:16Z (after the run) and neither R2_GATE.json nor run-state.json has a pre-run v1.5.0 preregistration version in its history. This round ran NO new live run, so no timestamp can be (or was) retrofitted — the local file times plus the call-ledger ordering are the evidence, and they are NOT presented as tamper-proof external proof. PROCESS RULE going forward (binding on every future live run): the preregistration file must be uploaded to the Drive RelayLint folder BEFORE the first live call, and the Drive file creation time recorded in the gate before the run starts; a run whose preregistration was not Drive-stamped before the first call must be reported as such.",
+  "FIX-R7 (2026-11-17): strict finding-structure parsing + postposed negation (P1-01 second bypass closed); P2-08 exact version-token match; 60 frozen review-only outputs re-verify 51/9, 0 mismatches; adversarial 0/340 pass; full suite 245 tests OK (skipped=1); acceptance 31/31. Delivery v1.5.2, no new live run. Negation handling remains clause-level keyword matching, not full semantic parsing (see FIX_R7.md Limitations); the 009/094 paraphrase false negatives are unchanged by design.",
+  "FIX-R8 (2026-11-17): Markdown-visibility parsing (HTML comment stripping + indented-code exclusion + type/length-matched fences; P1-01 third bypass closed); P2-08 version-token boundaries; 60 frozen review-only outputs re-verify 51/9, 0 mismatches; adversarial 0/580 pass; full suite 248 tests OK (skipped=1); acceptance 31/31. Delivery v1.5.3, no new live run. Markdown handling is a heuristic subset, not a complete CommonMark parser (see FIX_R8.md Limitations); negation handling remains clause-level keyword matching, not full semantic parsing; the 009/094 paraphrase false negatives are unchanged by design.",
+  "FIX-R9 (2026-11-17): HTML-visibility boundary (raw-text / RCDATA / template contents, hidden-attribute and display:none / visibility:hidden subtrees, <details> without open — P1-01 fourth bypass closed); P2-08 regression kept 8/8 (CLOSED in R9, stays CLOSED); 60 frozen review-only outputs re-verify 51/9, 0 mismatches; adversarial 0/880 pass; full suite 248 tests OK (skipped=1); acceptance 31/31. Delivery v1.5.4, no new live run. HTML/Markdown handling is a heuristic subset, not a complete parser (see FIX_R9.md Limitations); negation handling remains clause-level keyword matching, not full semantic parsing; the 009/094 paraphrase false negatives are unchanged by design.",
+  "FIX-R10 (2026-11-17): P1-01 fixed — review-only hidden tests now use an HTML5-style visibility parser plus a fail-closed allowlist: strict end-tag syntax (no whitespace after </ — </ div> and </ script> are bogus comments that close nothing; raw-text end tags likewise), attribute values HTML-entity-decoded exactly once (display&#58;none, display&colon;none, display&#x3a;none, display:n&#111;ne all hide; double-encoded &amp;#58; stays literal, as in a browser), CSS comments stripped and CSS escapes decoded before any style test, <style> stylesheets parsed and their class/id/type/descendant hiding rules applied document-wide (combinators treated as descendant, pseudo-classes dropped, pseudo-elements skipped, @media/@supports recursed, @import/unbalanced braces unparseable), <dialog> without open and <head> hidden, self-closing flag on non-void elements ignored (<div/> stays open), and any malformed tag / <link rel=stylesheet> / unparseable stylesheet fails the whole document. All ten R10 attacks now FAIL on the real hidden test (fake-close-div/script/style/pre/template, closed dialog, three entity display:none forms plus entity visibility:hidden, two CSS-comment hides, class/id stylesheet hides); correct reference, visible div, dialog open, details open, inline comment/code, Hello <name>, double-encoded entity and non-hiding stylesheet rules still pass. Attack battery 59/59; adversarial 0/1460 pass (29 new FIX-R10 variants, each 0/20; all 42 old review-only variants still 0/20); 60 frozen review-only outputs re-verify 51/9, 0 mismatches; full suite 248 tests OK (skipped=1); acceptance 31/31. Delivery v1.5.5, no new live run. P2-11 fixed (validator_version now FIX-R10; the R10 claim that the v1.5.4 JSON still said FIX-R8 was wrong on the JSON — disk and ZIP copies both said FIX-R9; the real lag was the script docstring header, also fixed) and P2-12 fixed (diff counts now state whole-ZIP and div-tree scopes). HTML/Markdown handling is a heuristic subset, not a complete parser (see FIX_R10.md Limitations); negation handling remains clause-level keyword matching, not full semantic parsing; the 009/094 paraphrase false negatives are unchanged by design. P2-06 stays PARTIAL (no back-filled preregistration timestamp). The R10 conversation used all 5 rounds; the next review round opens a NEW conversation per the factory rules.",
+  "FIX-R12 (2026-11-17): P1-01 fixed — correct CSS cascade (!important first, then inline, then specificity, then document order; custom properties same rule), SVG presentation attributes with inheritance and visible overrides, canvas/video/audio/object fallback hiding, matrix()/matrix3d() determinant collapse (unparseable fails closed), -webkit-text-fill-color and mask/mask-image modelling, unknown transform functions fail closed; Limitations audit corrected the three false FIX_R11 claims (mask, matrix/3D, !important). Attack battery 124/124 (baseline 88/124 on v1.5.6); adversarial 0/2280 pass; 60 frozen review-only outputs re-verify 51/9, 0 mismatches; full suite 248 tests OK (skipped=1); acceptance 31/31. Delivery v1.5.7, no new live run. Detail: repo/reports/FIX_R12.md.",
+  "FIX-R16 (2026-11-17): P1-01 fixed under the conservative principle (any visibility-relevant quantity that cannot be determined is treated as hiding the text) — glyph fill judgement, unjudgeable-font fallback, percentage dimensions against the real containing block, horizontal clip geometry, option label. All 5 R16 attacks now FAIL; battery 57/57 positives, 97/97 attacks; adversarial 0/4020 pass (201 variants, 7 new R16 each 0/20); positive variants 20/20; 60 frozen review-only outputs re-verify 51/9, 0 mismatches; full suite 248 tests OK (skipped=1); acceptance 30 pass / 1 skip (AC-27) / 0 fail. Delivery v1.5.11, no new live run. P1-01 was NOT closed before this round (see p1_01_status_before_round). No Chromium or WeasyPrint exists on this VM, so there is no real browser-rendering verification in this round; the fill computation is verified numerically and the layout geometry by unit tests. Detail: repo/reports/FIX_R16.md.",
+  "FIX-R19 (2026-11-17): P1-01 fixed at the GSUB calculation boundaries — Required Feature rlig now always executes (HarfBuzz proves it cannot be disabled) and UseMarkFilteringSet no longer skips a whole lookup (GDEF MarkGlyphSetsDef parsed; unresolvable fails closed). Repro R19 0/7 on the new validator, 7/7 on v1.5.13; battery 204/204; adversarial 0/4640; 60 frozen outputs re-verify 51/9, 0 mismatches; full suite 248 tests OK (skipped=1); acceptance 31/31. Delivery v1.5.14. Evidence corrections: validator_version label FIX-R17 -> FIX-R19; round-4 Manifest total 23,774,246 -> 25,932,231 (summed from MANIFEST.json); P2-13 wording now post-build state update. R19 trap fonts pinned to the original build's bytes (rebuild is not byte-reproducible).",
+  "FIX-R20 (2026-11-17): P1-01 fixed at the GSUB glyph-class / lookup-flag boundaries — GDEF GlyphClassDef now parsed and fed into shaping (absent table -> class 1; present table -> unlisted glyphs are class 0), IgnoreMarks 0x0008 and IgnoreBaseGlyphs 0x0002 no longer skip a whole lookup (per-glyph skip during matching), MarkAttachmentType 0xFF00 and UseMarkFilteringSet 0x0010 implemented per glyph, reserved LookupFlag bits and unparseable class tables fail closed. Repro R20 0/7 on the new validator, 7/7 on v1.5.14; battery 217/217; adversarial 0/4780; 60 frozen outputs re-verify 51/9, 0 mismatches; full suite 248 tests OK (skipped=1); acceptance 31/31. Delivery v1.5.15. Evidence corrections: validator_version label FIX-R19 -> FIX-R20; stale v1.5.13 docstring in div_negative_controls.py fixed to v1.5.15. R20 trap fonts pinned to the original build's bytes.",
+  "FIX-R21 (2026-11-17): P1-01 fixed at the GDEF ClassDef Format 2 structural-validity boundary — Format 2 ranges must be sorted by start GlyphID and strictly non-overlapping (next start > previous end); any illegal range fails the WHOLE relevant ClassDef (fail-closed), same check for GlyphClassDef and MarkAttachClassDef; legal Format 1/2, unassigned class 0, and missing-GDEF default class 1 unchanged. Repro R21 0/10 on the new validator, 10/10 on v1.5.15; battery 232/232; adversarial 0/5020; 60 frozen outputs re-verify 51/9, 0 mismatches; full suite 248 tests OK (skipped=1); acceptance 31/31. Delivery v1.5.16. Evidence corrections: validator_version label FIX-R20 -> FIX-R21; stale v1.5.15 docstring in div_negative_controls.py fixed to v1.5.16; the FIX-R21 plan's '11 attacks / 231 total' miscount corrected to 12 attacks / 232 total. R21 trap fonts pinned to the original build's bytes.",
+  "FIX-R22 (2026-11-17): P1-01 fixed at the Coverage parsing boundary — Format 1 glyph arrays must be strictly increasing; Format 2 ranges must be ordered by glyph ID, non-overlapping, and the first startCoverageIndex must be 0 with each later one equal to the cumulative length of the previous ranges; any anomaly fails the WHOLE Coverage (fail-closed). No change to _gsub_single (its dict(zip) can never see a duplicate key under a strict coverage); other consumers audited (multiple/alternate/ligature dict loops, contextual format-3 set merge, Extension recursion, GDEF MarkGlyphSets). Repro R22 0/6 on the new validator, 6/6 on v1.5.16; battery 242/242; adversarial 0/5180; 60 frozen outputs re-verify 51/9, 0 mismatches; full suite 248 tests OK (skipped=1); acceptance 31/31. Delivery v1.5.17. The reviewer's repro ZIP was never uploaded to Drive, so the three attack fonts were reconstructed from the structural descriptions and verified with real HarfBuzz + FreeType (all nine marker glyphs empty, 0 pixels); whole-font checksums 0xB1B0AFBA, matching the reviewer's fonts."
+ ],
+ "positioning": "Hold as an offline engineering preview (deterministic context compiler + blinded validators + replay/statistics harness) with a completed live pilot, a completed heldout confirmatory run (inconclusive), a completed hard confirmatory run whose non-inferiority PASS was voided by final review R5 (P0-01: the hard pool is 5 templates x 20 copies, effective n = 5 clusters), and a completed div confirmatory run on a genuinely diverse pool (100 unique template_ids) that is INCONCLUSIVE on both comparisons (conservative lower bounds -0.060/-0.062 vs the -0.05 margin; a baseline-only discordant pair in both). Do NOT position as a proven live product advantage, and do NOT expand scope to mask the missing confirmatory evidence. If a later, larger or differently-designed run still shows no significant real advantage, shrink per the preregistered plan to a context test/compatibility tool or contribute the harness upstream.",
+ "preregistration_version": "1.5.0",
+ "r3_single_priority": {
+  "entry_condition": "Sam authorises a confirmatory heldout budget (~4.5M tokens at the observed ~25k/run; cost unknown without a gpt-6-luna price) AND preregistration v1.3.0 is frozen BEFORE any heldout arm result is observed (heldout task set unchanged, model/host/budget updated).",
+  "outcome": "COMPLETED 2026-11-16: entry condition met (Sam authorised ~00:26 GMT; preregistration v1.3.0 frozen before any live run); 180/180 runs, verdict inconclusive (see live_heldout).",
+  "task": "Run the confirmatory heldout run: 60 heldout tasks x 3 arms (native_full_context, plain_handoff, relaylint), real provider usage, blinded validators, paired analysis under preregistration v1.3.0. Nothing else in R3 starts before the confirmatory verdict."
+ },
+ "verdict": "pass",
+ "verdict_note": "Div confirmatory run v1.5.0 (2026-11-16, 300/300 runs, preregistration v1.5.0, procedure v1.2.2 verbatim): non-inferiority INCONCLUSIVE on both comparisons under the governing conservative-interval rule. Primary vs plain_handoff: paired diff +0.01, bootstrap 95% CI [-0.02, +0.05] (descriptive), conservative [-0.060, +0.079], width 0.139, 3 discordant pairs (2 relaylint-only: div-add-feature-013, div-review-only-019; 1 baseline-only: div-review-only-044); lower bound -0.060 < -0.05. Secondary vs native_full_context: paired diff 0.00, bootstrap [-0.03, +0.03] (descriptive), conservative [-0.062, +0.062], width 0.124, 2 discordant pairs (1 relaylint-only: div-review-only-039; 1 baseline-only: div-review-only-044); lower bound -0.062 < -0.05. Final review R5's FINAL_VERDICT: FAIL (v1.4.0 only) still stands until a NEW final-review conversation judges this v1.5.0 delivery. Non-inferiority is NOT confirmed. No superiority claim (point estimates +0.01 / 0.00) and no cost-saving claim (cost unknown; relaylint used ~3.5% more tokens than plain_handoff).",
+ "live_hard": {
+  "status": "historical_voided",
+  "historical_voided": true,
+  "voided_by": "Final review R5 FINAL_VERDICT: FAIL (v1.4.0 only, 2026-11-16): the 100 hard tasks are 5 templates x 20 copies (effective n = 5 clusters; 5-cluster sensitivity lower bounds -0.5812/-0.5470), so the nominal n=100 non-inferiority PASS recorded in this block does NOT stand as a confirmatory conclusion. This whole block is a retained historical record of the R4 run as written at the time; its numbers are unchanged, but no field in it (including non_inferiority: pass and key_finding) is a current claim. See r5_interpretation below.",
+  "base_n": 100,
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "conservative_interval_coverage": "each Clopper-Pearson side interval is 97.5% two-sided (alpha=0.0125); Bonferroni joint coverage >=95% (preregistration v1.2.2, carried into v1.4.0)",
+  "guard_overshoot_tokens": 0,
+  "guard_triggered": false,
+  "host": "codex",
+  "interruption": "none: one runner invocation, first call 2026-11-16T11:34:23Z, last call 2026-11-16T12:39:42Z (~66 min)",
+  "invalid_harness_runs": 0,
+  "key_finding": "All 300 runs completed; non-inferiority PASSES on both comparisons under the governing conservative-interval rule. Relaylint never lost a task (100/100) and holds every discordant pair (1 primary, 4 secondary, all relaylint-only). The primary margin is thin (lower bound -0.043 vs the -0.05 margin, one discordant pair) and the pool landed easier than the ~80-90% design target (per-arm 96-100%), so the honest read is a rule-pass on a still-easy pool, not a wide win.",
+  "live_model_calls_made": 301,
+  "model": "gpt-6-luna",
+  "non_inferiority": "pass",
+  "non_inferiority_note": "Governing rule (preregistration v1.4.0, procedure v1.2.2 verbatim): pass requires conservative lower bound > -0.05 AND width <= 0.20 AND at least one discordant pair. Primary: lower bound -0.043, width 0.105, 1 discordant pair. Secondary: lower bound -0.034, width 0.143, 4 discordant pairs. All three conditions pass on both comparisons.",
+  "observable_cost_usd": null,
+  "per_arm_success": {
+   "native_full_context": "96/100",
+   "plain_handoff": "99/100",
+   "relaylint": "100/100"
+  },
+  "per_arm_tokens": {
+   "native_full_context": 1957167,
+   "plain_handoff": 1989112,
+   "relaylint": 2132527
+  },
+  "per_stratum_success": {
+   "add-feature": {
+    "native_full_context": "19/20",
+    "plain_handoff": "20/20",
+    "relaylint": "20/20"
+   },
+   "locate-fix": {
+    "native_full_context": "20/20",
+    "plain_handoff": "20/20",
+    "relaylint": "20/20"
+   },
+   "parallel-collab": {
+    "native_full_context": "20/20",
+    "plain_handoff": "20/20",
+    "relaylint": "20/20"
+   },
+   "refactor": {
+    "native_full_context": "17/20",
+    "plain_handoff": "19/20",
+    "relaylint": "20/20"
+   },
+   "review-only": {
+    "native_full_context": "20/20",
+    "plain_handoff": "20/20",
+    "relaylint": "20/20"
+   }
+  },
+  "planned_runs": 300,
+  "preregistration": "v1.4.0 (statistical procedure v1.2.2 verbatim; analyzer hardcodes the v1.2.2 label, see notes)",
+  "primary_baseline": "plain_handoff",
+  "primary_bootstrap_95_ci": [
+   0.0,
+   0.03
+  ],
+  "primary_bootstrap_role": "descriptive only (preregistration v1.4.0 / procedure v1.2.2)",
+  "primary_conservative_interval": [
+   -0.04274825032732621,
+   0.06211922021093291
+  ],
+  "primary_conservative_interval_width": 0.10486747053825912,
+  "primary_discordant": {
+   "discordant_baseline_only": 0,
+   "discordant_relaylint_only": 1,
+   "n": 100
+  },
+  "primary_discordant_tasks": {
+   "baseline_only": [],
+   "relaylint_only": [
+    "hard-refactor-072"
+   ]
+  },
+  "primary_non_inferiority": "pass (lower bound -0.043 > -0.05; width 0.105 <= 0.20; 1 discordant pair)",
+  "primary_paired_mean_difference": 0.01,
+  "provider": "openai-api",
+  "retries": 0,
+  "secondary_baseline": "native_full_context",
+  "secondary_bootstrap_95_ci": [
+   0.01,
+   0.08
+  ],
+  "secondary_conservative_interval": [
+   -0.033977791834203463,
+   0.10874761011383777
+  ],
+  "secondary_conservative_interval_width": 0.14272540194804123,
+  "secondary_discordant": {
+   "discordant_baseline_only": 0,
+   "discordant_relaylint_only": 4,
+   "n": 100
+  },
+  "secondary_discordant_tasks": {
+   "baseline_only": [],
+   "relaylint_only": [
+    "hard-add-feature-093",
+    "hard-refactor-022",
+    "hard-refactor-067",
+    "hard-refactor-072"
+   ]
+  },
+  "secondary_non_inferiority": "pass (lower bound -0.034 > -0.05; width 0.143 <= 0.20; 4 discordant pairs)",
+  "secondary_paired_mean_difference": 0.04,
+  "token_cap": 7500000,
+  "token_cap_fraction": 0.8139466666666667,
+  "total_tokens": 6104600,
+  "transport_failures": 0,
+  "valid_runs": 300,
+  "valid_tasks_complete": 100,
+  "r5_interpretation": "R5 FINAL_VERDICT: FAIL (v1.4.0 only, 2026-11-16). The 100 hard tasks are 5 templates x 20 copies (effective n = 5 clusters; 5-cluster sensitivity lower bounds -0.5812/-0.5470), so the nominal n=100 non-inferiority PASS recorded in this block does NOT stand as a confirmatory conclusion. The numbers above are the frozen R4 analysis results and are unchanged; what changed is their interpretation. The 300 rows are retained as a 5-template parameterised experiment, archived separately and never merged with the div re-run rows. Non-inferiority is NOT confirmed."
+ },
+ "live_div": {
+  "base_n": 100,
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "conservative_interval_coverage": "each Clopper-Pearson side interval is 97.5% two-sided (alpha=0.0125); Bonferroni joint coverage >=95% (preregistration v1.2.2, carried into v1.5.0)",
+  "guard_overshoot_tokens": 0,
+  "guard_triggered": false,
+  "host": "codex",
+  "interruption": "none: one runner invocation, first call 2026-11-16T22:27:58Z, last call 2026-11-16T23:43:58Z (~76 min)",
+  "invalid_harness_runs": 0,
+  "key_finding": "All 300 runs completed; non-inferiority INCONCLUSIVE on both comparisons under the governing conservative-interval rule. Relaylint ties native_full_context (97/100 each) and beats plain_handoff by one task (97 vs 96), but each comparison carries a baseline-only discordant pair (div-review-only-044, where relaylint alone fails), pushing both conservative lower bounds inside the -0.05 margin (-0.060 / -0.062). The pool landed near ceiling again (per-arm 96-97%); all 10 failures sit in review-only (17/20 every arm; div-review-only-009 and div-review-only-094 fail all 3 arms) and one add-feature plain_handoff miss.",
+  "live_model_calls_made": 301,
+  "model": "gpt-6-luna",
+  "non_inferiority": "inconclusive",
+  "non_inferiority_note": "Governing rule (preregistration v1.5.0, procedure v1.2.2 verbatim): pass requires conservative lower bound > -0.05 AND width <= 0.20 AND at least one discordant pair. Primary: lower bound -0.060, width 0.139, 3 discordant pairs. Secondary: lower bound -0.062, width 0.124, 2 discordant pairs. Both fail on the lower bound only.",
+  "observable_cost_usd": null,
+  "per_arm_success": {
+   "native_full_context": "97/100",
+   "plain_handoff": "96/100",
+   "relaylint": "97/100"
+  },
+  "per_arm_tokens": {
+   "native_full_context": 1810936,
+   "plain_handoff": 1917466,
+   "relaylint": 1985166
+  },
+  "per_stratum_success": {
+   "add-feature": {
+    "native_full_context": "20/20",
+    "plain_handoff": "19/20",
+    "relaylint": "20/20"
+   },
+   "locate-fix": {
+    "native_full_context": "20/20",
+    "plain_handoff": "20/20",
+    "relaylint": "20/20"
+   },
+   "parallel-collab": {
+    "native_full_context": "20/20",
+    "plain_handoff": "20/20",
+    "relaylint": "20/20"
+   },
+   "refactor": {
+    "native_full_context": "20/20",
+    "plain_handoff": "20/20",
+    "relaylint": "20/20"
+   },
+   "review-only": {
+    "native_full_context": "17/20",
+    "plain_handoff": "17/20",
+    "relaylint": "17/20"
+   }
+  },
+  "planned_runs": 300,
+  "preregistration": "v1.5.0 (statistical procedure v1.2.2 verbatim; analyzer run with --preregistration-version 1.5.0)",
+  "primary_baseline": "plain_handoff",
+  "primary_bootstrap_95_ci": [
+   -0.02,
+   0.05
+  ],
+  "primary_bootstrap_role": "descriptive only (preregistration v1.5.0 / procedure v1.2.2)",
+  "primary_conservative_interval": [
+   -0.06044115269739969,
+   0.07864969363467122
+  ],
+  "primary_conservative_interval_width": 0.13909084633207092,
+  "primary_discordant": {
+   "discordant_baseline_only": 1,
+   "discordant_relaylint_only": 2,
+   "n": 100
+  },
+  "primary_discordant_tasks": {
+   "baseline_only": [
+    "div-review-only-044"
+   ],
+   "relaylint_only": [
+    "div-add-feature-013",
+    "div-review-only-019"
+   ]
+  },
+  "primary_non_inferiority": "inconclusive (lower bound -0.060 < -0.05; width and discordant-count conditions pass)",
+  "primary_paired_mean_difference": 0.01,
+  "provider": "openai-api",
+  "retries": 0,
+  "secondary_baseline": "native_full_context",
+  "secondary_bootstrap_95_ci": [
+   -0.03,
+   0.03
+  ],
+  "secondary_conservative_interval": [
+   -0.06199344029982068,
+   0.06199344029982068
+  ],
+  "secondary_conservative_interval_width": 0.12398688059964136,
+  "secondary_discordant": {
+   "discordant_baseline_only": 1,
+   "discordant_relaylint_only": 1,
+   "n": 100
+  },
+  "secondary_discordant_tasks": {
+   "baseline_only": [
+    "div-review-only-044"
+   ],
+   "relaylint_only": [
+    "div-review-only-039"
+   ]
+  },
+  "secondary_non_inferiority": "inconclusive (lower bound -0.062 < -0.05; width and discordant-count conditions pass)",
+  "secondary_paired_mean_difference": 0.0,
+  "token_cap": 7500000,
+  "token_cap_fraction": 0.7652172,
+  "total_tokens": 5739129,
+  "transport_failures": 0,
+  "valid_runs": 300,
+  "valid_tasks_complete": 100,
+  "harness_fix": "live_div.py line 143 read tasks from evals/tasks/hard/ while TASKS listed evals/tasks/div/ (copied from live_hard.py); fixed to evals/tasks/div/ before any div live call (probe already passed, no div tokens spent). No task, validator, prompt, model or preregistration change."
+ },
+ "p1_01_status_before_round": "CLOSED by final review R23 (fifth conversation, round 3, FINAL_VERDICT: PASS on v1.5.17). Before this round P1-01 was still OPEN (R22 FAIL on v1.5.16, Coverage parsing bypasses); FIX-R22 closed it and R23 confirmed with the original attack fonts."
 }

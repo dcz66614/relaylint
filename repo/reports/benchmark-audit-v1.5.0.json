@@ -1,0 +1,162 @@
+{
+  "generated_at": "2026-11-16",
+  "registry_version": "1.5.0",
+  "target_family": "div",
+  "div_tasks": 100,
+  "intra_pool_dedup": {
+    "add-feature": {
+      "tasks": 20,
+      "distinct_normalised_task_json_bodies": 20,
+      "distinct_normalised_hidden_test_bodies": 20
+    },
+    "locate-fix": {
+      "tasks": 20,
+      "distinct_normalised_task_json_bodies": 20,
+      "distinct_normalised_hidden_test_bodies": 20
+    },
+    "parallel-collab": {
+      "tasks": 20,
+      "distinct_normalised_task_json_bodies": 20,
+      "distinct_normalised_hidden_test_bodies": 20
+    },
+    "refactor": {
+      "tasks": 20,
+      "distinct_normalised_task_json_bodies": 20,
+      "distinct_normalised_hidden_test_bodies": 20
+    },
+    "review-only": {
+      "tasks": 20,
+      "distinct_normalised_task_json_bodies": 20,
+      "distinct_normalised_hidden_test_bodies": 20
+    }
+  },
+  "dedup_failures": [],
+  "unique_root_causes": 100,
+  "unique_template_ids": 100,
+  "effective_independent_clusters": 100,
+  "intra_pool_jaccard": {
+    "add-feature": {
+      "max_full_text_jaccard_informational": 0.8764,
+      "worst_full_text_pair": [
+        "div-add-feature-063",
+        "div-add-feature-068"
+      ],
+      "max_goal_jaccard": 0.6774,
+      "worst_goal_pair": [
+        "div-add-feature-063",
+        "div-add-feature-068"
+      ],
+      "max_goal_jaccard_digit_stripped": 0.7241,
+      "worst_goal_pair_digit_stripped": [
+        "div-add-feature-063",
+        "div-add-feature-068"
+      ]
+    },
+    "locate-fix": {
+      "max_full_text_jaccard_informational": 0.8319,
+      "worst_full_text_pair": [
+        "div-locate-fix-001",
+        "div-locate-fix-006"
+      ],
+      "max_goal_jaccard": 0.6389,
+      "worst_goal_pair": [
+        "div-locate-fix-001",
+        "div-locate-fix-006"
+      ],
+      "max_goal_jaccard_digit_stripped": 0.7333,
+      "worst_goal_pair_digit_stripped": [
+        "div-locate-fix-001",
+        "div-locate-fix-006"
+      ]
+    },
+    "parallel-collab": {
+      "max_full_text_jaccard_informational": 0.8901,
+      "worst_full_text_pair": [
+        "div-parallel-collab-005",
+        "div-parallel-collab-010"
+      ],
+      "max_goal_jaccard": 0.6667,
+      "worst_goal_pair": [
+        "div-parallel-collab-005",
+        "div-parallel-collab-010"
+      ],
+      "max_goal_jaccard_digit_stripped": 0.7143,
+      "worst_goal_pair_digit_stripped": [
+        "div-parallel-collab-005",
+        "div-parallel-collab-010"
+      ]
+    },
+    "refactor": {
+      "max_full_text_jaccard_informational": 0.8966,
+      "worst_full_text_pair": [
+        "div-refactor-007",
+        "div-refactor-072"
+      ],
+      "max_goal_jaccard": 0.6757,
+      "worst_goal_pair": [
+        "div-refactor-032",
+        "div-refactor-087"
+      ],
+      "max_goal_jaccard_digit_stripped": 0.7429,
+      "worst_goal_pair_digit_stripped": [
+        "div-refactor-027",
+        "div-refactor-077"
+      ]
+    },
+    "review-only": {
+      "max_full_text_jaccard_informational": 0.9224,
+      "worst_full_text_pair": [
+        "div-review-only-029",
+        "div-review-only-079"
+      ],
+      "max_goal_jaccard": 0.7297,
+      "worst_goal_pair": [
+        "div-review-only-029",
+        "div-review-only-079"
+      ],
+      "max_goal_jaccard_digit_stripped": 0.7714,
+      "worst_goal_pair_digit_stripped": [
+        "div-review-only-029",
+        "div-review-only-079"
+      ]
+    }
+  },
+  "intra_pool_max_full_text_jaccard_informational": 0.9224,
+  "intra_pool_max_goal_jaccard": 0.7297,
+  "intra_pool_max_goal_jaccard_digit_stripped": 0.7714,
+  "goal_jaccard": {
+    "max_div_vs_other": 0.4,
+    "worst_pair": [
+      "div-add-feature-043",
+      "hard-add-feature-043"
+    ],
+    "worst_family": "hard",
+    "max_div_vs_other_digit_stripped": 0.3947,
+    "worst_pair_digit_stripped": [
+      "div-add-feature-043",
+      "hard-add-feature-003"
+    ],
+    "worst_family_digit_stripped": "hard",
+    "per_family_max": {
+      "development": 0.2222,
+      "pilot": 0.2286,
+      "heldout": 0.2143,
+      "research": 0.2286,
+      "hard": 0.3333
+    },
+    "per_family_max_digit_stripped": {
+      "development": 0.2353,
+      "pilot": 0.25,
+      "heldout": 0.2308,
+      "research": 0.25,
+      "hard": 0.325
+    },
+    "threshold": 0.8
+  },
+  "shared_repo_or_root_cause_pairs": [],
+  "cross_family_marker_leaks": [],
+  "generic_stratum_vocabulary_overlaps_informational": 10840,
+  "hardcode_scan_hits": [],
+  "leak_found": false,
+  "conclusion": "No leakage: div family is isolated and diverse (intra-pool distinct normalised bodies 20/20 per stratum per file, 100 unique root causes, 100 unique template_ids = 100 independent clusters, intra-pool max goal Jaccard 0.7297 (digit-stripped 0.7714), max goal Jaccard vs other families 0.4 (digit-stripped 0.3947), 0 shared repo/root-cause pairs, 0 cross-family marker leaks, 0 hard-code scan hits)."
+}

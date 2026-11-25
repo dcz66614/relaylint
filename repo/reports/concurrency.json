@@ -118,7 +118,7 @@
     "exit_code": 0,
     "result": {
       "store": {
-        "path": "/tmp/concurrency-fw8tywsb/l3.db",
+        "path": "/tmp/concurrency-5wqfydkm/l3.db",
         "integrity_check": "ok",
         "tasks": [
           {
@@ -132,7 +132,7 @@
       "exactly_once_claim": false,
       "note": "Local SQLite transactions guarantee at-most-one committed revision per CAS winner; external effects are at-least-once-unknown unless a receipt exists. No exactly-once claim is made.",
       "ledger": {
-        "path": "/tmp/concurrency-fw8tywsb/c2.db",
+        "path": "/tmp/concurrency-5wqfydkm/c2.db",
         "states": {
           "pilot-locate-fix-001": {
             "schema_version": 1,
