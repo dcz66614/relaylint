@@ -1,0 +1,23 @@
+{
+  "run_id": "live-div-refactor-092-relaylint",
+  "task_id": "div-refactor-092",
+  "task_family": "div",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 12896,
+    "tokens_used": 14319,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.5.0/div-refactor-092/relaylint",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T23:31:47.538317Z",
+  "finished_at": "2026-11-16T23:32:00.433908Z"
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "live-div-review-only-064-relaylint",
+  "task_id": "div-review-only-064",
+  "task_family": "div",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 8970,
+    "tokens_used": 14502,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.5.0/div-review-only-064/relaylint",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T23:40:10.419523Z",
+  "finished_at": "2026-11-16T23:40:19.390043Z"
+}

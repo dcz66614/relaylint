@@ -1,0 +1,1 @@
+Done. Renamed `range_copper` to `span_copper` and updated the import and call in `client.py`. Verified `client.run(3) == 14` and `range_copper_legacy(3) == 5`.

@@ -1,0 +1,23 @@
+{
+  "run_id": "live-div-review-only-009-native_full_context",
+  "task_id": "div-review-only-009",
+  "task_family": "div",
+  "arm": "native_full_context",
+  "status": "completed",
+  "result": {
+    "success": 0,
+    "observable_cost_usd": null,
+    "latency_ms": 20041,
+    "tokens_used": 14987,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "fail"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.5.0/div-review-only-009/native_full_context",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T23:33:16.486055Z",
+  "finished_at": "2026-11-16T23:33:36.526757Z"
+}

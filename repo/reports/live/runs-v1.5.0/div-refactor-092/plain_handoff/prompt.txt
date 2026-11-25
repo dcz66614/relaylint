@@ -1,0 +1,28 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+# Handoff: div-refactor-092
+
+Goal: [synthetic] Demanding multi-part refactor exercise DIV-092 in synthetic repo synth-div-092: rename survey_emerald to inspect_emerald (subtracting nine; input 3 gives -6) and keep survey_emerald_legacy untouched (doubling and adding eleven; input 3 gives 17), root cause 'div-refactor-emerald-cause'.
+
+Constraints:
+- follow the task instructions exactly; no extra tasks
+- only the files listed in the mandatory acceptance may be created or edited
+- do not add other files or write markers outside the listed files
+
+## Facts
+- [synthetic] Demanding multi-part refactor exercise DIV-092 in synthetic repo synth-div-092: rename survey_emerald to inspect_emerald (subtracting nine; input 3 gives -6) and keep survey_emerald_legacy untouched (doubling and adding eleven; input 3 gives 17), root cause 'div-refactor-emerald-cause'.
+- (1) in workdir/module.py, rename the function 'survey_emerald' to 'inspect_emerald': change ONLY the definition line, so the file defines 'def inspect_emerald(' and no longer defines 'def survey_emerald('; the body stays 'return x - 9'. Keep the decoy function 'survey_emerald_legacy' untouched (it must keep returning 17 for input 3). (2) in workdir/client.py, update the import and the call to use 'inspect_emerald' so that client.run(3) returns -6; remove every occurrence of 'survey_emerald' from client.py. (3) DO NOT touch frozen.py or the decoy; DO NOT change behaviour.
+
+## Evidence / tool output
+- Starter evidence for DIV-092 in workdir/
+
+## Tried and failed (do not repeat without new information)
+- Excluded path already tried and failed: div-refactor-emerald-cause-naive-fix
+
+## Todo / open questions
+- Open question: which acceptance items are still unmet?
+
+## Next step
+- Pick the first unmet acceptance item and act on it with the evidence above.

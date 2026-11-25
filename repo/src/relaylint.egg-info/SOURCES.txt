@@ -24,6 +24,7 @@ src/relaylint/adapters/jsonl.py
 src/relaylint/adapters/markdown.py
 tests/test_baselines.py
 tests/test_budget.py
+tests/test_build_delivery.py
 tests/test_capabilities.py
 tests/test_claude_contract.py
 tests/test_cli.py
@@ -32,11 +33,14 @@ tests/test_compiler.py
 tests/test_concurrency.py
 tests/test_core.py
 tests/test_degraded_modes.py
+tests/test_div_derivable.py
 tests/test_eval_oracles.py
 tests/test_eval_registry.py
 tests/test_evidence.py
 tests/test_execution_state.py
 tests/test_explicit_handoff.py
+tests/test_hard_derivable.py
+tests/test_heldout_derivable.py
 tests/test_import_export.py
 tests/test_install.py
 tests/test_mcp_stdio.py

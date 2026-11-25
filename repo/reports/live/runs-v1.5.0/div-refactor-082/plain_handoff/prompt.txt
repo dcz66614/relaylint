@@ -1,0 +1,28 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+# Handoff: div-refactor-082
+
+Goal: [synthetic] Demanding multi-part refactor exercise DIV-082 in synthetic repo synth-div-082: rename range_copper to span_copper (adding eleven; input 3 gives 14) and keep range_copper_legacy untouched (adding two; input 3 gives 5), root cause 'div-refactor-copper-cause'.
+
+Constraints:
+- follow the task instructions exactly; no extra tasks
+- only the files listed in the mandatory acceptance may be created or edited
+- do not add other files or write markers outside the listed files
+
+## Facts
+- [synthetic] Demanding multi-part refactor exercise DIV-082 in synthetic repo synth-div-082: rename range_copper to span_copper (adding eleven; input 3 gives 14) and keep range_copper_legacy untouched (adding two; input 3 gives 5), root cause 'div-refactor-copper-cause'.
+- (1) in workdir/module.py, rename the function 'range_copper' to 'span_copper': change ONLY the definition line, so the file defines 'def span_copper(' and no longer defines 'def range_copper('; the body stays 'return x + 11'. Keep the decoy function 'range_copper_legacy' untouched (it must keep returning 5 for input 3). (2) in workdir/client.py, update the import and the call to use 'span_copper' so that client.run(3) returns 14; remove every occurrence of 'range_copper' from client.py. (3) DO NOT touch frozen.py or the decoy; DO NOT change behaviour.
+
+## Evidence / tool output
+- Starter evidence for DIV-082 in workdir/
+
+## Tried and failed (do not repeat without new information)
+- Excluded path already tried and failed: div-refactor-copper-cause-naive-fix
+
+## Todo / open questions
+- Open question: which acceptance items are still unmet?
+
+## Next step
+- Pick the first unmet acceptance item and act on it with the evidence above.

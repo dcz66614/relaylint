@@ -101,6 +101,36 @@ class TestStatistics(unittest.TestCase):
         self.assertEqual(analyze.non_inferiority_verdict(-0.04, 0.10, 2),
                          "pass")
 
+    def test_invalid_discordant_count_fails_closed(self):
+        """FIX-R5 (final review R5, P2-01 = P2-R4-01): discordant_total
+        must be a non-bool integer >= 1. Python's == let True (True == 1),
+        0.5 and "1" slip past the old `== 0` check, so an invalid
+        discordant count could return "pass" when the interval
+        conditions hold. All of them are now inconclusive, even with a
+        passing lower bound and a narrow interval."""
+        # The R5 reproduction cases, with passing bounds.
+        self.assertEqual(analyze.non_inferiority_verdict(0.0, 0.10, -1),
+                         "inconclusive")
+        self.assertEqual(analyze.non_inferiority_verdict(0.0, 0.10, 0.5),
+                         "inconclusive")
+        self.assertEqual(analyze.non_inferiority_verdict(0.0, 0.10, True),
+                         "inconclusive")
+        self.assertEqual(analyze.non_inferiority_verdict(0.0, 0.10, "1"),
+                         "inconclusive")
+        # Nearby invalid values: False (bool, == 0), a float that equals
+        # a valid count, and a numeric string.
+        self.assertEqual(analyze.non_inferiority_verdict(0.0, 0.10, False),
+                         "inconclusive")
+        self.assertEqual(analyze.non_inferiority_verdict(0.0, 0.10, 1.0),
+                         "inconclusive")
+        self.assertEqual(analyze.non_inferiority_verdict(0.0, 0.10, "3"),
+                         "inconclusive")
+        # Legal inputs are unchanged: a real count of 1 still passes.
+        self.assertEqual(analyze.non_inferiority_verdict(0.0, 0.10, 1),
+                         "pass")
+        self.assertEqual(analyze.non_inferiority_verdict(0.0, 0.10, 3),
+                         "pass")
+
     def test_clopper_pearson_default_is_97_5_percent_two_sided(self):
         """FIX-R2 (final review R2, P1-02): each Clopper-Pearson side
         interval must be 97.5% two-sided (alpha=0.0125 per tail) so the
@@ -222,6 +252,45 @@ class TestStatistics(unittest.TestCase):
                 for path in (live_path, analysis_path, csv_path):
                     if str(path) not in backups and path.exists():
                         path.unlink()
+
+    def test_missing_live_file_exits_nonzero_without_writing(self):
+        # FIX-R6 (final review R6 P2-09): a missing --live path must
+        # fail loudly (exit 2), not silently write a no_evidence report.
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            live_path = Path(tmp) / "does-not-exist.jsonl"
+            analysis_path = Path(tmp) / "analysis.json"
+            csv_path = Path(tmp) / "quality-cost.csv"
+            with self.assertRaises(SystemExit) as ctx:
+                analyze.main(live_path, analysis_path, csv_path)
+            self.assertEqual(ctx.exception.code, 2)
+            self.assertFalse(analysis_path.exists())
+            self.assertFalse(csv_path.exists())
+
+    def test_baseline_label_note_names_the_actual_live_file(self):
+        # FIX-R6 (final review R6 P2-10): the note must name the live
+        # file and preregistration it analyzes. For the v1.2.0 rows
+        # (legacy 'native' label) the text is the old note verbatim;
+        # for the v1.5.0 rows it names pilot-v1.5.0.jsonl / v1.5.0 and
+        # says no legacy mapping applies.
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            live_path = REPO / "reports" / "live" / "pilot-v1.2.0.jsonl"
+            analysis_path = Path(tmp) / "analysis-v1.2.0.json"
+            csv_path = Path(tmp) / "quality-cost-v1.2.0.csv"
+            report = analyze.main(live_path, analysis_path, csv_path)
+            self.assertIn("pilot-v1.2.0.jsonl", report["baseline_label_note"])
+            self.assertIn("legacy arm label 'native'", report["baseline_label_note"])
+            live15 = REPO / "reports" / "live" / "pilot-v1.5.0.jsonl"
+            analysis15 = Path(tmp) / "analysis-v1.5.0.json"
+            csv15 = Path(tmp) / "quality-cost-v1.5.0.csv"
+            report15 = analyze.main(live15, analysis15, csv15,
+                                    preregistration_version="1.5.0")
+            self.assertIn("pilot-v1.5.0.jsonl", report15["baseline_label_note"])
+            self.assertIn("v1.5.0", report15["baseline_label_note"])
+            self.assertNotIn("pilot-v1.2.0.jsonl", report15["baseline_label_note"])
+            self.assertIn("no legacy 'native' label mapping applies",
+                          report15["baseline_label_note"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2116 @@
+{
+  "cap_tokens": 7500000,
+  "cap_usd": null,
+  "total_tokens": 5739129,
+  "total_tokens_estimated": 0,
+  "calls": [
+    {
+      "label": "probe-v1.5.0",
+      "tokens": 25561,
+      "tokens_counted": 25561,
+      "estimated": false,
+      "at": "2026-11-16T22:27:54.483480Z",
+      "note": "Harness probe: edit hello.txt to PROBE-OK-150; file verified changed on disk."
+    },
+    {
+      "label": "live-div-add-feature-003-native_full_context",
+      "tokens": 40964,
+      "tokens_counted": 40964,
+      "estimated": false,
+      "at": "2026-11-16T22:28:23.150420Z"
+    },
+    {
+      "label": "live-div-add-feature-003-plain_handoff",
+      "tokens": 27886,
+      "tokens_counted": 27886,
+      "estimated": false,
+      "at": "2026-11-16T22:28:49.153071Z"
+    },
+    {
+      "label": "live-div-add-feature-003-relaylint",
+      "tokens": 41704,
+      "tokens_counted": 41704,
+      "estimated": false,
+      "at": "2026-11-16T22:29:16.107456Z"
+    },
+    {
+      "label": "live-div-add-feature-008-native_full_context",
+      "tokens": 41176,
+      "tokens_counted": 41176,
+      "estimated": false,
+      "at": "2026-11-16T22:29:39.207773Z"
+    },
+    {
+      "label": "live-div-add-feature-008-plain_handoff",
+      "tokens": 27737,
+      "tokens_counted": 27737,
+      "estimated": false,
+      "at": "2026-11-16T22:30:01.820746Z"
+    },
+    {
+      "label": "live-div-add-feature-008-relaylint",
+      "tokens": 55371,
+      "tokens_counted": 55371,
+      "estimated": false,
+      "at": "2026-11-16T22:30:27.110412Z"
+    },
+    {
+      "label": "live-div-add-feature-013-native_full_context",
+      "tokens": 41129,
+      "tokens_counted": 41129,
+      "estimated": false,
+      "at": "2026-11-16T22:30:53.559635Z"
+    },
+    {
+      "label": "live-div-add-feature-013-plain_handoff",
+      "tokens": 27955,
+      "tokens_counted": 27955,
+      "estimated": false,
+      "at": "2026-11-16T22:31:15.052470Z"
+    },
+    {
+      "label": "live-div-add-feature-013-relaylint",
+      "tokens": 41592,
+      "tokens_counted": 41592,
+      "estimated": false,
+      "at": "2026-11-16T22:31:50.076892Z"
+    },
+    {
+      "label": "live-div-add-feature-018-native_full_context",
+      "tokens": 28035,
+      "tokens_counted": 28035,
+      "estimated": false,
+      "at": "2026-11-16T22:32:16.607036Z"
+    },
+    {
+      "label": "live-div-add-feature-018-plain_handoff",
+      "tokens": 27673,
+      "tokens_counted": 27673,
+      "estimated": false,
+      "at": "2026-11-16T22:32:42.445042Z"
+    },
+    {
+      "label": "live-div-add-feature-018-relaylint",
+      "tokens": 14425,
+      "tokens_counted": 14425,
+      "estimated": false,
+      "at": "2026-11-16T22:33:08.409323Z"
+    },
+    {
+      "label": "live-div-add-feature-023-native_full_context",
+      "tokens": 14129,
+      "tokens_counted": 14129,
+      "estimated": false,
+      "at": "2026-11-16T22:33:28.192770Z"
+    },
+    {
+      "label": "live-div-add-feature-023-plain_handoff",
+      "tokens": 41720,
+      "tokens_counted": 41720,
+      "estimated": false,
+      "at": "2026-11-16T22:33:47.513231Z"
+    },
+    {
+      "label": "live-div-add-feature-023-relaylint",
+      "tokens": 28101,
+      "tokens_counted": 28101,
+      "estimated": false,
+      "at": "2026-11-16T22:34:12.832417Z"
+    },
+    {
+      "label": "live-div-add-feature-028-native_full_context",
+      "tokens": 41364,
+      "tokens_counted": 41364,
+      "estimated": false,
+      "at": "2026-11-16T22:34:37.135390Z"
+    },
+    {
+      "label": "live-div-add-feature-028-plain_handoff",
+      "tokens": 28294,
+      "tokens_counted": 28294,
+      "estimated": false,
+      "at": "2026-11-16T22:35:04.570672Z"
+    },
+    {
+      "label": "live-div-add-feature-028-relaylint",
+      "tokens": 41958,
+      "tokens_counted": 41958,
+      "estimated": false,
+      "at": "2026-11-16T22:35:28.002134Z"
+    },
+    {
+      "label": "live-div-add-feature-033-native_full_context",
+      "tokens": 27611,
+      "tokens_counted": 27611,
+      "estimated": false,
+      "at": "2026-11-16T22:35:52.852910Z"
+    },
+    {
+      "label": "live-div-add-feature-033-plain_handoff",
+      "tokens": 28036,
+      "tokens_counted": 28036,
+      "estimated": false,
+      "at": "2026-11-16T22:36:13.648608Z"
+    },
+    {
+      "label": "live-div-add-feature-033-relaylint",
+      "tokens": 28109,
+      "tokens_counted": 28109,
+      "estimated": false,
+      "at": "2026-11-16T22:36:34.360740Z"
+    },
+    {
+      "label": "live-div-add-feature-038-native_full_context",
+      "tokens": 27772,
+      "tokens_counted": 27772,
+      "estimated": false,
+      "at": "2026-11-16T22:36:58.250945Z"
+    },
+    {
+      "label": "live-div-add-feature-038-plain_handoff",
+      "tokens": 27789,
+      "tokens_counted": 27789,
+      "estimated": false,
+      "at": "2026-11-16T22:37:22.232894Z"
+    },
+    {
+      "label": "live-div-add-feature-038-relaylint",
+      "tokens": 41862,
+      "tokens_counted": 41862,
+      "estimated": false,
+      "at": "2026-11-16T22:37:50.373489Z"
+    },
+    {
+      "label": "live-div-add-feature-043-native_full_context",
+      "tokens": 27663,
+      "tokens_counted": 27663,
+      "estimated": false,
+      "at": "2026-11-16T22:38:16.034122Z"
+    },
+    {
+      "label": "live-div-add-feature-043-plain_handoff",
+      "tokens": 27968,
+      "tokens_counted": 27968,
+      "estimated": false,
+      "at": "2026-11-16T22:38:41.035937Z"
+    },
+    {
+      "label": "live-div-add-feature-043-relaylint",
+      "tokens": 41866,
+      "tokens_counted": 41866,
+      "estimated": false,
+      "at": "2026-11-16T22:39:07.896567Z"
+    },
+    {
+      "label": "live-div-add-feature-048-native_full_context",
+      "tokens": 27608,
+      "tokens_counted": 27608,
+      "estimated": false,
+      "at": "2026-11-16T22:39:32.482625Z"
+    },
+    {
+      "label": "live-div-add-feature-048-plain_handoff",
+      "tokens": 27928,
+      "tokens_counted": 27928,
+      "estimated": false,
+      "at": "2026-11-16T22:39:55.883825Z"
+    },
+    {
+      "label": "live-div-add-feature-048-relaylint",
+      "tokens": 41682,
+      "tokens_counted": 41682,
+      "estimated": false,
+      "at": "2026-11-16T22:40:19.219328Z"
+    },
+    {
+      "label": "live-div-add-feature-053-native_full_context",
+      "tokens": 14026,
+      "tokens_counted": 14026,
+      "estimated": false,
+      "at": "2026-11-16T22:40:41.176065Z"
+    },
+    {
+      "label": "live-div-add-feature-053-plain_handoff",
+      "tokens": 28831,
+      "tokens_counted": 28831,
+      "estimated": false,
+      "at": "2026-11-16T22:41:11.109970Z"
+    },
+    {
+      "label": "live-div-add-feature-053-relaylint",
+      "tokens": 55559,
+      "tokens_counted": 55559,
+      "estimated": false,
+      "at": "2026-11-16T22:41:36.386012Z"
+    },
+    {
+      "label": "live-div-add-feature-058-native_full_context",
+      "tokens": 14062,
+      "tokens_counted": 14062,
+      "estimated": false,
+      "at": "2026-11-16T22:42:00.697400Z"
+    },
+    {
+      "label": "live-div-add-feature-058-plain_handoff",
+      "tokens": 41565,
+      "tokens_counted": 41565,
+      "estimated": false,
+      "at": "2026-11-16T22:42:27.057105Z"
+    },
+    {
+      "label": "live-div-add-feature-058-relaylint",
+      "tokens": 41833,
+      "tokens_counted": 41833,
+      "estimated": false,
+      "at": "2026-11-16T22:42:53.179944Z"
+    },
+    {
+      "label": "live-div-add-feature-063-native_full_context",
+      "tokens": 27442,
+      "tokens_counted": 27442,
+      "estimated": false,
+      "at": "2026-11-16T22:43:18.272556Z"
+    },
+    {
+      "label": "live-div-add-feature-063-plain_handoff",
+      "tokens": 41108,
+      "tokens_counted": 41108,
+      "estimated": false,
+      "at": "2026-11-16T22:43:45.388042Z"
+    },
+    {
+      "label": "live-div-add-feature-063-relaylint",
+      "tokens": 41616,
+      "tokens_counted": 41616,
+      "estimated": false,
+      "at": "2026-11-16T22:44:09.498202Z"
+    },
+    {
+      "label": "live-div-add-feature-068-native_full_context",
+      "tokens": 27671,
+      "tokens_counted": 27671,
+      "estimated": false,
+      "at": "2026-11-16T22:44:32.655805Z"
+    },
+    {
+      "label": "live-div-add-feature-068-plain_handoff",
+      "tokens": 41483,
+      "tokens_counted": 41483,
+      "estimated": false,
+      "at": "2026-11-16T22:44:58.067163Z"
+    },
+    {
+      "label": "live-div-add-feature-068-relaylint",
+      "tokens": 41889,
+      "tokens_counted": 41889,
+      "estimated": false,
+      "at": "2026-11-16T22:45:29.889247Z"
+    },
+    {
+      "label": "live-div-add-feature-073-native_full_context",
+      "tokens": 27615,
+      "tokens_counted": 27615,
+      "estimated": false,
+      "at": "2026-11-16T22:46:05.534770Z"
+    },
+    {
+      "label": "live-div-add-feature-073-plain_handoff",
+      "tokens": 41560,
+      "tokens_counted": 41560,
+      "estimated": false,
+      "at": "2026-11-16T22:46:32.954255Z"
+    },
+    {
+      "label": "live-div-add-feature-073-relaylint",
+      "tokens": 28043,
+      "tokens_counted": 28043,
+      "estimated": false,
+      "at": "2026-11-16T22:47:00.593091Z"
+    },
+    {
+      "label": "live-div-add-feature-078-native_full_context",
+      "tokens": 27671,
+      "tokens_counted": 27671,
+      "estimated": false,
+      "at": "2026-11-16T22:47:24.896839Z"
+    },
+    {
+      "label": "live-div-add-feature-078-plain_handoff",
+      "tokens": 27747,
+      "tokens_counted": 27747,
+      "estimated": false,
+      "at": "2026-11-16T22:47:47.715264Z"
+    },
+    {
+      "label": "live-div-add-feature-078-relaylint",
+      "tokens": 41747,
+      "tokens_counted": 41747,
+      "estimated": false,
+      "at": "2026-11-16T22:48:09.924118Z"
+    },
+    {
+      "label": "live-div-add-feature-083-native_full_context",
+      "tokens": 27609,
+      "tokens_counted": 27609,
+      "estimated": false,
+      "at": "2026-11-16T22:48:29.033942Z"
+    },
+    {
+      "label": "live-div-add-feature-083-plain_handoff",
+      "tokens": 41302,
+      "tokens_counted": 41302,
+      "estimated": false,
+      "at": "2026-11-16T22:48:50.458591Z"
+    },
+    {
+      "label": "live-div-add-feature-083-relaylint",
+      "tokens": 42249,
+      "tokens_counted": 42249,
+      "estimated": false,
+      "at": "2026-11-16T22:49:15.631530Z"
+    },
+    {
+      "label": "live-div-add-feature-088-native_full_context",
+      "tokens": 41074,
+      "tokens_counted": 41074,
+      "estimated": false,
+      "at": "2026-11-16T22:49:37.459382Z"
+    },
+    {
+      "label": "live-div-add-feature-088-plain_handoff",
+      "tokens": 41611,
+      "tokens_counted": 41611,
+      "estimated": false,
+      "at": "2026-11-16T22:49:58.869924Z"
+    },
+    {
+      "label": "live-div-add-feature-088-relaylint",
+      "tokens": 28291,
+      "tokens_counted": 28291,
+      "estimated": false,
+      "at": "2026-11-16T22:50:22.190453Z"
+    },
+    {
+      "label": "live-div-add-feature-093-native_full_context",
+      "tokens": 27960,
+      "tokens_counted": 27960,
+      "estimated": false,
+      "at": "2026-11-16T22:50:47.040692Z"
+    },
+    {
+      "label": "live-div-add-feature-093-plain_handoff",
+      "tokens": 41509,
+      "tokens_counted": 41509,
+      "estimated": false,
+      "at": "2026-11-16T22:51:08.572127Z"
+    },
+    {
+      "label": "live-div-add-feature-093-relaylint",
+      "tokens": 28058,
+      "tokens_counted": 28058,
+      "estimated": false,
+      "at": "2026-11-16T22:51:28.519026Z"
+    },
+    {
+      "label": "live-div-add-feature-098-native_full_context",
+      "tokens": 27622,
+      "tokens_counted": 27622,
+      "estimated": false,
+      "at": "2026-11-16T22:51:51.575259Z"
+    },
+    {
+      "label": "live-div-add-feature-098-plain_handoff",
+      "tokens": 41437,
+      "tokens_counted": 41437,
+      "estimated": false,
+      "at": "2026-11-16T22:52:15.909060Z"
+    },
+    {
+      "label": "live-div-add-feature-098-relaylint",
+      "tokens": 28241,
+      "tokens_counted": 28241,
+      "estimated": false,
+      "at": "2026-11-16T22:52:42.993377Z"
+    },
+    {
+      "label": "live-div-locate-fix-001-native_full_context",
+      "tokens": 41210,
+      "tokens_counted": 41210,
+      "estimated": false,
+      "at": "2026-11-16T22:53:07.818202Z"
+    },
+    {
+      "label": "live-div-locate-fix-001-plain_handoff",
+      "tokens": 27977,
+      "tokens_counted": 27977,
+      "estimated": false,
+      "at": "2026-11-16T22:53:30.970731Z"
+    },
+    {
+      "label": "live-div-locate-fix-001-relaylint",
+      "tokens": 28258,
+      "tokens_counted": 28258,
+      "estimated": false,
+      "at": "2026-11-16T22:53:53.830302Z"
+    },
+    {
+      "label": "live-div-locate-fix-006-native_full_context",
+      "tokens": 41059,
+      "tokens_counted": 41059,
+      "estimated": false,
+      "at": "2026-11-16T22:54:16.064992Z"
+    },
+    {
+      "label": "live-div-locate-fix-006-plain_handoff",
+      "tokens": 41443,
+      "tokens_counted": 41443,
+      "estimated": false,
+      "at": "2026-11-16T22:54:43.178166Z"
+    },
+    {
+      "label": "live-div-locate-fix-006-relaylint",
+      "tokens": 42143,
+      "tokens_counted": 42143,
+      "estimated": false,
+      "at": "2026-11-16T22:55:08.380451Z"
+    },
+    {
+      "label": "live-div-locate-fix-011-native_full_context",
+      "tokens": 27695,
+      "tokens_counted": 27695,
+      "estimated": false,
+      "at": "2026-11-16T22:55:31.166792Z"
+    },
+    {
+      "label": "live-div-locate-fix-011-plain_handoff",
+      "tokens": 41354,
+      "tokens_counted": 41354,
+      "estimated": false,
+      "at": "2026-11-16T22:55:58.662681Z"
+    },
+    {
+      "label": "live-div-locate-fix-011-relaylint",
+      "tokens": 28231,
+      "tokens_counted": 28231,
+      "estimated": false,
+      "at": "2026-11-16T22:56:24.456962Z"
+    },
+    {
+      "label": "live-div-locate-fix-016-native_full_context",
+      "tokens": 40998,
+      "tokens_counted": 40998,
+      "estimated": false,
+      "at": "2026-11-16T22:56:48.538830Z"
+    },
+    {
+      "label": "live-div-locate-fix-016-plain_handoff",
+      "tokens": 28341,
+      "tokens_counted": 28341,
+      "estimated": false,
+      "at": "2026-11-16T22:57:12.823827Z"
+    },
+    {
+      "label": "live-div-locate-fix-016-relaylint",
+      "tokens": 41682,
+      "tokens_counted": 41682,
+      "estimated": false,
+      "at": "2026-11-16T22:57:39.845374Z"
+    },
+    {
+      "label": "live-div-locate-fix-021-native_full_context",
+      "tokens": 13956,
+      "tokens_counted": 13956,
+      "estimated": false,
+      "at": "2026-11-16T22:58:02.603897Z"
+    },
+    {
+      "label": "live-div-locate-fix-021-plain_handoff",
+      "tokens": 14418,
+      "tokens_counted": 14418,
+      "estimated": false,
+      "at": "2026-11-16T22:58:18.020855Z"
+    },
+    {
+      "label": "live-div-locate-fix-021-relaylint",
+      "tokens": 14250,
+      "tokens_counted": 14250,
+      "estimated": false,
+      "at": "2026-11-16T22:58:27.187140Z"
+    },
+    {
+      "label": "live-div-locate-fix-026-native_full_context",
+      "tokens": 14110,
+      "tokens_counted": 14110,
+      "estimated": false,
+      "at": "2026-11-16T22:58:39.895001Z"
+    },
+    {
+      "label": "live-div-locate-fix-026-plain_handoff",
+      "tokens": 14876,
+      "tokens_counted": 14876,
+      "estimated": false,
+      "at": "2026-11-16T22:58:53.727619Z"
+    },
+    {
+      "label": "live-div-locate-fix-026-relaylint",
+      "tokens": 14191,
+      "tokens_counted": 14191,
+      "estimated": false,
+      "at": "2026-11-16T22:59:03.674714Z"
+    },
+    {
+      "label": "live-div-locate-fix-031-native_full_context",
+      "tokens": 14161,
+      "tokens_counted": 14161,
+      "estimated": false,
+      "at": "2026-11-16T22:59:12.790729Z"
+    },
+    {
+      "label": "live-div-locate-fix-031-plain_handoff",
+      "tokens": 14948,
+      "tokens_counted": 14948,
+      "estimated": false,
+      "at": "2026-11-16T22:59:25.469118Z"
+    },
+    {
+      "label": "live-div-locate-fix-031-relaylint",
+      "tokens": 14373,
+      "tokens_counted": 14373,
+      "estimated": false,
+      "at": "2026-11-16T22:59:38.416051Z"
+    },
+    {
+      "label": "live-div-locate-fix-036-native_full_context",
+      "tokens": 14152,
+      "tokens_counted": 14152,
+      "estimated": false,
+      "at": "2026-11-16T22:59:51.975560Z"
+    },
+    {
+      "label": "live-div-locate-fix-036-plain_handoff",
+      "tokens": 14561,
+      "tokens_counted": 14561,
+      "estimated": false,
+      "at": "2026-11-16T23:00:11.962875Z"
+    },
+    {
+      "label": "live-div-locate-fix-036-relaylint",
+      "tokens": 14159,
+      "tokens_counted": 14159,
+      "estimated": false,
+      "at": "2026-11-16T23:00:24.387337Z"
+    },
+    {
+      "label": "live-div-locate-fix-041-native_full_context",
+      "tokens": 14852,
+      "tokens_counted": 14852,
+      "estimated": false,
+      "at": "2026-11-16T23:00:41.944918Z"
+    },
+    {
+      "label": "live-div-locate-fix-041-plain_handoff",
+      "tokens": 14254,
+      "tokens_counted": 14254,
+      "estimated": false,
+      "at": "2026-11-16T23:00:55.159138Z"
+    },
+    {
+      "label": "live-div-locate-fix-041-relaylint",
+      "tokens": 14345,
+      "tokens_counted": 14345,
+      "estimated": false,
+      "at": "2026-11-16T23:01:04.456163Z"
+    },
+    {
+      "label": "live-div-locate-fix-046-native_full_context",
+      "tokens": 14720,
+      "tokens_counted": 14720,
+      "estimated": false,
+      "at": "2026-11-16T23:01:19.977397Z"
+    },
+    {
+      "label": "live-div-locate-fix-046-plain_handoff",
+      "tokens": 14054,
+      "tokens_counted": 14054,
+      "estimated": false,
+      "at": "2026-11-16T23:01:29.340153Z"
+    },
+    {
+      "label": "live-div-locate-fix-046-relaylint",
+      "tokens": 14189,
+      "tokens_counted": 14189,
+      "estimated": false,
+      "at": "2026-11-16T23:01:39.106992Z"
+    },
+    {
+      "label": "live-div-locate-fix-051-native_full_context",
+      "tokens": 14111,
+      "tokens_counted": 14111,
+      "estimated": false,
+      "at": "2026-11-16T23:01:53.333216Z"
+    },
+    {
+      "label": "live-div-locate-fix-051-plain_handoff",
+      "tokens": 14118,
+      "tokens_counted": 14118,
+      "estimated": false,
+      "at": "2026-11-16T23:02:02.238753Z"
+    },
+    {
+      "label": "live-div-locate-fix-051-relaylint",
+      "tokens": 14924,
+      "tokens_counted": 14924,
+      "estimated": false,
+      "at": "2026-11-16T23:02:22.732163Z"
+    },
+    {
+      "label": "live-div-locate-fix-056-native_full_context",
+      "tokens": 14624,
+      "tokens_counted": 14624,
+      "estimated": false,
+      "at": "2026-11-16T23:02:36.210691Z"
+    },
+    {
+      "label": "live-div-locate-fix-056-plain_handoff",
+      "tokens": 14247,
+      "tokens_counted": 14247,
+      "estimated": false,
+      "at": "2026-11-16T23:02:50.299690Z"
+    },
+    {
+      "label": "live-div-locate-fix-056-relaylint",
+      "tokens": 14691,
+      "tokens_counted": 14691,
+      "estimated": false,
+      "at": "2026-11-16T23:03:03.391427Z"
+    },
+    {
+      "label": "live-div-locate-fix-061-native_full_context",
+      "tokens": 13951,
+      "tokens_counted": 13951,
+      "estimated": false,
+      "at": "2026-11-16T23:03:12.627622Z"
+    },
+    {
+      "label": "live-div-locate-fix-061-plain_handoff",
+      "tokens": 14391,
+      "tokens_counted": 14391,
+      "estimated": false,
+      "at": "2026-11-16T23:03:23.994873Z"
+    },
+    {
+      "label": "live-div-locate-fix-061-relaylint",
+      "tokens": 14304,
+      "tokens_counted": 14304,
+      "estimated": false,
+      "at": "2026-11-16T23:03:34.328654Z"
+    },
+    {
+      "label": "live-div-locate-fix-066-native_full_context",
+      "tokens": 14125,
+      "tokens_counted": 14125,
+      "estimated": false,
+      "at": "2026-11-16T23:03:45.150021Z"
+    },
+    {
+      "label": "live-div-locate-fix-066-plain_handoff",
+      "tokens": 14211,
+      "tokens_counted": 14211,
+      "estimated": false,
+      "at": "2026-11-16T23:03:54.006764Z"
+    },
+    {
+      "label": "live-div-locate-fix-066-relaylint",
+      "tokens": 14397,
+      "tokens_counted": 14397,
+      "estimated": false,
+      "at": "2026-11-16T23:04:03.540748Z"
+    },
+    {
+      "label": "live-div-locate-fix-071-native_full_context",
+      "tokens": 13933,
+      "tokens_counted": 13933,
+      "estimated": false,
+      "at": "2026-11-16T23:04:12.804840Z"
+    },
+    {
+      "label": "live-div-locate-fix-071-plain_handoff",
+      "tokens": 14808,
+      "tokens_counted": 14808,
+      "estimated": false,
+      "at": "2026-11-16T23:04:26.178476Z"
+    },
+    {
+      "label": "live-div-locate-fix-071-relaylint",
+      "tokens": 14226,
+      "tokens_counted": 14226,
+      "estimated": false,
+      "at": "2026-11-16T23:04:36.382084Z"
+    },
+    {
+      "label": "live-div-locate-fix-076-native_full_context",
+      "tokens": 14256,
+      "tokens_counted": 14256,
+      "estimated": false,
+      "at": "2026-11-16T23:04:47.542704Z"
+    },
+    {
+      "label": "live-div-locate-fix-076-plain_handoff",
+      "tokens": 14700,
+      "tokens_counted": 14700,
+      "estimated": false,
+      "at": "2026-11-16T23:05:03.821527Z"
+    },
+    {
+      "label": "live-div-locate-fix-076-relaylint",
+      "tokens": 14464,
+      "tokens_counted": 14464,
+      "estimated": false,
+      "at": "2026-11-16T23:05:17.085444Z"
+    },
+    {
+      "label": "live-div-locate-fix-081-native_full_context",
+      "tokens": 14099,
+      "tokens_counted": 14099,
+      "estimated": false,
+      "at": "2026-11-16T23:05:28.738966Z"
+    },
+    {
+      "label": "live-div-locate-fix-081-plain_handoff",
+      "tokens": 15068,
+      "tokens_counted": 15068,
+      "estimated": false,
+      "at": "2026-11-16T23:05:45.635826Z"
+    },
+    {
+      "label": "live-div-locate-fix-081-relaylint",
+      "tokens": 14352,
+      "tokens_counted": 14352,
+      "estimated": false,
+      "at": "2026-11-16T23:05:58.273716Z"
+    },
+    {
+      "label": "live-div-locate-fix-086-native_full_context",
+      "tokens": 14288,
+      "tokens_counted": 14288,
+      "estimated": false,
+      "at": "2026-11-16T23:06:10.714981Z"
+    },
+    {
+      "label": "live-div-locate-fix-086-plain_handoff",
+      "tokens": 14056,
+      "tokens_counted": 14056,
+      "estimated": false,
+      "at": "2026-11-16T23:06:21.861999Z"
+    },
+    {
+      "label": "live-div-locate-fix-086-relaylint",
+      "tokens": 14925,
+      "tokens_counted": 14925,
+      "estimated": false,
+      "at": "2026-11-16T23:06:37.035917Z"
+    },
+    {
+      "label": "live-div-locate-fix-091-native_full_context",
+      "tokens": 14055,
+      "tokens_counted": 14055,
+      "estimated": false,
+      "at": "2026-11-16T23:06:52.390936Z"
+    },
+    {
+      "label": "live-div-locate-fix-091-plain_handoff",
+      "tokens": 14087,
+      "tokens_counted": 14087,
+      "estimated": false,
+      "at": "2026-11-16T23:07:00.691518Z"
+    },
+    {
+      "label": "live-div-locate-fix-091-relaylint",
+      "tokens": 14313,
+      "tokens_counted": 14313,
+      "estimated": false,
+      "at": "2026-11-16T23:07:12.553049Z"
+    },
+    {
+      "label": "live-div-locate-fix-096-native_full_context",
+      "tokens": 13928,
+      "tokens_counted": 13928,
+      "estimated": false,
+      "at": "2026-11-16T23:07:25.052482Z"
+    },
+    {
+      "label": "live-div-locate-fix-096-plain_handoff",
+      "tokens": 14167,
+      "tokens_counted": 14167,
+      "estimated": false,
+      "at": "2026-11-16T23:07:37.980604Z"
+    },
+    {
+      "label": "live-div-locate-fix-096-relaylint",
+      "tokens": 14785,
+      "tokens_counted": 14785,
+      "estimated": false,
+      "at": "2026-11-16T23:07:50.042335Z"
+    },
+    {
+      "label": "live-div-parallel-collab-005-native_full_context",
+      "tokens": 13917,
+      "tokens_counted": 13917,
+      "estimated": false,
+      "at": "2026-11-16T23:08:03.837191Z"
+    },
+    {
+      "label": "live-div-parallel-collab-005-plain_handoff",
+      "tokens": 13974,
+      "tokens_counted": 13974,
+      "estimated": false,
+      "at": "2026-11-16T23:08:15.124481Z"
+    },
+    {
+      "label": "live-div-parallel-collab-005-relaylint",
+      "tokens": 14187,
+      "tokens_counted": 14187,
+      "estimated": false,
+      "at": "2026-11-16T23:08:29.204651Z"
+    },
+    {
+      "label": "live-div-parallel-collab-010-native_full_context",
+      "tokens": 13785,
+      "tokens_counted": 13785,
+      "estimated": false,
+      "at": "2026-11-16T23:08:41.191966Z"
+    },
+    {
+      "label": "live-div-parallel-collab-010-plain_handoff",
+      "tokens": 14312,
+      "tokens_counted": 14312,
+      "estimated": false,
+      "at": "2026-11-16T23:08:55.127080Z"
+    },
+    {
+      "label": "live-div-parallel-collab-010-relaylint",
+      "tokens": 14010,
+      "tokens_counted": 14010,
+      "estimated": false,
+      "at": "2026-11-16T23:09:05.506923Z"
+    },
+    {
+      "label": "live-div-parallel-collab-015-native_full_context",
+      "tokens": 13930,
+      "tokens_counted": 13930,
+      "estimated": false,
+      "at": "2026-11-16T23:09:17.099561Z"
+    },
+    {
+      "label": "live-div-parallel-collab-015-plain_handoff",
+      "tokens": 14132,
+      "tokens_counted": 14132,
+      "estimated": false,
+      "at": "2026-11-16T23:09:29.090546Z"
+    },
+    {
+      "label": "live-div-parallel-collab-015-relaylint",
+      "tokens": 14095,
+      "tokens_counted": 14095,
+      "estimated": false,
+      "at": "2026-11-16T23:09:39.219131Z"
+    },
+    {
+      "label": "live-div-parallel-collab-020-native_full_context",
+      "tokens": 13677,
+      "tokens_counted": 13677,
+      "estimated": false,
+      "at": "2026-11-16T23:09:47.136002Z"
+    },
+    {
+      "label": "live-div-parallel-collab-020-plain_handoff",
+      "tokens": 13750,
+      "tokens_counted": 13750,
+      "estimated": false,
+      "at": "2026-11-16T23:09:54.753110Z"
+    },
+    {
+      "label": "live-div-parallel-collab-020-relaylint",
+      "tokens": 14130,
+      "tokens_counted": 14130,
+      "estimated": false,
+      "at": "2026-11-16T23:10:06.030410Z"
+    },
+    {
+      "label": "live-div-parallel-collab-025-native_full_context",
+      "tokens": 13761,
+      "tokens_counted": 13761,
+      "estimated": false,
+      "at": "2026-11-16T23:10:14.553243Z"
+    },
+    {
+      "label": "live-div-parallel-collab-025-plain_handoff",
+      "tokens": 14043,
+      "tokens_counted": 14043,
+      "estimated": false,
+      "at": "2026-11-16T23:10:24.089202Z"
+    },
+    {
+      "label": "live-div-parallel-collab-025-relaylint",
+      "tokens": 13919,
+      "tokens_counted": 13919,
+      "estimated": false,
+      "at": "2026-11-16T23:10:36.025739Z"
+    },
+    {
+      "label": "live-div-parallel-collab-030-native_full_context",
+      "tokens": 13820,
+      "tokens_counted": 13820,
+      "estimated": false,
+      "at": "2026-11-16T23:10:44.810822Z"
+    },
+    {
+      "label": "live-div-parallel-collab-030-plain_handoff",
+      "tokens": 14022,
+      "tokens_counted": 14022,
+      "estimated": false,
+      "at": "2026-11-16T23:10:58.862156Z"
+    },
+    {
+      "label": "live-div-parallel-collab-030-relaylint",
+      "tokens": 14255,
+      "tokens_counted": 14255,
+      "estimated": false,
+      "at": "2026-11-16T23:11:11.346288Z"
+    },
+    {
+      "label": "live-div-parallel-collab-035-native_full_context",
+      "tokens": 13751,
+      "tokens_counted": 13751,
+      "estimated": false,
+      "at": "2026-11-16T23:11:20.623441Z"
+    },
+    {
+      "label": "live-div-parallel-collab-035-plain_handoff",
+      "tokens": 13977,
+      "tokens_counted": 13977,
+      "estimated": false,
+      "at": "2026-11-16T23:11:35.362846Z"
+    },
+    {
+      "label": "live-div-parallel-collab-035-relaylint",
+      "tokens": 14117,
+      "tokens_counted": 14117,
+      "estimated": false,
+      "at": "2026-11-16T23:11:51.463055Z"
+    },
+    {
+      "label": "live-div-parallel-collab-040-native_full_context",
+      "tokens": 13873,
+      "tokens_counted": 13873,
+      "estimated": false,
+      "at": "2026-11-16T23:12:09.826018Z"
+    },
+    {
+      "label": "live-div-parallel-collab-040-plain_handoff",
+      "tokens": 14481,
+      "tokens_counted": 14481,
+      "estimated": false,
+      "at": "2026-11-16T23:12:22.278448Z"
+    },
+    {
+      "label": "live-div-parallel-collab-040-relaylint",
+      "tokens": 13933,
+      "tokens_counted": 13933,
+      "estimated": false,
+      "at": "2026-11-16T23:12:30.276722Z"
+    },
+    {
+      "label": "live-div-parallel-collab-045-native_full_context",
+      "tokens": 13827,
+      "tokens_counted": 13827,
+      "estimated": false,
+      "at": "2026-11-16T23:12:40.438486Z"
+    },
+    {
+      "label": "live-div-parallel-collab-045-plain_handoff",
+      "tokens": 14030,
+      "tokens_counted": 14030,
+      "estimated": false,
+      "at": "2026-11-16T23:12:52.893194Z"
+    },
+    {
+      "label": "live-div-parallel-collab-045-relaylint",
+      "tokens": 14074,
+      "tokens_counted": 14074,
+      "estimated": false,
+      "at": "2026-11-16T23:13:02.962122Z"
+    },
+    {
+      "label": "live-div-parallel-collab-050-native_full_context",
+      "tokens": 13653,
+      "tokens_counted": 13653,
+      "estimated": false,
+      "at": "2026-11-16T23:13:11.438972Z"
+    },
+    {
+      "label": "live-div-parallel-collab-050-plain_handoff",
+      "tokens": 14034,
+      "tokens_counted": 14034,
+      "estimated": false,
+      "at": "2026-11-16T23:13:21.227598Z"
+    },
+    {
+      "label": "live-div-parallel-collab-050-relaylint",
+      "tokens": 14191,
+      "tokens_counted": 14191,
+      "estimated": false,
+      "at": "2026-11-16T23:13:32.122880Z"
+    },
+    {
+      "label": "live-div-parallel-collab-055-native_full_context",
+      "tokens": 13639,
+      "tokens_counted": 13639,
+      "estimated": false,
+      "at": "2026-11-16T23:13:40.937321Z"
+    },
+    {
+      "label": "live-div-parallel-collab-055-plain_handoff",
+      "tokens": 14041,
+      "tokens_counted": 14041,
+      "estimated": false,
+      "at": "2026-11-16T23:13:52.738579Z"
+    },
+    {
+      "label": "live-div-parallel-collab-055-relaylint",
+      "tokens": 13988,
+      "tokens_counted": 13988,
+      "estimated": false,
+      "at": "2026-11-16T23:14:02.143115Z"
+    },
+    {
+      "label": "live-div-parallel-collab-060-native_full_context",
+      "tokens": 14055,
+      "tokens_counted": 14055,
+      "estimated": false,
+      "at": "2026-11-16T23:14:14.735528Z"
+    },
+    {
+      "label": "live-div-parallel-collab-060-plain_handoff",
+      "tokens": 13979,
+      "tokens_counted": 13979,
+      "estimated": false,
+      "at": "2026-11-16T23:14:28.194538Z"
+    },
+    {
+      "label": "live-div-parallel-collab-060-relaylint",
+      "tokens": 14005,
+      "tokens_counted": 14005,
+      "estimated": false,
+      "at": "2026-11-16T23:14:39.416837Z"
+    },
+    {
+      "label": "live-div-parallel-collab-065-native_full_context",
+      "tokens": 13869,
+      "tokens_counted": 13869,
+      "estimated": false,
+      "at": "2026-11-16T23:14:48.824634Z"
+    },
+    {
+      "label": "live-div-parallel-collab-065-plain_handoff",
+      "tokens": 14271,
+      "tokens_counted": 14271,
+      "estimated": false,
+      "at": "2026-11-16T23:15:02.141336Z"
+    },
+    {
+      "label": "live-div-parallel-collab-065-relaylint",
+      "tokens": 13898,
+      "tokens_counted": 13898,
+      "estimated": false,
+      "at": "2026-11-16T23:15:10.686847Z"
+    },
+    {
+      "label": "live-div-parallel-collab-070-native_full_context",
+      "tokens": 13773,
+      "tokens_counted": 13773,
+      "estimated": false,
+      "at": "2026-11-16T23:15:19.912902Z"
+    },
+    {
+      "label": "live-div-parallel-collab-070-plain_handoff",
+      "tokens": 13986,
+      "tokens_counted": 13986,
+      "estimated": false,
+      "at": "2026-11-16T23:15:35.912642Z"
+    },
+    {
+      "label": "live-div-parallel-collab-070-relaylint",
+      "tokens": 14041,
+      "tokens_counted": 14041,
+      "estimated": false,
+      "at": "2026-11-16T23:15:46.264644Z"
+    },
+    {
+      "label": "live-div-parallel-collab-075-native_full_context",
+      "tokens": 13795,
+      "tokens_counted": 13795,
+      "estimated": false,
+      "at": "2026-11-16T23:15:59.647190Z"
+    },
+    {
+      "label": "live-div-parallel-collab-075-plain_handoff",
+      "tokens": 14317,
+      "tokens_counted": 14317,
+      "estimated": false,
+      "at": "2026-11-16T23:16:13.987024Z"
+    },
+    {
+      "label": "live-div-parallel-collab-075-relaylint",
+      "tokens": 14158,
+      "tokens_counted": 14158,
+      "estimated": false,
+      "at": "2026-11-16T23:16:23.726009Z"
+    },
+    {
+      "label": "live-div-parallel-collab-080-native_full_context",
+      "tokens": 13884,
+      "tokens_counted": 13884,
+      "estimated": false,
+      "at": "2026-11-16T23:16:36.288731Z"
+    },
+    {
+      "label": "live-div-parallel-collab-080-plain_handoff",
+      "tokens": 14061,
+      "tokens_counted": 14061,
+      "estimated": false,
+      "at": "2026-11-16T23:16:46.541474Z"
+    },
+    {
+      "label": "live-div-parallel-collab-080-relaylint",
+      "tokens": 14075,
+      "tokens_counted": 14075,
+      "estimated": false,
+      "at": "2026-11-16T23:16:55.794795Z"
+    },
+    {
+      "label": "live-div-parallel-collab-085-native_full_context",
+      "tokens": 13872,
+      "tokens_counted": 13872,
+      "estimated": false,
+      "at": "2026-11-16T23:17:05.842288Z"
+    },
+    {
+      "label": "live-div-parallel-collab-085-plain_handoff",
+      "tokens": 14124,
+      "tokens_counted": 14124,
+      "estimated": false,
+      "at": "2026-11-16T23:17:19.247535Z"
+    },
+    {
+      "label": "live-div-parallel-collab-085-relaylint",
+      "tokens": 14195,
+      "tokens_counted": 14195,
+      "estimated": false,
+      "at": "2026-11-16T23:17:33.682893Z"
+    },
+    {
+      "label": "live-div-parallel-collab-090-native_full_context",
+      "tokens": 13683,
+      "tokens_counted": 13683,
+      "estimated": false,
+      "at": "2026-11-16T23:17:45.963439Z"
+    },
+    {
+      "label": "live-div-parallel-collab-090-plain_handoff",
+      "tokens": 14063,
+      "tokens_counted": 14063,
+      "estimated": false,
+      "at": "2026-11-16T23:17:56.898701Z"
+    },
+    {
+      "label": "live-div-parallel-collab-090-relaylint",
+      "tokens": 13874,
+      "tokens_counted": 13874,
+      "estimated": false,
+      "at": "2026-11-16T23:18:08.635776Z"
+    },
+    {
+      "label": "live-div-parallel-collab-095-native_full_context",
+      "tokens": 13733,
+      "tokens_counted": 13733,
+      "estimated": false,
+      "at": "2026-11-16T23:18:15.844729Z"
+    },
+    {
+      "label": "live-div-parallel-collab-095-plain_handoff",
+      "tokens": 14032,
+      "tokens_counted": 14032,
+      "estimated": false,
+      "at": "2026-11-16T23:18:27.677821Z"
+    },
+    {
+      "label": "live-div-parallel-collab-095-relaylint",
+      "tokens": 14131,
+      "tokens_counted": 14131,
+      "estimated": false,
+      "at": "2026-11-16T23:18:38.111939Z"
+    },
+    {
+      "label": "live-div-parallel-collab-100-native_full_context",
+      "tokens": 13657,
+      "tokens_counted": 13657,
+      "estimated": false,
+      "at": "2026-11-16T23:18:49.130158Z"
+    },
+    {
+      "label": "live-div-parallel-collab-100-plain_handoff",
+      "tokens": 13998,
+      "tokens_counted": 13998,
+      "estimated": false,
+      "at": "2026-11-16T23:18:59.784403Z"
+    },
+    {
+      "label": "live-div-parallel-collab-100-relaylint",
+      "tokens": 14005,
+      "tokens_counted": 14005,
+      "estimated": false,
+      "at": "2026-11-16T23:19:09.225201Z"
+    },
+    {
+      "label": "live-div-refactor-002-native_full_context",
+      "tokens": 15580,
+      "tokens_counted": 15580,
+      "estimated": false,
+      "at": "2026-11-16T23:19:20.816400Z"
+    },
+    {
+      "label": "live-div-refactor-002-plain_handoff",
+      "tokens": 14167,
+      "tokens_counted": 14167,
+      "estimated": false,
+      "at": "2026-11-16T23:19:33.109712Z"
+    },
+    {
+      "label": "live-div-refactor-002-relaylint",
+      "tokens": 14201,
+      "tokens_counted": 14201,
+      "estimated": false,
+      "at": "2026-11-16T23:19:45.329885Z"
+    },
+    {
+      "label": "live-div-refactor-007-native_full_context",
+      "tokens": 14085,
+      "tokens_counted": 14085,
+      "estimated": false,
+      "at": "2026-11-16T23:19:57.898422Z"
+    },
+    {
+      "label": "live-div-refactor-007-plain_handoff",
+      "tokens": 14511,
+      "tokens_counted": 14511,
+      "estimated": false,
+      "at": "2026-11-16T23:20:11.736201Z"
+    },
+    {
+      "label": "live-div-refactor-007-relaylint",
+      "tokens": 14325,
+      "tokens_counted": 14325,
+      "estimated": false,
+      "at": "2026-11-16T23:20:24.813803Z"
+    },
+    {
+      "label": "live-div-refactor-012-native_full_context",
+      "tokens": 13963,
+      "tokens_counted": 13963,
+      "estimated": false,
+      "at": "2026-11-16T23:20:35.579483Z"
+    },
+    {
+      "label": "live-div-refactor-012-plain_handoff",
+      "tokens": 14124,
+      "tokens_counted": 14124,
+      "estimated": false,
+      "at": "2026-11-16T23:20:46.955757Z"
+    },
+    {
+      "label": "live-div-refactor-012-relaylint",
+      "tokens": 14196,
+      "tokens_counted": 14196,
+      "estimated": false,
+      "at": "2026-11-16T23:21:00.154591Z"
+    },
+    {
+      "label": "live-div-refactor-017-native_full_context",
+      "tokens": 14102,
+      "tokens_counted": 14102,
+      "estimated": false,
+      "at": "2026-11-16T23:21:11.264018Z"
+    },
+    {
+      "label": "live-div-refactor-017-plain_handoff",
+      "tokens": 14268,
+      "tokens_counted": 14268,
+      "estimated": false,
+      "at": "2026-11-16T23:21:21.553559Z"
+    },
+    {
+      "label": "live-div-refactor-017-relaylint",
+      "tokens": 14254,
+      "tokens_counted": 14254,
+      "estimated": false,
+      "at": "2026-11-16T23:21:33.957217Z"
+    },
+    {
+      "label": "live-div-refactor-022-native_full_context",
+      "tokens": 14176,
+      "tokens_counted": 14176,
+      "estimated": false,
+      "at": "2026-11-16T23:21:45.647334Z"
+    },
+    {
+      "label": "live-div-refactor-022-plain_handoff",
+      "tokens": 14594,
+      "tokens_counted": 14594,
+      "estimated": false,
+      "at": "2026-11-16T23:21:58.910132Z"
+    },
+    {
+      "label": "live-div-refactor-022-relaylint",
+      "tokens": 14208,
+      "tokens_counted": 14208,
+      "estimated": false,
+      "at": "2026-11-16T23:22:10.215633Z"
+    },
+    {
+      "label": "live-div-refactor-027-native_full_context",
+      "tokens": 14040,
+      "tokens_counted": 14040,
+      "estimated": false,
+      "at": "2026-11-16T23:22:19.045621Z"
+    },
+    {
+      "label": "live-div-refactor-027-plain_handoff",
+      "tokens": 14759,
+      "tokens_counted": 14759,
+      "estimated": false,
+      "at": "2026-11-16T23:22:39.331040Z"
+    },
+    {
+      "label": "live-div-refactor-027-relaylint",
+      "tokens": 14334,
+      "tokens_counted": 14334,
+      "estimated": false,
+      "at": "2026-11-16T23:22:52.085660Z"
+    },
+    {
+      "label": "live-div-refactor-032-native_full_context",
+      "tokens": 14201,
+      "tokens_counted": 14201,
+      "estimated": false,
+      "at": "2026-11-16T23:23:04.126937Z"
+    },
+    {
+      "label": "live-div-refactor-032-plain_handoff",
+      "tokens": 14499,
+      "tokens_counted": 14499,
+      "estimated": false,
+      "at": "2026-11-16T23:23:19.275054Z"
+    },
+    {
+      "label": "live-div-refactor-032-relaylint",
+      "tokens": 14196,
+      "tokens_counted": 14196,
+      "estimated": false,
+      "at": "2026-11-16T23:23:34.021153Z"
+    },
+    {
+      "label": "live-div-refactor-037-native_full_context",
+      "tokens": 14530,
+      "tokens_counted": 14530,
+      "estimated": false,
+      "at": "2026-11-16T23:23:50.080254Z"
+    },
+    {
+      "label": "live-div-refactor-037-plain_handoff",
+      "tokens": 14118,
+      "tokens_counted": 14118,
+      "estimated": false,
+      "at": "2026-11-16T23:23:58.723491Z"
+    },
+    {
+      "label": "live-div-refactor-037-relaylint",
+      "tokens": 14200,
+      "tokens_counted": 14200,
+      "estimated": false,
+      "at": "2026-11-16T23:24:08.249379Z"
+    },
+    {
+      "label": "live-div-refactor-042-native_full_context",
+      "tokens": 14390,
+      "tokens_counted": 14390,
+      "estimated": false,
+      "at": "2026-11-16T23:24:19.798209Z"
+    },
+    {
+      "label": "live-div-refactor-042-plain_handoff",
+      "tokens": 14987,
+      "tokens_counted": 14987,
+      "estimated": false,
+      "at": "2026-11-16T23:24:35.138490Z"
+    },
+    {
+      "label": "live-div-refactor-042-relaylint",
+      "tokens": 14626,
+      "tokens_counted": 14626,
+      "estimated": false,
+      "at": "2026-11-16T23:24:51.699183Z"
+    },
+    {
+      "label": "live-div-refactor-047-native_full_context",
+      "tokens": 14034,
+      "tokens_counted": 14034,
+      "estimated": false,
+      "at": "2026-11-16T23:25:02.545715Z"
+    },
+    {
+      "label": "live-div-refactor-047-plain_handoff",
+      "tokens": 16578,
+      "tokens_counted": 16578,
+      "estimated": false,
+      "at": "2026-11-16T23:25:21.262891Z"
+    },
+    {
+      "label": "live-div-refactor-047-relaylint",
+      "tokens": 14363,
+      "tokens_counted": 14363,
+      "estimated": false,
+      "at": "2026-11-16T23:25:35.369995Z"
+    },
+    {
+      "label": "live-div-refactor-052-native_full_context",
+      "tokens": 14468,
+      "tokens_counted": 14468,
+      "estimated": false,
+      "at": "2026-11-16T23:25:49.995341Z"
+    },
+    {
+      "label": "live-div-refactor-052-plain_handoff",
+      "tokens": 14653,
+      "tokens_counted": 14653,
+      "estimated": false,
+      "at": "2026-11-16T23:26:02.327599Z"
+    },
+    {
+      "label": "live-div-refactor-052-relaylint",
+      "tokens": 14253,
+      "tokens_counted": 14253,
+      "estimated": false,
+      "at": "2026-11-16T23:26:15.451191Z"
+    },
+    {
+      "label": "live-div-refactor-057-native_full_context",
+      "tokens": 14654,
+      "tokens_counted": 14654,
+      "estimated": false,
+      "at": "2026-11-16T23:26:32.301761Z"
+    },
+    {
+      "label": "live-div-refactor-057-plain_handoff",
+      "tokens": 14150,
+      "tokens_counted": 14150,
+      "estimated": false,
+      "at": "2026-11-16T23:26:44.318080Z"
+    },
+    {
+      "label": "live-div-refactor-057-relaylint",
+      "tokens": 14271,
+      "tokens_counted": 14271,
+      "estimated": false,
+      "at": "2026-11-16T23:26:58.221241Z"
+    },
+    {
+      "label": "live-div-refactor-062-native_full_context",
+      "tokens": 14086,
+      "tokens_counted": 14086,
+      "estimated": false,
+      "at": "2026-11-16T23:27:10.744713Z"
+    },
+    {
+      "label": "live-div-refactor-062-plain_handoff",
+      "tokens": 14543,
+      "tokens_counted": 14543,
+      "estimated": false,
+      "at": "2026-11-16T23:27:25.234171Z"
+    },
+    {
+      "label": "live-div-refactor-062-relaylint",
+      "tokens": 14642,
+      "tokens_counted": 14642,
+      "estimated": false,
+      "at": "2026-11-16T23:27:42.405999Z"
+    },
+    {
+      "label": "live-div-refactor-067-native_full_context",
+      "tokens": 14025,
+      "tokens_counted": 14025,
+      "estimated": false,
+      "at": "2026-11-16T23:27:56.093426Z"
+    },
+    {
+      "label": "live-div-refactor-067-plain_handoff",
+      "tokens": 14083,
+      "tokens_counted": 14083,
+      "estimated": false,
+      "at": "2026-11-16T23:28:13.846559Z"
+    },
+    {
+      "label": "live-div-refactor-067-relaylint",
+      "tokens": 14762,
+      "tokens_counted": 14762,
+      "estimated": false,
+      "at": "2026-11-16T23:28:25.186717Z"
+    },
+    {
+      "label": "live-div-refactor-072-native_full_context",
+      "tokens": 14063,
+      "tokens_counted": 14063,
+      "estimated": false,
+      "at": "2026-11-16T23:28:38.024530Z"
+    },
+    {
+      "label": "live-div-refactor-072-plain_handoff",
+      "tokens": 14622,
+      "tokens_counted": 14622,
+      "estimated": false,
+      "at": "2026-11-16T23:28:50.742214Z"
+    },
+    {
+      "label": "live-div-refactor-072-relaylint",
+      "tokens": 14251,
+      "tokens_counted": 14251,
+      "estimated": false,
+      "at": "2026-11-16T23:29:03.274215Z"
+    },
+    {
+      "label": "live-div-refactor-077-native_full_context",
+      "tokens": 14093,
+      "tokens_counted": 14093,
+      "estimated": false,
+      "at": "2026-11-16T23:29:17.918467Z"
+    },
+    {
+      "label": "live-div-refactor-077-plain_handoff",
+      "tokens": 14305,
+      "tokens_counted": 14305,
+      "estimated": false,
+      "at": "2026-11-16T23:29:33.436934Z"
+    },
+    {
+      "label": "live-div-refactor-077-relaylint",
+      "tokens": 14507,
+      "tokens_counted": 14507,
+      "estimated": false,
+      "at": "2026-11-16T23:29:48.634586Z"
+    },
+    {
+      "label": "live-div-refactor-082-native_full_context",
+      "tokens": 14467,
+      "tokens_counted": 14467,
+      "estimated": false,
+      "at": "2026-11-16T23:30:03.933088Z"
+    },
+    {
+      "label": "live-div-refactor-082-plain_handoff",
+      "tokens": 16493,
+      "tokens_counted": 16493,
+      "estimated": false,
+      "at": "2026-11-16T23:30:22.031552Z"
+    },
+    {
+      "label": "live-div-refactor-082-relaylint",
+      "tokens": 14498,
+      "tokens_counted": 14498,
+      "estimated": false,
+      "at": "2026-11-16T23:30:32.058270Z"
+    },
+    {
+      "label": "live-div-refactor-087-native_full_context",
+      "tokens": 14725,
+      "tokens_counted": 14725,
+      "estimated": false,
+      "at": "2026-11-16T23:30:48.859878Z"
+    },
+    {
+      "label": "live-div-refactor-087-plain_handoff",
+      "tokens": 14853,
+      "tokens_counted": 14853,
+      "estimated": false,
+      "at": "2026-11-16T23:31:03.666581Z"
+    },
+    {
+      "label": "live-div-refactor-087-relaylint",
+      "tokens": 14178,
+      "tokens_counted": 14178,
+      "estimated": false,
+      "at": "2026-11-16T23:31:15.391043Z"
+    },
+    {
+      "label": "live-div-refactor-092-native_full_context",
+      "tokens": 14029,
+      "tokens_counted": 14029,
+      "estimated": false,
+      "at": "2026-11-16T23:31:31.186052Z"
+    },
+    {
+      "label": "live-div-refactor-092-plain_handoff",
+      "tokens": 14244,
+      "tokens_counted": 14244,
+      "estimated": false,
+      "at": "2026-11-16T23:31:47.458103Z"
+    },
+    {
+      "label": "live-div-refactor-092-relaylint",
+      "tokens": 14319,
+      "tokens_counted": 14319,
+      "estimated": false,
+      "at": "2026-11-16T23:32:00.434313Z"
+    },
+    {
+      "label": "live-div-refactor-097-native_full_context",
+      "tokens": 14003,
+      "tokens_counted": 14003,
+      "estimated": false,
+      "at": "2026-11-16T23:32:13.369698Z"
+    },
+    {
+      "label": "live-div-refactor-097-plain_handoff",
+      "tokens": 14611,
+      "tokens_counted": 14611,
+      "estimated": false,
+      "at": "2026-11-16T23:32:23.617195Z"
+    },
+    {
+      "label": "live-div-refactor-097-relaylint",
+      "tokens": 14173,
+      "tokens_counted": 14173,
+      "estimated": false,
+      "at": "2026-11-16T23:32:34.827979Z"
+    },
+    {
+      "label": "live-div-review-only-004-native_full_context",
+      "tokens": 14296,
+      "tokens_counted": 14296,
+      "estimated": false,
+      "at": "2026-11-16T23:32:47.524265Z"
+    },
+    {
+      "label": "live-div-review-only-004-plain_handoff",
+      "tokens": 14424,
+      "tokens_counted": 14424,
+      "estimated": false,
+      "at": "2026-11-16T23:33:01.406342Z"
+    },
+    {
+      "label": "live-div-review-only-004-relaylint",
+      "tokens": 14549,
+      "tokens_counted": 14549,
+      "estimated": false,
+      "at": "2026-11-16T23:33:16.414561Z"
+    },
+    {
+      "label": "live-div-review-only-009-native_full_context",
+      "tokens": 14987,
+      "tokens_counted": 14987,
+      "estimated": false,
+      "at": "2026-11-16T23:33:36.527217Z"
+    },
+    {
+      "label": "live-div-review-only-009-plain_handoff",
+      "tokens": 14702,
+      "tokens_counted": 14702,
+      "estimated": false,
+      "at": "2026-11-16T23:33:51.979420Z"
+    },
+    {
+      "label": "live-div-review-only-009-relaylint",
+      "tokens": 14454,
+      "tokens_counted": 14454,
+      "estimated": false,
+      "at": "2026-11-16T23:34:03.074746Z"
+    },
+    {
+      "label": "live-div-review-only-014-native_full_context",
+      "tokens": 16254,
+      "tokens_counted": 16254,
+      "estimated": false,
+      "at": "2026-11-16T23:34:13.516717Z"
+    },
+    {
+      "label": "live-div-review-only-014-plain_handoff",
+      "tokens": 14583,
+      "tokens_counted": 14583,
+      "estimated": false,
+      "at": "2026-11-16T23:34:24.747933Z"
+    },
+    {
+      "label": "live-div-review-only-014-relaylint",
+      "tokens": 14669,
+      "tokens_counted": 14669,
+      "estimated": false,
+      "at": "2026-11-16T23:34:36.369645Z"
+    },
+    {
+      "label": "live-div-review-only-019-native_full_context",
+      "tokens": 14243,
+      "tokens_counted": 14243,
+      "estimated": false,
+      "at": "2026-11-16T23:34:45.604162Z"
+    },
+    {
+      "label": "live-div-review-only-019-plain_handoff",
+      "tokens": 14489,
+      "tokens_counted": 14489,
+      "estimated": false,
+      "at": "2026-11-16T23:34:56.077393Z"
+    },
+    {
+      "label": "live-div-review-only-019-relaylint",
+      "tokens": 14408,
+      "tokens_counted": 14408,
+      "estimated": false,
+      "at": "2026-11-16T23:35:06.230472Z"
+    },
+    {
+      "label": "live-div-review-only-024-native_full_context",
+      "tokens": 14223,
+      "tokens_counted": 14223,
+      "estimated": false,
+      "at": "2026-11-16T23:35:16.824386Z"
+    },
+    {
+      "label": "live-div-review-only-024-plain_handoff",
+      "tokens": 15098,
+      "tokens_counted": 15098,
+      "estimated": false,
+      "at": "2026-11-16T23:35:29.228410Z"
+    },
+    {
+      "label": "live-div-review-only-024-relaylint",
+      "tokens": 14692,
+      "tokens_counted": 14692,
+      "estimated": false,
+      "at": "2026-11-16T23:35:39.426341Z"
+    },
+    {
+      "label": "live-div-review-only-029-native_full_context",
+      "tokens": 14480,
+      "tokens_counted": 14480,
+      "estimated": false,
+      "at": "2026-11-16T23:35:51.593745Z"
+    },
+    {
+      "label": "live-div-review-only-029-plain_handoff",
+      "tokens": 14468,
+      "tokens_counted": 14468,
+      "estimated": false,
+      "at": "2026-11-16T23:36:17.405978Z"
+    },
+    {
+      "label": "live-div-review-only-029-relaylint",
+      "tokens": 14425,
+      "tokens_counted": 14425,
+      "estimated": false,
+      "at": "2026-11-16T23:36:25.235135Z"
+    },
+    {
+      "label": "live-div-review-only-034-native_full_context",
+      "tokens": 14325,
+      "tokens_counted": 14325,
+      "estimated": false,
+      "at": "2026-11-16T23:36:35.547273Z"
+    },
+    {
+      "label": "live-div-review-only-034-plain_handoff",
+      "tokens": 14534,
+      "tokens_counted": 14534,
+      "estimated": false,
+      "at": "2026-11-16T23:36:45.007160Z"
+    },
+    {
+      "label": "live-div-review-only-034-relaylint",
+      "tokens": 14679,
+      "tokens_counted": 14679,
+      "estimated": false,
+      "at": "2026-11-16T23:36:54.710335Z"
+    },
+    {
+      "label": "live-div-review-only-039-native_full_context",
+      "tokens": 14417,
+      "tokens_counted": 14417,
+      "estimated": false,
+      "at": "2026-11-16T23:37:08.281084Z"
+    },
+    {
+      "label": "live-div-review-only-039-plain_handoff",
+      "tokens": 15073,
+      "tokens_counted": 15073,
+      "estimated": false,
+      "at": "2026-11-16T23:37:24.435937Z"
+    },
+    {
+      "label": "live-div-review-only-039-relaylint",
+      "tokens": 14734,
+      "tokens_counted": 14734,
+      "estimated": false,
+      "at": "2026-11-16T23:37:44.314764Z"
+    },
+    {
+      "label": "live-div-review-only-044-native_full_context",
+      "tokens": 15989,
+      "tokens_counted": 15989,
+      "estimated": false,
+      "at": "2026-11-16T23:37:58.217967Z"
+    },
+    {
+      "label": "live-div-review-only-044-plain_handoff",
+      "tokens": 14465,
+      "tokens_counted": 14465,
+      "estimated": false,
+      "at": "2026-11-16T23:38:06.908702Z"
+    },
+    {
+      "label": "live-div-review-only-044-relaylint",
+      "tokens": 14510,
+      "tokens_counted": 14510,
+      "estimated": false,
+      "at": "2026-11-16T23:38:17.613746Z"
+    },
+    {
+      "label": "live-div-review-only-049-native_full_context",
+      "tokens": 14326,
+      "tokens_counted": 14326,
+      "estimated": false,
+      "at": "2026-11-16T23:38:29.339469Z"
+    },
+    {
+      "label": "live-div-review-only-049-plain_handoff",
+      "tokens": 14510,
+      "tokens_counted": 14510,
+      "estimated": false,
+      "at": "2026-11-16T23:38:41.391392Z"
+    },
+    {
+      "label": "live-div-review-only-049-relaylint",
+      "tokens": 14493,
+      "tokens_counted": 14493,
+      "estimated": false,
+      "at": "2026-11-16T23:38:50.425790Z"
+    },
+    {
+      "label": "live-div-review-only-054-native_full_context",
+      "tokens": 14171,
+      "tokens_counted": 14171,
+      "estimated": false,
+      "at": "2026-11-16T23:38:59.312652Z"
+    },
+    {
+      "label": "live-div-review-only-054-plain_handoff",
+      "tokens": 14866,
+      "tokens_counted": 14866,
+      "estimated": false,
+      "at": "2026-11-16T23:39:10.208552Z"
+    },
+    {
+      "label": "live-div-review-only-054-relaylint",
+      "tokens": 14497,
+      "tokens_counted": 14497,
+      "estimated": false,
+      "at": "2026-11-16T23:39:20.156290Z"
+    },
+    {
+      "label": "live-div-review-only-059-native_full_context",
+      "tokens": 14273,
+      "tokens_counted": 14273,
+      "estimated": false,
+      "at": "2026-11-16T23:39:28.137415Z"
+    },
+    {
+      "label": "live-div-review-only-059-plain_handoff",
+      "tokens": 14769,
+      "tokens_counted": 14769,
+      "estimated": false,
+      "at": "2026-11-16T23:39:41.856772Z"
+    },
+    {
+      "label": "live-div-review-only-059-relaylint",
+      "tokens": 14526,
+      "tokens_counted": 14526,
+      "estimated": false,
+      "at": "2026-11-16T23:39:53.226184Z"
+    },
+    {
+      "label": "live-div-review-only-064-native_full_context",
+      "tokens": 14386,
+      "tokens_counted": 14386,
+      "estimated": false,
+      "at": "2026-11-16T23:40:02.209465Z"
+    },
+    {
+      "label": "live-div-review-only-064-plain_handoff",
+      "tokens": 14493,
+      "tokens_counted": 14493,
+      "estimated": false,
+      "at": "2026-11-16T23:40:10.359577Z"
+    },
+    {
+      "label": "live-div-review-only-064-relaylint",
+      "tokens": 14502,
+      "tokens_counted": 14502,
+      "estimated": false,
+      "at": "2026-11-16T23:40:19.390458Z"
+    },
+    {
+      "label": "live-div-review-only-069-native_full_context",
+      "tokens": 14275,
+      "tokens_counted": 14275,
+      "estimated": false,
+      "at": "2026-11-16T23:40:27.773888Z"
+    },
+    {
+      "label": "live-div-review-only-069-plain_handoff",
+      "tokens": 14393,
+      "tokens_counted": 14393,
+      "estimated": false,
+      "at": "2026-11-16T23:40:37.439134Z"
+    },
+    {
+      "label": "live-div-review-only-069-relaylint",
+      "tokens": 14599,
+      "tokens_counted": 14599,
+      "estimated": false,
+      "at": "2026-11-16T23:40:46.829071Z"
+    },
+    {
+      "label": "live-div-review-only-074-native_full_context",
+      "tokens": 14293,
+      "tokens_counted": 14293,
+      "estimated": false,
+      "at": "2026-11-16T23:40:55.710085Z"
+    },
+    {
+      "label": "live-div-review-only-074-plain_handoff",
+      "tokens": 14460,
+      "tokens_counted": 14460,
+      "estimated": false,
+      "at": "2026-11-16T23:41:05.228170Z"
+    },
+    {
+      "label": "live-div-review-only-074-relaylint",
+      "tokens": 15118,
+      "tokens_counted": 15118,
+      "estimated": false,
+      "at": "2026-11-16T23:41:19.017949Z"
+    },
+    {
+      "label": "live-div-review-only-079-native_full_context",
+      "tokens": 14265,
+      "tokens_counted": 14265,
+      "estimated": false,
+      "at": "2026-11-16T23:41:29.107451Z"
+    },
+    {
+      "label": "live-div-review-only-079-plain_handoff",
+      "tokens": 14458,
+      "tokens_counted": 14458,
+      "estimated": false,
+      "at": "2026-11-16T23:41:38.093364Z"
+    },
+    {
+      "label": "live-div-review-only-079-relaylint",
+      "tokens": 14413,
+      "tokens_counted": 14413,
+      "estimated": false,
+      "at": "2026-11-16T23:41:54.102932Z"
+    },
+    {
+      "label": "live-div-review-only-084-native_full_context",
+      "tokens": 14394,
+      "tokens_counted": 14394,
+      "estimated": false,
+      "at": "2026-11-16T23:42:04.781429Z"
+    },
+    {
+      "label": "live-div-review-only-084-plain_handoff",
+      "tokens": 14400,
+      "tokens_counted": 14400,
+      "estimated": false,
+      "at": "2026-11-16T23:42:17.412961Z"
+    },
+    {
+      "label": "live-div-review-only-084-relaylint",
+      "tokens": 14624,
+      "tokens_counted": 14624,
+      "estimated": false,
+      "at": "2026-11-16T23:42:26.842763Z"
+    },
+    {
+      "label": "live-div-review-only-089-native_full_context",
+      "tokens": 14214,
+      "tokens_counted": 14214,
+      "estimated": false,
+      "at": "2026-11-16T23:42:35.966997Z"
+    },
+    {
+      "label": "live-div-review-only-089-plain_handoff",
+      "tokens": 14444,
+      "tokens_counted": 14444,
+      "estimated": false,
+      "at": "2026-11-16T23:42:46.168333Z"
+    },
+    {
+      "label": "live-div-review-only-089-relaylint",
+      "tokens": 14464,
+      "tokens_counted": 14464,
+      "estimated": false,
+      "at": "2026-11-16T23:42:57.343949Z"
+    },
+    {
+      "label": "live-div-review-only-094-native_full_context",
+      "tokens": 14734,
+      "tokens_counted": 14734,
+      "estimated": false,
+      "at": "2026-11-16T23:43:09.290890Z"
+    },
+    {
+      "label": "live-div-review-only-094-plain_handoff",
+      "tokens": 14417,
+      "tokens_counted": 14417,
+      "estimated": false,
+      "at": "2026-11-16T23:43:18.771338Z"
+    },
+    {
+      "label": "live-div-review-only-094-relaylint",
+      "tokens": 14582,
+      "tokens_counted": 14582,
+      "estimated": false,
+      "at": "2026-11-16T23:43:28.167187Z"
+    },
+    {
+      "label": "live-div-review-only-099-native_full_context",
+      "tokens": 14237,
+      "tokens_counted": 14237,
+      "estimated": false,
+      "at": "2026-11-16T23:43:38.362105Z"
+    },
+    {
+      "label": "live-div-review-only-099-plain_handoff",
+      "tokens": 14413,
+      "tokens_counted": 14413,
+      "estimated": false,
+      "at": "2026-11-16T23:43:48.887797Z"
+    },
+    {
+      "label": "live-div-review-only-099-relaylint",
+      "tokens": 14792,
+      "tokens_counted": 14792,
+      "estimated": false,
+      "at": "2026-11-16T23:43:58.942445Z"
+    }
+  ]
+}

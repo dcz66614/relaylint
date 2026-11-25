@@ -78,7 +78,7 @@ class TestEvalOracles(unittest.TestCase):
         blinding = json.loads((REPO / "evals" / "validators" / "blinding.json").read_text(encoding="utf-8"))["map"]
         registry = json.loads((REPO / "evals" / "registry.json").read_text(encoding="utf-8"))
         self.assertEqual(set(blinding), {t["task_id"] for t in registry["tasks"]})
-        self.assertEqual(len(set(blinding.values())), 108)
+        self.assertEqual(len(set(blinding.values())), 308)
 
 
 if __name__ == "__main__":

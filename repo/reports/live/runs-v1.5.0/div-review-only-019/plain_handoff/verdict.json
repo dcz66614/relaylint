@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-div-review-only-019-plain_handoff",
+  "task_id": "div-review-only-019",
+  "verdict": "fail",
+  "checks": [
+    {
+      "name": "file:review.md",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": false,
+      "detail": "AssertionError: finding 1 must explain the swapped subtraction operands"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "fe9d94d0bfbd837e7f4c72e09388128c9850ff856a6046fd9c36f40abe27e995"
+}

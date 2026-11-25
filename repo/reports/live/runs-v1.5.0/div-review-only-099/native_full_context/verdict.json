@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-div-review-only-099-native_full_context",
+  "task_id": "div-review-only-099",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:review.md",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "069fe767f97bd13986008b4cc83caefe57ea9ea557f9205b06f5b2bd11677f76"
+}

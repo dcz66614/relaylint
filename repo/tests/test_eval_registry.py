@@ -27,11 +27,17 @@ class TestEvalRegistry(unittest.TestCase):
         self.prereg = json.loads((EVALS / "preregistration.json").read_text(encoding="utf-8"))
 
     def test_counts_and_families(self):
-        self.assertEqual(self.registry["counts"], {"development": 24, "pilot": 12, "heldout": 60, "research": 12, "total": 108})
-        self.assertEqual(len(self.registry["tasks"]), 108)
+        self.assertEqual(self.registry["counts"], {"development": 24, "pilot": 12, "heldout": 60, "research": 12, "hard": 100, "div": 100, "total": 308})
+        self.assertEqual(len(self.registry["tasks"]), 308)
         heldout = [t for t in self.registry["tasks"] if t["family"] == "heldout"]
         from collections import Counter
         self.assertEqual(Counter(t["stratum"] for t in heldout), {s: 12 for s in
+                         ["locate-fix", "refactor", "add-feature", "review-only", "parallel-collab"]})
+        hard = [t for t in self.registry["tasks"] if t["family"] == "hard"]
+        self.assertEqual(Counter(t["stratum"] for t in hard), {s: 20 for s in
+                         ["locate-fix", "refactor", "add-feature", "review-only", "parallel-collab"]})
+        div = [t for t in self.registry["tasks"] if t["family"] == "div"]
+        self.assertEqual(Counter(t["stratum"] for t in div), {s: 20 for s in
                          ["locate-fix", "refactor", "add-feature", "review-only", "parallel-collab"]})
 
     def test_hashes_match_files_and_tasks_valid(self):
@@ -56,7 +62,7 @@ class TestEvalRegistry(unittest.TestCase):
             goals[digest] = entry["task_id"]
         # distinct synthetic repos per task (no shared repo across families)
         repos = [t["repo"] for t in self.registry["tasks"]]
-        self.assertEqual(len(set(repos)), 108)
+        self.assertEqual(len(set(repos)), 308)
 
     def test_preregistration_frozen_fields(self):
         self.assertEqual(self.prereg["non_inferiority"]["delta"], 0.05)
@@ -81,12 +87,35 @@ class TestEvalRegistry(unittest.TestCase):
         # (real host native compaction never ran), native_full_context is
         # a secondary comparison. Delta, tasks, validators, models,
         # budgets and raw live rows are unchanged; no data re-collected.
-        self.assertEqual(self.prereg["preregistration_version"], "1.2.2")
+        # v1.3.0 (R3 confirmatory heldout run, Sam authorised 2026-11-16
+        # ~00:26 GMT): heldout tasks revised to revision 2 with the
+        # identical ACCEPTANCE_TEXT method as the v1.2.0 pilot fix, BEFORE
+        # any heldout arm result was observed (hidden tests and
+        # acceptance.json unchanged; pilot/development/research
+        # byte-identical to v1.2.0). Token cap raised to 5,000,000 for
+        # the 180-run heldout run; no dollar budget was set and no price
+        # exists for gpt-6-luna, so live_budget_usd is null (cost
+        # unknown, never 0). Statistical procedure, delta, validators,
+        # models and raw v1.2.0 pilot rows are unchanged.
+        # v1.4.0 (R4 confirmatory hard run, option C: harder task pool —
+        # Sam delegated the next-step choice to Muse 2026-11-16 ~11:22
+        # GMT and Muse chose C; Sam confirmed ~11:25 GMT that the C
+        # round uses gpt-6-luna and the budget is Muse's call, not too
+        # much): NEW "hard" family, 100 tasks (5 strata x 20), revision
+        # 2 from birth, BEFORE any hard arm result is observed
+        # (multi-file edits, behavioural hidden tests, decoys; same
+        # harness structure and validator). Token cap raised to
+        # 7,500,000 for the 300-run hard run; no dollar budget was set
+        # and no price exists for gpt-6-luna, so live_budget_usd is
+        # null (cost unknown, never 0). Statistical procedure (v1.2.2
+        # verbatim), delta, validators, models and raw v1.2.0/v1.3.0
+        # rows are unchanged.
+        self.assertEqual(self.prereg["preregistration_version"], "1.5.0")
         self.assertEqual(self.prereg["non_inferiority"]["governing_interval"], "conservative")
         self.assertEqual(self.prereg["non_inferiority"]["max_conservative_width"], 0.20)
-        self.assertEqual(self.prereg["budgets"]["live_budget_usd"], 10)
-        self.assertEqual(self.prereg["budgets"]["live_token_cap"], 1000000)
-        self.assertEqual(self.prereg["registry_version"], "1.2.0")
+        self.assertIsNone(self.prereg["budgets"]["live_budget_usd"])
+        self.assertEqual(self.prereg["budgets"]["live_token_cap"], 7500000)
+        self.assertEqual(self.prereg["registry_version"], "1.5.0")
         self.assertEqual(self.prereg["frozen_live_selection"]["model"], "gpt-6-luna")
         self.assertEqual(self.prereg["frozen_live_selection"]["host"], "codex")
 

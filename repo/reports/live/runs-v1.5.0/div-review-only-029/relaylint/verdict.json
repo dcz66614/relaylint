@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-div-review-only-029-relaylint",
+  "task_id": "div-review-only-029",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:review.md",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "5558809f91e0bd6e208f4da5d6461da5ea84d52a52638808e349f925581849e9"
+}

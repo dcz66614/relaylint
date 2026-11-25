@@ -58,7 +58,9 @@ def _starter_text(tdir: Path) -> str:
 class TestPilotAcceptanceDerivable(unittest.TestCase):
     def test_registry_is_v1_2_0_and_pilot_revised(self):
         registry = json.loads((EVALS / "registry.json").read_text(encoding="utf-8"))
-        self.assertEqual(registry["registry_version"], "1.2.0")
+        # Registry moved to 1.5.0 (FIX-R5: new div family added); pilot tasks
+        # themselves are byte-identical to v1.2.0/v1.3.0/v1.4.0, still revision 2.
+        self.assertEqual(registry["registry_version"], "1.5.0")
         for entry in _pilot_tasks():
             task = json.loads((EVALS / "tasks" / "pilot" / entry["task_id"] / "task.json").read_text(encoding="utf-8"))
             self.assertEqual(task["revision"], 2, entry["task_id"])

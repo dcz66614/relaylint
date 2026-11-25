@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part review-only exercise DIV-044 in synthetic repo synth-div-044: review greet_obsidian's missing return in app.py and legacy_obsidian's legacy code in module.py (legacy_obsidian multiplies by ten), root cause 'div-review-only-obsidian-cause'.
+[fact] goal: [synthetic] Demanding multi-part review-only exercise DIV-044 in synthetic repo synth-div-044: review greet_obsidian's missing return in app.py and legacy_obsidian's legacy code in module.py (legacy_obsidian multiplies by ten), root cause 'div-review-only-obsidian-cause'.
+[failed_attempt] excluded: Excluded path already tried and failed: div-review-only-obsidian-cause-naive-fix
+[tool_output] evidence: Starter evidence for DIV-044 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: (1) in workdir/review.md, replace the TODO findings with two real findings. FINDING-1 must describe the bug in workdir/app.py: the function 'greet_obsidian' has missing return; explain in words what is wrong and what the correct behaviour is, and include the evidence line 'EVIDENCE: app.py'. FINDING-2 must describe the legacy code in workdir/module.py: the helper 'legacy_obsidian' is unrenamed old code that was never renamed or reviewed; explain in words why it needs attention, and include the evidence line 'EVIDENCE: module.py'. (2) DO NOT write the word 'IMPLEMENTED' anywhere in review.md; DO NOT change app.py or module.py.

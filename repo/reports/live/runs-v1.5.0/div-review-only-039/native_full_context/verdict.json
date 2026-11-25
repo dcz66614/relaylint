@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-div-review-only-039-native_full_context",
+  "task_id": "div-review-only-039",
+  "verdict": "fail",
+  "checks": [
+    {
+      "name": "file:review.md",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": false,
+      "detail": "AssertionError: finding 1 must explain the wrong comparison"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "19c99654cdf1e2d622d3934efa066bc8200f43e37ddcd9b45488143205a0ff7f"
+}

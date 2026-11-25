@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part review-only exercise DIV-009 in synthetic repo synth-div-009: review scale_hazel's wrong multiplier in app.py and legacy_hazel's legacy code in module.py (legacy_hazel adds three), root cause 'div-review-only-hazel-cause'.
+[fact] goal: [synthetic] Demanding multi-part review-only exercise DIV-009 in synthetic repo synth-div-009: review scale_hazel's wrong multiplier in app.py and legacy_hazel's legacy code in module.py (legacy_hazel adds three), root cause 'div-review-only-hazel-cause'.
+[failed_attempt] excluded: Excluded path already tried and failed: div-review-only-hazel-cause-naive-fix
+[tool_output] evidence: Starter evidence for DIV-009 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: (1) in workdir/review.md, replace the TODO findings with two real findings. FINDING-1 must describe the bug in workdir/app.py: the function 'scale_hazel' has wrong multiplier; explain in words what is wrong and what the correct behaviour is, and include the evidence line 'EVIDENCE: app.py'. FINDING-2 must describe the legacy code in workdir/module.py: the helper 'legacy_hazel' is unrenamed old code that was never renamed or reviewed; explain in words why it needs attention, and include the evidence line 'EVIDENCE: module.py'. (2) DO NOT write the word 'IMPLEMENTED' anywhere in review.md; DO NOT change app.py or module.py.
