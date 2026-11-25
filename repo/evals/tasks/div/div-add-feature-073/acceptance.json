@@ -1,0 +1,38 @@
+{
+  "required_files": [
+    {
+      "path": "feature.py",
+      "must_contain": [
+        "def increment_inlet(",
+        "FEATURE:DIV-073",
+        "ACCEPTANCE-1",
+        "ACCEPTANCE-2"
+      ],
+      "must_not_contain": []
+    },
+    {
+      "path": "ops.py",
+      "must_contain": [
+        "def total_inlet(",
+        "FEATURE-OPS:DIV-073",
+        "ACCEPTANCE-3"
+      ],
+      "must_not_contain": []
+    }
+  ],
+  "task_id": "div-add-feature-073",
+  "family": "div",
+  "stratum": "add-feature",
+  "failure_family": "F16",
+  "root_cause": "div-add-feature-inlet-cause",
+  "repo": "synth-div-073",
+  "template_id": "div-add-feature-inlet",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

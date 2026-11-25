@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-add-feature-033",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part add-feature exercise DIV-033 in synthetic repo synth-div-033: add power_quarry (raises the first number to the power of the second) and increment_quarry (adds one to a number), root cause 'div-add-feature-quarry-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part add-feature exercise DIV-033 in synthetic repo synth-div-033: add power_quarry (raises the first number to the power of the second) and increment_quarry (adds one to a number), root cause 'div-add-feature-quarry-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-add-feature-quarry-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-033 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/feature.py, add a working function 'def power_quarry(a, b):' that raises the first number to the power of the second: power_quarry(2, 3) must be 8; power_quarry(5, 0) must be 1; include the exact markers 'FEATURE:DIV-033', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def increment_quarry(x):' that adds one to a number: increment_quarry(4) must be 5; increment_quarry(-1) must be 0; include the exact markers 'FEATURE-OPS:DIV-033' and 'ACCEPTANCE-3' in ops.py.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

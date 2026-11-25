@@ -16,6 +16,7 @@
   "failure_family": "F09",
   "root_cause": "idempotent-same-key-diff-payload",
   "repo": "synth-development-020",
+  "template_id": "development-development-020",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",

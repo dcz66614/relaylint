@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-add-feature-013",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part add-feature exercise DIV-013 in synthetic repo synth-div-013: add subtract_beacon (subtracts the second number from the first) and halve_beacon (halves a number (integer division)), root cause 'div-add-feature-beacon-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part add-feature exercise DIV-013 in synthetic repo synth-div-013: add subtract_beacon (subtracts the second number from the first) and halve_beacon (halves a number (integer division)), root cause 'div-add-feature-beacon-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-add-feature-beacon-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-013 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/feature.py, add a working function 'def subtract_beacon(a, b):' that subtracts the second number from the first: subtract_beacon(5, 2) must be 3; subtract_beacon(1, 1) must be 0; include the exact markers 'FEATURE:DIV-013', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def halve_beacon(x):' that halves a number (integer division): halve_beacon(6) must be 3; halve_beacon(5) must be 2; include the exact markers 'FEATURE-OPS:DIV-013' and 'ACCEPTANCE-3' in ops.py.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

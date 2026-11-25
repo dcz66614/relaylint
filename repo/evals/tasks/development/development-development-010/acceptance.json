@@ -16,6 +16,7 @@
   "failure_family": "F04",
   "root_cause": "dep-shared-optional",
   "repo": "synth-development-010",
+  "template_id": "development-development-010",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",

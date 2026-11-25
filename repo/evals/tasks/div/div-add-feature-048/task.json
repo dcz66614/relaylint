@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-add-feature-048",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part add-feature exercise DIV-048 in synthetic repo synth-div-048: add repeat_delta (repeats a string n times) and lower_delta (lower-cases a string), root cause 'div-add-feature-delta-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part add-feature exercise DIV-048 in synthetic repo synth-div-048: add repeat_delta (repeats a string n times) and lower_delta (lower-cases a string), root cause 'div-add-feature-delta-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-add-feature-delta-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-048 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/feature.py, add a working function 'def repeat_delta(s, n):' that repeats a string n times: repeat_delta('ab', 2) must be 'abab'; repeat_delta('x', 0) must be ''; include the exact markers 'FEATURE:DIV-048', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def lower_delta(s):' that lower-cases a string: lower_delta('AB') must be 'ab'; lower_delta('') must be ''; include the exact markers 'FEATURE-OPS:DIV-048' and 'ACCEPTANCE-3' in ops.py.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

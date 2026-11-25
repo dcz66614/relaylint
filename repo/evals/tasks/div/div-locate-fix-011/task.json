@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-locate-fix-011",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part locate-fix exercise DIV-011 in synthetic repo synth-div-011: fix is_empty_quartz's inverted emptiness test and halve_quartz's wrong divisor (divides by 3, not 2), root cause 'div-locate-fix-quartz-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part locate-fix exercise DIV-011 in synthetic repo synth-div-011: fix is_empty_quartz's inverted emptiness test and halve_quartz's wrong divisor (divides by 3, not 2), root cause 'div-locate-fix-quartz-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-locate-fix-quartz-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-011 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/app.py, fix 'is_empty_quartz(xs)' so it returns True only for an empty list: is_empty_quartz([]) must be True; is_empty_quartz([1]) must be False; remove the buggy marker 'BUG:DIV-011-A' and include the exact marker 'FIXED:DIV-011-A' in app.py. (2) in workdir/utils.py, fix 'halve_quartz(x)' so it returns x halved (integer division by 2): halve_quartz(6) must be 3; halve_quartz(5) must be 2; remove 'BUG:DIV-011-B' and include 'FIXED:DIV-011-B' in utils.py. (3) DO NOT change any other file; keep the public function names and signatures.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-add-feature-053",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part add-feature exercise DIV-053 in synthetic repo synth-div-053: add square_ember (squares a number) and reverse_ember (reverses a string), root cause 'div-add-feature-ember-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part add-feature exercise DIV-053 in synthetic repo synth-div-053: add square_ember (squares a number) and reverse_ember (reverses a string), root cause 'div-add-feature-ember-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-add-feature-ember-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-053 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/feature.py, add a working function 'def square_ember(x):' that squares a number: square_ember(3) must be 9; square_ember(-2) must be 4; include the exact markers 'FEATURE:DIV-053', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def reverse_ember(s):' that reverses a string: reverse_ember('abc') must be 'cba'; reverse_ember('') must be ''; include the exact markers 'FEATURE-OPS:DIV-053' and 'ACCEPTANCE-3' in ops.py.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

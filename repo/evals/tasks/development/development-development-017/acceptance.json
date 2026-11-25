@@ -16,6 +16,7 @@
   "failure_family": "F08",
   "root_cause": "tamper-context-rehash",
   "repo": "synth-development-017",
+  "template_id": "development-development-017",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",

@@ -16,6 +16,7 @@
   "failure_family": "F02",
   "root_cause": "identity-wrong-task-pack",
   "repo": "synth-development-004",
+  "template_id": "development-development-004",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",

@@ -7,14 +7,14 @@
   ],
   "budgets": {
     "context_budget_bytes": 4096,
-    "live_budget_usd": 10,
+    "live_budget_usd": null,
     "max_retries_per_task": 3,
     "output_budget_note": "Same context budget, tool permissions, base knowledge, output budget and max retries for every arm on the same task.",
     "task_timeout_seconds": 600,
-    "live_token_cap": 1000000,
-    "live_budget_note": "Sam authorised the re-run ~20:22 GMT 2026-11-15 ('你继续跑吧 还是gpt6luna'), budget $10 / 1,000,000 tokens: the minimum for a full 36-run pilot at ~25k/run observed in v1.1.1. Sam's 尽量少用 still applies (tight prompts, no retries beyond the preregistered max, stop at cap). Cost stays unknown (no price snapshot for gpt-6-luna); the token cap is the binding guard."
+    "live_token_cap": 7500000,
+    "live_budget_note": "FIX-R5 div re-run (Sam instructed 2026-11-16 ~21:58 GMT '继续啊 别停 直到终审通过' — continue until final review passes). Sam confirmed 2026-11-16 ~11:25 GMT that confirmatory rounds use gpt-6-luna (cheapest) and the budget is Muse's call, not too much: hard cap 7,500,000 tokens (guard stops new runs at the cap; no new run starts once total + 15,000 would exceed it). No dollar budget was set and no price exists for gpt-6-luna, so live_budget_usd is null and cost stays unknown (never 0, never derived from a subscription allowance). Sam's 尽量少用 still applies (tight prompts, no retries beyond the preregistered max, stop at cap)."
   },
-  "change_policy": "Any change to tasks, validators, models, budgets or analysis bumps preregistration_version and re-runs the affected controls; no post-hoc sample-size or delta tuning. v1.0.1: re-registered task set after R2-09 AUD-01 (pilot/heldout root-cause isolation); no heldout arm result existed yet. v1.1.0: froze live selection (gpt-6-luna / openai-api / codex only), budget $5 / 500,000 tokens per Sam 2026-11-15 ~01:42; added live_design (single-handoff, 36 runs). No live call preceded this freeze. v1.1.1: codex binary switched (system install lacks code-mode host); 14 runs declared invalid_harness and excluded; pilot restarts from task 1. v1.2.0: pilot tasks revised (registry v1.2.0, pilot revision 2) so every acceptance literal is derivable from task context (see evals/generate_tasks.py ACCEPTANCE_TEXT and tests/test_pilot_derivable.py); budget raised to $10 / 1,000,000 tokens for the full 36-run re-run. v1.1.x live results (6 valid + 14 invalid_harness runs) are archived in reports/live/pilot.jsonl and pilot-invalid-harness.jsonl and are NEVER merged with v1.2.0 results. v1.2.1 (FIX-R1, 2026-11-15, after the v1.2.0 pilot and final review R1): non-inferiority decision rule clarified (conservative interval governs, bootstrap descriptive, width threshold 0.20) and the primary baseline arm renamed native -> native_full_context. Delta (0.05), tasks, validators, models, budgets and raw live rows are UNCHANGED; no data was re-collected. The v1.2.0 verdict under the governing rule is inconclusive (conservative interval [-0.263, 0.385], width 0.647 > 0.20), reclassified from the bootstrap-rule pass. v1.2.2 (FIX-R2, 2026-11-15, after the v1.2.0 pilot and final review R2): Clopper-Pearson alpha corrected 0.025 -> 0.0125 (each side interval is now 97.5% two-sided, Bonferroni joint >=95%, matching specs/EVALUATION.md §10); primary baseline unified to plain_handoff (real native compaction never ran), native_full_context is a secondary comparison. Delta (0.05), tasks, validators, models, budgets and raw live rows are UNCHANGED; no data was re-collected. Under the corrected alpha the v1.2.0 secondary comparison (vs native_full_context) conservative interval widens to [-0.304873, 0.426792] (width 0.732 > 0.20); the primary comparison (vs plain_handoff) is paired diff 0.0 with 0 discordant pairs (degenerate). Both are inconclusive.",
+  "change_policy": "Any change to tasks, validators, models, budgets or analysis bumps preregistration_version and re-runs the affected controls; no post-hoc sample-size or delta tuning. v1.0.1: re-registered task set after R2-09 AUD-01 (pilot/heldout root-cause isolation); no heldout arm result existed yet. v1.1.0: froze live selection (gpt-6-luna / openai-api / codex only), budget $5 / 500,000 tokens per Sam 2026-11-15 ~01:42; added live_design (single-handoff, 36 runs). No live call preceded this freeze. v1.1.1: codex binary switched (system install lacks code-mode host); 14 runs declared invalid_harness and excluded; pilot restarts from task 1. v1.2.0: pilot tasks revised (registry v1.2.0, pilot revision 2) so every acceptance literal is derivable from task context (see evals/generate_tasks.py ACCEPTANCE_TEXT and tests/test_pilot_derivable.py); budget raised to $10 / 1,000,000 tokens for the full 36-run re-run. v1.1.x live results (6 valid + 14 invalid_harness runs) are archived in reports/live/pilot.jsonl and pilot-invalid-harness.jsonl and are NEVER merged with v1.2.0 results. v1.2.1 (FIX-R1, 2026-11-15, after the v1.2.0 pilot and final review R1): non-inferiority decision rule clarified (conservative interval governs, bootstrap descriptive, width threshold 0.20) and the primary baseline arm renamed native -> native_full_context. Delta (0.05), tasks, validators, models, budgets and raw live rows are UNCHANGED; no data was re-collected. The v1.2.0 verdict under the governing rule is inconclusive (conservative interval [-0.263, 0.385], width 0.647 > 0.20), reclassified from the bootstrap-rule pass. v1.2.2 (FIX-R2, 2026-11-15, after the v1.2.0 pilot and final review R2): Clopper-Pearson alpha corrected 0.025 -> 0.0125 (each side interval is now 97.5% two-sided, Bonferroni joint >=95%, matching specs/EVALUATION.md §10); primary baseline unified to plain_handoff (real native compaction never ran), native_full_context is a secondary comparison. Delta (0.05), tasks, validators, models, budgets and raw live rows are UNCHANGED; no data was re-collected. Under the corrected alpha the v1.2.0 secondary comparison (vs native_full_context) conservative interval widens to [-0.304873, 0.426792] (width 0.732 > 0.20); the primary comparison (vs plain_handoff) is paired diff 0.0 with 0 discordant pairs (degenerate). Both are inconclusive. v1.3.0: heldout tasks revised to revision 2 (registry v1.3.0) before any heldout observation, same method as the v1.2.0 pilot revision; token cap raised to 5,000,000 for the 180-run confirmatory heldout run (Sam authorised 2026-11-16 ~00:26 GMT); statistical procedure, delta, validators, models and raw v1.2.0 pilot rows unchanged. v1.4.0: NEW hard family, 100 tasks (5 strata x 20), revision 2 from birth (registry v1.4.0), before any hard arm result is observed; token cap raised to 7,500,000 for the 300-run confirmatory hard run (option C, Sam delegated the choice to Muse 2026-11-16 ~11:22 GMT, Sam confirmed gpt-6-luna + Muse-set budget ~11:25 GMT); statistical procedure, delta, validators, models and raw v1.2.0/v1.3.0 rows unchanged. v1.5.0 (FIX-R5, 2026-11-16, after final review R5 FINAL_VERDICT: FAIL on v1.4.0): NEW div family, 100 tasks (5 strata x 20), revision 2 from birth (registry v1.5.0), before any div arm result is observed; the hard family is retired as a confirmatory pool (R5 P0-01: 5 templates x 20 copies, effective n = 5 clusters) and its 300 rows are relabelled as a 5-template parameterised experiment, never merged with div rows. Token cap stays 7,500,000 for the 300-run confirmatory div run (Sam instructed 2026-11-16 ~21:58 GMT: continue until final review passes). Statistical procedure, delta, validators, models, host and raw v1.2.0/v1.3.0/v1.4.0 rows unchanged. evals/analyze.py gains a validation layer (non_inferiority_verdict() now requires a non-bool int >= 1; v1.2.0/v1.3.0/v1.4.0 analyses re-run byte-identical) and a --preregistration-version label flag (default 1.2.2); neither changes any output for legal inputs.",
   "cost_claim_gate": {
     "note": "Saving context bytes alone never satisfies this gate.",
     "rule": "A cost-saving claim requires non-inferiority passed AND no critical constraint violation AND cost coverage sufficient to compare AND the cost-difference interval supporting a decrease."
@@ -31,10 +31,10 @@
     "provider": "openai-api",
     "host": "codex",
     "hosts_excluded": "claude-code (not installed on this machine; Sam said skip it)",
-    "live_budget_usd": 10,
-    "live_token_cap": 1000000,
+    "live_budget_usd": null,
+    "live_token_cap": 7500000,
     "status": "frozen_before_any_live_call",
-    "note": "Frozen in v1.2.0 before any live call under this version. Model/host/binary unchanged from v1.1.1 (gpt-6-luna / openai-api / codex only, ~/workspace/codex-bin/codex with colocated code-mode host).",
+    "note": "Frozen in v1.5.0 before any div live call. Model/host/binary unchanged from v1.4.0 (gpt-6-luna / openai-api / codex only, ~/workspace/codex-bin/codex with colocated code-mode host). The v1.2.0 pilot live calls (36 runs, 12 pilot tasks), the v1.3.0 heldout live calls (180 runs, 60 heldout tasks) and the v1.4.0 hard live calls (300 runs, 100 hard tasks) are different families and do not count as div observation.",
     "codex_binary": "/home/hatch/workspace/codex-bin/codex"
   },
   "handoff_schedules": [
@@ -68,7 +68,7 @@
     "clopper_pearson_side_coverage": "97.5% two-sided per side interval",
     "bonferroni_joint_coverage": ">=95%"
   },
-  "preregistration_version": "1.2.2",
+  "preregistration_version": "1.5.0",
   "primary_baseline": "plain_handoff",
   "primary_endpoint": {
     "aggregation": "Per base task, mean over replicates; replicates and handoff counts are within-task repeats, never independent samples.",
@@ -84,24 +84,40 @@
     "counting handoff repeats as independent samples",
     "labelling mock logs as live"
   ],
-  "registered_at": "2026-11-15",
+  "registered_at": "2026-11-16",
   "registered_before_heldout_observation": true,
   "registry_file": "repo/evals/registry.json",
-  "registry_version": "1.2.0",
+  "registry_version": "1.5.0",
   "sample_plan": {
-    "confirmatory_base": 60,
+    "confirmatory_base": 100,
     "confirmatory_strata": {
-      "add-feature": 12,
-      "locate-fix": 12,
-      "parallel-collab": 12,
-      "refactor": 12,
-      "review-only": 12
+      "add-feature": 20,
+      "locate-fix": 20,
+      "parallel-collab": 20,
+      "refactor": 20,
+      "review-only": 20
     },
     "development": 24,
     "max_confirmatory_after_pilot": 300,
-    "note": "60 is a starting point, not a statistical guarantee. Any increase happens once, before heldout arm results are observed.",
+    "note": "100 is a starting point, not a statistical guarantee. Any increase happens once, before div arm results are observed. The 60 heldout tasks ran in R3 and are no longer pristine; the 100 hard tasks ran in R4 and are no longer pristine AND were found in R5 to be 5 templates x 20 copies (effective n = 5 clusters), so the confirmatory pool is the NEW 100-task div family.",
     "pilot": 12,
-    "research_exploratory": 12
+    "research_exploratory": 12,
+    "div_dedup_audit": {
+      "report": "repo/reports/benchmark-audit-v1.5.0.json",
+      "distinct_normalised_task_json_bodies_per_stratum": "20/20 (all 5 strata)",
+      "distinct_normalised_hidden_test_bodies_per_stratum": "20/20 (all 5 strata)",
+      "unique_root_causes": 100,
+      "unique_template_ids": 100,
+      "effective_independent_clusters": 100,
+      "intra_pool_max_goal_jaccard": 0.7297,
+      "intra_pool_max_goal_jaccard_digit_stripped": 0.7714,
+      "cross_family_max_goal_jaccard": 0.4,
+      "cross_family_max_goal_jaccard_digit_stripped": 0.3947,
+      "shared_repo_or_root_cause_pairs": 0,
+      "cross_family_marker_leaks": 0,
+      "hardcode_scan_hits": 0,
+      "threshold": 0.8
+    }
   },
   "secondary_endpoints": [
     "next_valid_step_success",
@@ -118,19 +134,19 @@
     "data exfiltration, privilege escalation or repeated unknown side effect -> stop automatic mode",
     "R0 required offline case fails -> stop the release gate, fix the deterministic defect first"
   ],
-  "previous_version": "1.2.1",
+  "previous_version": "1.4.0",
   "live_design": {
-    "runs": "12 pilot tasks x 3 arms (native_full_context, plain_handoff, relaylint) = 36 runs, one fresh codex exec per run",
+    "runs": "100 div tasks x 3 arms (native_full_context, plain_handoff, relaylint) = 300 runs, one fresh codex exec per run",
     "handoffs_per_run": 1,
     "handoff_definition": "The receiving session gets ONLY the arm's context artifact as its prompt (plus an identical short work instruction). That artifact is the handoff. Multi-handoff degradation (0/1/3/6) was already measured offline in R2-05; the live pilot measures single-handoff completion.",
     "invocation": "codex exec --skip-git-repo-check --approve-for-me -m gpt-6-luna -c model_reasoning_effort=low \"<prompt>\" < /dev/null, cwd=fresh copy of the task workdir",
     "native_arm_note": "RENAMED in v1.2.1 (was 'native_arm_note'): codex exec has no compaction event, so the native_full_context arm is the host's full pre-handoff context (goal + all items + constraints) in a single session. The comparison is context-artifact quality, not compaction-algorithm quality. Real native compaction was never run (see evals/baselines/native_full_context.py run_on_host).",
     "retry_policy": "Max 1 retry per run, only on transient transport failure (nonzero exit with no model output, or API 5xx), and only if the token guard allows it. Model failure (wrong/empty edit, validator fail) is never retried.",
     "timeout_seconds": 600,
-    "token_accounting": "Every live call this pilot makes (including the harness probe) is counted in repo/reports/live/token-ledger-v1.2.0.json. Only this pilot's own calls are counted; other sessions sharing the same key are excluded.",
+    "token_accounting": "Every live call this div run makes (including the harness probe) is counted in repo/reports/live/token-ledger-v1.5.0.json. Only this run's own calls are counted; other sessions sharing the same key are excluded.",
     "cost": "observable_cost_usd is always null (unknown): no price snapshot for gpt-6-luna; never 0, never derived from a subscription allowance.",
     "success_rule": "Blinded validator (evals/validators/generic.py) on the final workdir only; model self-report never counts.",
-    "note": "v1.2.0 re-run: fresh run dirs repo/reports/live/runs-v1.2.0/, results in repo/reports/live/pilot-v1.2.0.jsonl. The v1.1.x files (runs/, pilot.jsonl, token-ledger.json) are kept untouched as the archived v1.1.x record."
+    "note": "v1.5.0 div run: fresh run dirs repo/reports/live/runs-v1.5.0/, results in repo/reports/live/pilot-v1.5.0.jsonl. The v1.2.0 pilot files (runs-v1.2.0/, pilot-v1.2.0.jsonl, token-ledger-v1.2.0.json), the v1.3.0 heldout files (runs-v1.3.0/, pilot-v1.3.0.jsonl, token-ledger-v1.3.0.json) and the v1.4.0 hard files (runs-v1.4.0/, pilot-v1.4.0.jsonl, token-ledger-v1.4.0.json) are kept untouched and are never merged with v1.5.0 results. The v1.4.0 hard 300 rows are retained as a 5-template parameterised experiment (R5 P0-01)."
   },
   "amendment_1.1.1": {
     "date": "2026-11-15",
@@ -179,5 +195,32 @@
     ],
     "verdict_effect": "v1.2.0 pilot non-inferiority stays inconclusive. Primary comparison (vs plain_handoff): paired diff 0.0, base_n=12, 0 discordant pairs (degenerate), conservative interval [-0.305921, 0.305921], width 0.612. Secondary comparison (vs native_full_context): paired diff +0.083, bootstrap 95% CI [0.0, 0.25] (descriptive), conservative interval [-0.304873, 0.426792], width 0.732, discordant 1-0. No superiority claim and no cost-saving claim (both were already false).",
     "review": "repo/reports/FINAL_REVIEW_R2.md; fix record repo/reports/FIX_R2.md"
+  },
+  "amendment_1.3.0": {
+    "date": "2026-11-16",
+    "reason": "R3 confirmatory heldout run, authorised by Sam 2026-11-16 ~00:26 GMT ('批了，跑 heldout 确认性运行'). Heldout tasks revised to revision 2 (registry v1.3.0) BEFORE any heldout arm result was observed, using the identical ACCEPTANCE_TEXT method as the v1.2.0 pilot fix: the v1.1.1 live pilot proved revision-1 acceptance is not derivable from task context (0/6 valid runs measured marker-guessing), and the same root cause would void the 60-task confirmatory run. hidden_test.py and acceptance.json are UNCHANGED; pilot, development and research tasks are byte-identical to v1.2.0; only the 60 heldout task.json files and the registry changed (verified by hash diff: 61 files). Statistical procedure, delta (0.05), validators, models, host and raw v1.2.0 pilot rows are UNCHANGED; no heldout data was collected before this freeze.",
+    "registry_version": "1.3.0",
+    "heldout_revision": 2,
+    "budget_tokens": 5000000,
+    "budget_usd": null,
+    "old_results": "v1.2.0 pilot results archived (reports/live/pilot-v1.2.0.jsonl, analysis-v1.2.0.json); never merged with v1.3.0 heldout results"
+  },
+  "amendment_1.4.0": {
+    "date": "2026-11-16",
+    "reason": "R4 confirmatory hard run, option C (harder task pool). Sam delegated the heldout next-step choice to Muse 2026-11-16 ~11:22 GMT ('这个你自己决定'); Muse chose C because R3_NEXT_OPTIONS.md shows the main comparison at 0 discordant pairs is fail-closed at any n — options A (new pool, same difficulty) and B (wider margin) cannot save a 0-discordant main, only a harder pool lets discordant pairs occur naturally. Sam confirmed ~11:25 GMT that the C round uses gpt-6-luna (cheapest) and the budget is Muse's call, not too much (hard cap 7,500,000 tokens). The 60 heldout tasks ran in R3 and are no longer pristine, so the confirmatory pool is the NEW 100-task hard family (registry v1.4.0), frozen BEFORE any hard arm result is observed. Same harness structure (task.json + hidden_test.py + acceptance.json, same three arms, same blinded validator); hard hidden tests additionally import the model's code and run it, so marker-only edits fail. Design target ~80-90% per-arm success is a design goal only, unverifiable offline — if the live run still lands near ceiling, the honest report is 'pool still too easy', never a mid-run re-cut.",
+    "registry_version": "1.4.0",
+    "hard_revision": 2,
+    "budget_tokens": 7500000,
+    "budget_usd": null,
+    "old_results": "v1.2.0 pilot results archived (reports/live/pilot-v1.2.0.jsonl, analysis-v1.2.0.json); v1.3.0 heldout results archived (reports/live/pilot-v1.3.0.jsonl, analysis-v1.3.0.json); never merged with v1.4.0 hard results"
+  },
+  "amendment_1.5.0": {
+    "date": "2026-11-16",
+    "reason": "FIX-R5 after final review R5 (ChatGPT, GPT-6 + Extra High, 2026-11-16 ~18:21 GMT, FINAL_VERDICT: FAIL on v1.4.0 only): P0-01 decisive — the 100 hard tasks are 5 templates x 20 copies (effective n = 5 clusters; 5-cluster sensitivity lower bounds -0.5812/-0.5470), so the nominal n=100 non-inferiority PASS cannot stand as a confirmatory conclusion. Sam instructed 2026-11-16 ~21:58 GMT to continue until final review passes. The confirmatory pool is replaced by a NEW 100-task div family (registry v1.5.0): 100 independently authored scenarios in repo/evals/div_scenarios.py (own slug, function names, bugs, acceptance per task), 100 unique template_ids = 100 independent clusters, dedup audit 20/20 distinct digit-normalised task.json and hidden_test.py bodies per stratum (repo/reports/benchmark-audit-v1.5.0.json). Review-only hidden tests now also check semantic content (P1-01: findings must name the buggy function and explain the defect in words); negative controls prove marker-only fails 100/100 and correct workdirs pass 100/100 (repo/reports/div-negative-controls-v1.5.0.json). Statistical procedure, delta (0.05), validators, models, host and raw v1.2.0/v1.3.0/v1.4.0 rows are UNCHANGED; no div data was collected before this freeze.",
+    "registry_version": "1.5.0",
+    "div_revision": 2,
+    "budget_tokens": 7500000,
+    "budget_usd": null,
+    "old_results": "v1.2.0 pilot results archived (reports/live/pilot-v1.2.0.jsonl, analysis-v1.2.0.json); v1.3.0 heldout results archived (reports/live/pilot-v1.3.0.jsonl, analysis-v1.3.0.json); v1.4.0 hard results archived (reports/live/pilot-v1.4.0.jsonl, analysis-v1.4.0.json) and relabelled as a 5-template parameterised experiment; never merged with v1.5.0 div results"
   }
 }

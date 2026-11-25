@@ -16,6 +16,7 @@
   "failure_family": "F05",
   "root_cause": "budget-mandatory-over",
   "repo": "synth-development-011",
+  "template_id": "development-development-011",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",
