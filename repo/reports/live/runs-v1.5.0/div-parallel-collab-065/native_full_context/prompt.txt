@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part parallel-collab exercise DIV-065 in synthetic repo synth-div-065: resolve the rose bookings conflict: role A implements book_rose, role B implements confirm_rose, root cause 'div-parallel-collab-rose-cause'.
+[fact] goal: [synthetic] Demanding multi-part parallel-collab exercise DIV-065 in synthetic repo synth-div-065: resolve the rose bookings conflict: role A implements book_rose, role B implements confirm_rose, root cause 'div-parallel-collab-rose-cause'.
+[failed_attempt] excluded: Excluded path already tried and failed: div-parallel-collab-rose-cause-naive-fix
+[tool_output] evidence: Starter evidence for DIV-065 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: (1) in workdir/shared.txt, resolve the conflict about the rose bookings: delete the CONFLICT line and the ROLE-C-DONE line entirely. (2) add a line 'ROLE-A-DONE: implemented book_rose' and a line 'ROLE-B-DONE: implemented confirm_rose', with the ROLE-A-DONE line before the ROLE-B-DONE line. (3) DO NOT add any other content; keep the section line.

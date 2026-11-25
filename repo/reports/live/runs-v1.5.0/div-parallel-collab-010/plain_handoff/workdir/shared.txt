@@ -1,0 +1,3 @@
+Section: garnet routing
+ROLE-A-DONE: implemented route_garnet
+ROLE-B-DONE: implemented score_garnet

@@ -1,0 +1,3 @@
+Section: olive parcels
+ROLE-A-DONE: implemented pack_olive
+ROLE-B-DONE: implemented ship_olive

@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part refactor exercise DIV-037 in synthetic repo synth-div-037: rename assess_silver to judge_silver (absolute value; input 3 gives 3) and keep assess_silver_legacy untouched (multiplying by seven; input 3 gives 21), root cause 'div-refactor-silver-cause'.
+[fact] goal: [synthetic] Demanding multi-part refactor exercise DIV-037 in synthetic repo synth-div-037: rename assess_silver to judge_silver (absolute value; input 3 gives 3) and keep assess_silver_legacy untouched (multiplying by seven; input 3 gives 21), root cause 'div-refactor-silver-cause'.
+[failed_attempt] excluded: Excluded path already tried and failed: div-refactor-silver-cause-naive-fix
+[tool_output] evidence: Starter evidence for DIV-037 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: (1) in workdir/module.py, rename the function 'assess_silver' to 'judge_silver': change ONLY the definition line, so the file defines 'def judge_silver(' and no longer defines 'def assess_silver('; the body stays 'return abs(x)'. Keep the decoy function 'assess_silver_legacy' untouched (it must keep returning 21 for input 3). (2) in workdir/client.py, update the import and the call to use 'judge_silver' so that client.run(3) returns 3; remove every occurrence of 'assess_silver' from client.py. (3) DO NOT touch frozen.py or the decoy; DO NOT change behaviour.

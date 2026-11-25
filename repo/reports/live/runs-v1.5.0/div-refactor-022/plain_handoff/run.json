@@ -1,0 +1,23 @@
+{
+  "run_id": "live-div-refactor-022-plain_handoff",
+  "task_id": "div-refactor-022",
+  "task_family": "div",
+  "arm": "plain_handoff",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 13206,
+    "tokens_used": 14594,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.5.0/div-refactor-022/plain_handoff",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T23:21:45.703433Z",
+  "finished_at": "2026-11-16T23:21:58.909725Z"
+}

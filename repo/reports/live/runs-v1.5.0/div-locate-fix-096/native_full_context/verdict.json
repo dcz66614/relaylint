@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "live-div-locate-fix-096-native_full_context",
+  "task_id": "div-locate-fix-096",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:app.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "file:utils.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "4965e1958886784831fe43ece612e69f609796a8e3cc68badaa9c5521306361c"
+}

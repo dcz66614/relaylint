@@ -1,0 +1,3 @@
+Section: rose bookings
+ROLE-A-DONE: implemented book_rose
+ROLE-B-DONE: implemented confirm_rose

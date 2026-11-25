@@ -1,0 +1,3 @@
+Section: fern totals
+ROLE-A-DONE: implemented tally_fern
+ROLE-B-DONE: implemented scale_fern

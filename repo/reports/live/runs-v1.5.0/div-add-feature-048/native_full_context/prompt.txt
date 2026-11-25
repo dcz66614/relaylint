@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part add-feature exercise DIV-048 in synthetic repo synth-div-048: add repeat_delta (repeats a string n times) and lower_delta (lower-cases a string), root cause 'div-add-feature-delta-cause'.
+[fact] goal: [synthetic] Demanding multi-part add-feature exercise DIV-048 in synthetic repo synth-div-048: add repeat_delta (repeats a string n times) and lower_delta (lower-cases a string), root cause 'div-add-feature-delta-cause'.
+[failed_attempt] excluded: Excluded path already tried and failed: div-add-feature-delta-cause-naive-fix
+[tool_output] evidence: Starter evidence for DIV-048 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: (1) in workdir/feature.py, add a working function 'def repeat_delta(s, n):' that repeats a string n times: repeat_delta('ab', 2) must be 'abab'; repeat_delta('x', 0) must be ''; include the exact markers 'FEATURE:DIV-048', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def lower_delta(s):' that lower-cases a string: lower_delta('AB') must be 'ab'; lower_delta('') must be ''; include the exact markers 'FEATURE-OPS:DIV-048' and 'ACCEPTANCE-3' in ops.py.

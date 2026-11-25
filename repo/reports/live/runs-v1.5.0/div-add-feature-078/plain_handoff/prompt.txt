@@ -1,0 +1,28 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+# Handoff: div-add-feature-078
+
+Goal: [synthetic] Demanding multi-part add-feature exercise DIV-078 in synthetic repo synth-div-078: add decrement_jasper (subtracts one from a number) and maximum_jasper (returns the largest element of a list), root cause 'div-add-feature-jasper-cause'.
+
+Constraints:
+- follow the task instructions exactly; no extra tasks
+- only the files listed in the mandatory acceptance may be created or edited
+- do not add other files or write markers outside the listed files
+
+## Facts
+- [synthetic] Demanding multi-part add-feature exercise DIV-078 in synthetic repo synth-div-078: add decrement_jasper (subtracts one from a number) and maximum_jasper (returns the largest element of a list), root cause 'div-add-feature-jasper-cause'.
+- (1) in workdir/feature.py, add a working function 'def decrement_jasper(x):' that subtracts one from a number: decrement_jasper(4) must be 3; decrement_jasper(0) must be -1; include the exact markers 'FEATURE:DIV-078', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def maximum_jasper(xs):' that returns the largest element of a list: maximum_jasper([1, 9]) must be 9; maximum_jasper([3]) must be 3; include the exact markers 'FEATURE-OPS:DIV-078' and 'ACCEPTANCE-3' in ops.py.
+
+## Evidence / tool output
+- Starter evidence for DIV-078 in workdir/
+
+## Tried and failed (do not repeat without new information)
+- Excluded path already tried and failed: div-add-feature-jasper-cause-naive-fix
+
+## Todo / open questions
+- Open question: which acceptance items are still unmet?
+
+## Next step
+- Pick the first unmet acceptance item and act on it with the evidence above.

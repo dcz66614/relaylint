@@ -1,0 +1,3 @@
+Section: iris ranges
+ROLE-A-DONE: implemented bound_iris
+ROLE-B-DONE: implemented clip_iris

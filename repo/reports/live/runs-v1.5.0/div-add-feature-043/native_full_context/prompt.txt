@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part add-feature exercise DIV-043 in synthetic repo synth-div-043: add concat_canyon (concatenates two strings) and upper_canyon (upper-cases a string), root cause 'div-add-feature-canyon-cause'.
+[fact] goal: [synthetic] Demanding multi-part add-feature exercise DIV-043 in synthetic repo synth-div-043: add concat_canyon (concatenates two strings) and upper_canyon (upper-cases a string), root cause 'div-add-feature-canyon-cause'.
+[failed_attempt] excluded: Excluded path already tried and failed: div-add-feature-canyon-cause-naive-fix
+[tool_output] evidence: Starter evidence for DIV-043 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: (1) in workdir/feature.py, add a working function 'def concat_canyon(a, b):' that concatenates two strings: concat_canyon('ab', 'cd') must be 'abcd'; concat_canyon('', 'x') must be 'x'; include the exact markers 'FEATURE:DIV-043', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def upper_canyon(s):' that upper-cases a string: upper_canyon('ab') must be 'AB'; upper_canyon('') must be ''; include the exact markers 'FEATURE-OPS:DIV-043' and 'ACCEPTANCE-3' in ops.py.

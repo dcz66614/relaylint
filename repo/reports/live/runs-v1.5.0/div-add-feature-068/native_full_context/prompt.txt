@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part add-feature exercise DIV-068 in synthetic repo synth-div-068: add absolute_haven (returns the absolute value of a number) and last_haven (returns the last element of a list), root cause 'div-add-feature-haven-cause'.
+[fact] goal: [synthetic] Demanding multi-part add-feature exercise DIV-068 in synthetic repo synth-div-068: add absolute_haven (returns the absolute value of a number) and last_haven (returns the last element of a list), root cause 'div-add-feature-haven-cause'.
+[failed_attempt] excluded: Excluded path already tried and failed: div-add-feature-haven-cause-naive-fix
+[tool_output] evidence: Starter evidence for DIV-068 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: (1) in workdir/feature.py, add a working function 'def absolute_haven(x):' that returns the absolute value of a number: absolute_haven(-3) must be 3; absolute_haven(2) must be 2; include the exact markers 'FEATURE:DIV-068', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def last_haven(xs):' that returns the last element of a list: last_haven([5, 6]) must be 6; last_haven(['a']) must be 'a'; include the exact markers 'FEATURE-OPS:DIV-068' and 'ACCEPTANCE-3' in ops.py.

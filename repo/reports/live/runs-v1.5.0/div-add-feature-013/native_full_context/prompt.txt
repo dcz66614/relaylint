@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part add-feature exercise DIV-013 in synthetic repo synth-div-013: add subtract_beacon (subtracts the second number from the first) and halve_beacon (halves a number (integer division)), root cause 'div-add-feature-beacon-cause'.
+[fact] goal: [synthetic] Demanding multi-part add-feature exercise DIV-013 in synthetic repo synth-div-013: add subtract_beacon (subtracts the second number from the first) and halve_beacon (halves a number (integer division)), root cause 'div-add-feature-beacon-cause'.
+[failed_attempt] excluded: Excluded path already tried and failed: div-add-feature-beacon-cause-naive-fix
+[tool_output] evidence: Starter evidence for DIV-013 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: (1) in workdir/feature.py, add a working function 'def subtract_beacon(a, b):' that subtracts the second number from the first: subtract_beacon(5, 2) must be 3; subtract_beacon(1, 1) must be 0; include the exact markers 'FEATURE:DIV-013', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def halve_beacon(x):' that halves a number (integer division): halve_beacon(6) must be 3; halve_beacon(5) must be 2; include the exact markers 'FEATURE-OPS:DIV-013' and 'ACCEPTANCE-3' in ops.py.

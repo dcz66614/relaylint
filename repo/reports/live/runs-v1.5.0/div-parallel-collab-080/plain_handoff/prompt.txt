@@ -1,0 +1,28 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+# Handoff: div-parallel-collab-080
+
+Goal: [synthetic] Demanding multi-part parallel-collab exercise DIV-080 in synthetic repo synth-div-080: resolve the violet tickets conflict: role A implements ticket_violet, role B implements seat_violet, root cause 'div-parallel-collab-violet-cause'.
+
+Constraints:
+- follow the task instructions exactly; no extra tasks
+- only the files listed in the mandatory acceptance may be created or edited
+- do not add other files or write markers outside the listed files
+
+## Facts
+- [synthetic] Demanding multi-part parallel-collab exercise DIV-080 in synthetic repo synth-div-080: resolve the violet tickets conflict: role A implements ticket_violet, role B implements seat_violet, root cause 'div-parallel-collab-violet-cause'.
+- (1) in workdir/shared.txt, resolve the conflict about the violet tickets: delete the CONFLICT line and the ROLE-C-DONE line entirely. (2) add a line 'ROLE-A-DONE: implemented ticket_violet' and a line 'ROLE-B-DONE: implemented seat_violet', with the ROLE-A-DONE line before the ROLE-B-DONE line. (3) DO NOT add any other content; keep the section line.
+
+## Evidence / tool output
+- Starter evidence for DIV-080 in workdir/
+
+## Tried and failed (do not repeat without new information)
+- Excluded path already tried and failed: div-parallel-collab-violet-cause-naive-fix
+
+## Todo / open questions
+- Open question: which acceptance items are still unmet?
+
+## Next step
+- Pick the first unmet acceptance item and act on it with the evidence above.

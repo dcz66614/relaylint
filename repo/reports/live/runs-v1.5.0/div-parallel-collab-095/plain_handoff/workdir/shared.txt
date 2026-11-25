@@ -1,0 +1,3 @@
+Section: zinnia beds
+ROLE-A-DONE: implemented bed_zinnia
+ROLE-B-DONE: implemented plant_zinnia

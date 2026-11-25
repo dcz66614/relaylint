@@ -1,0 +1,23 @@
+{
+  "run_id": "live-div-add-feature-083-relaylint",
+  "task_id": "div-add-feature-083",
+  "task_family": "div",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 25116,
+    "tokens_used": 42249,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.5.0/div-add-feature-083/relaylint",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T22:48:50.514491Z",
+  "finished_at": "2026-11-16T22:49:15.631035Z"
+}

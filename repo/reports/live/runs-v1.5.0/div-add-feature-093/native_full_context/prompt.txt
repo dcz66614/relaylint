@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part add-feature exercise DIV-093 in synthetic repo synth-div-093: add sort_marble (returns a list sorted ascending) and join_marble (joins words with single spaces), root cause 'div-add-feature-marble-cause'.
+[fact] goal: [synthetic] Demanding multi-part add-feature exercise DIV-093 in synthetic repo synth-div-093: add sort_marble (returns a list sorted ascending) and join_marble (joins words with single spaces), root cause 'div-add-feature-marble-cause'.
+[failed_attempt] excluded: Excluded path already tried and failed: div-add-feature-marble-cause-naive-fix
+[tool_output] evidence: Starter evidence for DIV-093 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: (1) in workdir/feature.py, add a working function 'def sort_marble(xs):' that returns a list sorted ascending: sort_marble([3, 1, 2]) must be [1, 2, 3]; sort_marble([]) must be []; include the exact markers 'FEATURE:DIV-093', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def join_marble(xs):' that joins words with single spaces: join_marble(['a', 'b']) must be 'a b'; join_marble([]) must be ''; include the exact markers 'FEATURE-OPS:DIV-093' and 'ACCEPTANCE-3' in ops.py.

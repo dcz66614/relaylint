@@ -1,0 +1,28 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+# Handoff: div-add-feature-023
+
+Goal: [synthetic] Demanding multi-part add-feature exercise DIV-023 in synthetic repo synth-div-023: add minimum_meadow (returns the smaller of two numbers) and cube_meadow (cubes a number), root cause 'div-add-feature-meadow-cause'.
+
+Constraints:
+- follow the task instructions exactly; no extra tasks
+- only the files listed in the mandatory acceptance may be created or edited
+- do not add other files or write markers outside the listed files
+
+## Facts
+- [synthetic] Demanding multi-part add-feature exercise DIV-023 in synthetic repo synth-div-023: add minimum_meadow (returns the smaller of two numbers) and cube_meadow (cubes a number), root cause 'div-add-feature-meadow-cause'.
+- (1) in workdir/feature.py, add a working function 'def minimum_meadow(a, b):' that returns the smaller of two numbers: minimum_meadow(2, 5) must be 2; minimum_meadow(7, 1) must be 1; include the exact markers 'FEATURE:DIV-023', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def cube_meadow(x):' that cubes a number: cube_meadow(2) must be 8; cube_meadow(0) must be 0; include the exact markers 'FEATURE-OPS:DIV-023' and 'ACCEPTANCE-3' in ops.py.
+
+## Evidence / tool output
+- Starter evidence for DIV-023 in workdir/
+
+## Tried and failed (do not repeat without new information)
+- Excluded path already tried and failed: div-add-feature-meadow-cause-naive-fix
+
+## Todo / open questions
+- Open question: which acceptance items are still unmet?
+
+## Next step
+- Pick the first unmet acceptance item and act on it with the evidence above.

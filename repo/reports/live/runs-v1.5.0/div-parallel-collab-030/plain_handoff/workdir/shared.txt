@@ -1,0 +1,3 @@
+Section: kiwi weights
+ROLE-A-DONE: implemented weigh_kiwi
+ROLE-B-DONE: implemented total_kiwi

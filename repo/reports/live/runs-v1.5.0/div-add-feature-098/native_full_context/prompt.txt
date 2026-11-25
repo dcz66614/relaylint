@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part add-feature exercise DIV-098 in synthetic repo synth-div-098: add sum_needle (sums a list of numbers) and is_even_needle (returns True for even numbers), root cause 'div-add-feature-needle-cause'.
+[fact] goal: [synthetic] Demanding multi-part add-feature exercise DIV-098 in synthetic repo synth-div-098: add sum_needle (sums a list of numbers) and is_even_needle (returns True for even numbers), root cause 'div-add-feature-needle-cause'.
+[failed_attempt] excluded: Excluded path already tried and failed: div-add-feature-needle-cause-naive-fix
+[tool_output] evidence: Starter evidence for DIV-098 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: (1) in workdir/feature.py, add a working function 'def sum_needle(xs):' that sums a list of numbers: sum_needle([1, 2, 3]) must be 6; sum_needle([]) must be 0; include the exact markers 'FEATURE:DIV-098', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def is_even_needle(x):' that returns True for even numbers: is_even_needle(4) must be True; is_even_needle(3) must be False; include the exact markers 'FEATURE-OPS:DIV-098' and 'ACCEPTANCE-3' in ops.py.

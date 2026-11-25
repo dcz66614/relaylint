@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-div-parallel-collab-050-relaylint",
+  "task_id": "div-parallel-collab-050",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:shared.txt",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "f1fe209ae42160279a7ae050e4e09f2473aa136b3e89dd01e09e06ae000d55a4"
+}

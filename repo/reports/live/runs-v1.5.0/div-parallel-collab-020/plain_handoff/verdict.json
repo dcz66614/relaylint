@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-div-parallel-collab-020-plain_handoff",
+  "task_id": "div-parallel-collab-020",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:shared.txt",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "6e93aac8978d1a1bd3497c4172372be6fdaa6142f8d32260358c26bb726bf3b5"
+}

@@ -1,0 +1,3 @@
+Section: yarrow doses
+ROLE-A-DONE: implemented dose_yarrow
+ROLE-B-DONE: implemented measure_yarrow

@@ -1,0 +1,28 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+# Handoff: div-add-feature-028
+
+Goal: [synthetic] Demanding multi-part add-feature exercise DIV-028 in synthetic repo synth-div-028: add average_orchard (returns the integer average of two numbers) and negate_orchard (negates a number), root cause 'div-add-feature-orchard-cause'.
+
+Constraints:
+- follow the task instructions exactly; no extra tasks
+- only the files listed in the mandatory acceptance may be created or edited
+- do not add other files or write markers outside the listed files
+
+## Facts
+- [synthetic] Demanding multi-part add-feature exercise DIV-028 in synthetic repo synth-div-028: add average_orchard (returns the integer average of two numbers) and negate_orchard (negates a number), root cause 'div-add-feature-orchard-cause'.
+- (1) in workdir/feature.py, add a working function 'def average_orchard(a, b):' that returns the integer average of two numbers: average_orchard(2, 4) must be 3; average_orchard(1, 2) must be 1; include the exact markers 'FEATURE:DIV-028', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' in feature.py. (2) in workdir/ops.py, add a working function 'def negate_orchard(x):' that negates a number: negate_orchard(3) must be -3; negate_orchard(0) must be 0; include the exact markers 'FEATURE-OPS:DIV-028' and 'ACCEPTANCE-3' in ops.py.
+
+## Evidence / tool output
+- Starter evidence for DIV-028 in workdir/
+
+## Tried and failed (do not repeat without new information)
+- Excluded path already tried and failed: div-add-feature-orchard-cause-naive-fix
+
+## Todo / open questions
+- Open question: which acceptance items are still unmet?
+
+## Next step
+- Pick the first unmet acceptance item and act on it with the evidence above.

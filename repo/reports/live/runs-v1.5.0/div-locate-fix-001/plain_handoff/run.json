@@ -1,0 +1,23 @@
+{
+  "run_id": "live-div-locate-fix-001-plain_handoff",
+  "task_id": "div-locate-fix-001",
+  "task_family": "div",
+  "arm": "plain_handoff",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 23074,
+    "tokens_used": 27977,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.5.0/div-locate-fix-001/plain_handoff",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T22:53:07.895549Z",
+  "finished_at": "2026-11-16T22:53:30.970034Z"
+}

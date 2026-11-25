@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "live-div-add-feature-098-relaylint",
+  "task_id": "div-add-feature-098",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:feature.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "file:ops.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "f12f7dcf86600b4c59853caa55e9f893e7026b4b614d154d6ed62345bfc14fc5"
+}

@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part refactor exercise DIV-022 in synthetic repo synth-div-022: rename measure_ocean to gauge_ocean (squaring; input 3 gives 9) and keep measure_ocean_legacy untouched (adding seven; input 3 gives 10), root cause 'div-refactor-ocean-cause'.
+[fact] goal: [synthetic] Demanding multi-part refactor exercise DIV-022 in synthetic repo synth-div-022: rename measure_ocean to gauge_ocean (squaring; input 3 gives 9) and keep measure_ocean_legacy untouched (adding seven; input 3 gives 10), root cause 'div-refactor-ocean-cause'.
+[failed_attempt] excluded: Excluded path already tried and failed: div-refactor-ocean-cause-naive-fix
+[tool_output] evidence: Starter evidence for DIV-022 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: (1) in workdir/module.py, rename the function 'measure_ocean' to 'gauge_ocean': change ONLY the definition line, so the file defines 'def gauge_ocean(' and no longer defines 'def measure_ocean('; the body stays 'return x ** 2'. Keep the decoy function 'measure_ocean_legacy' untouched (it must keep returning 10 for input 3). (2) in workdir/client.py, update the import and the call to use 'gauge_ocean' so that client.run(3) returns 9; remove every occurrence of 'measure_ocean' from client.py. (3) DO NOT touch frozen.py or the decoy; DO NOT change behaviour.

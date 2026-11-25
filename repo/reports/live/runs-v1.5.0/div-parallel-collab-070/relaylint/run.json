@@ -1,0 +1,23 @@
+{
+  "run_id": "live-div-parallel-collab-070-relaylint",
+  "task_id": "div-parallel-collab-070",
+  "task_family": "div",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 10282,
+    "tokens_used": 14041,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.5.0/div-parallel-collab-070/relaylint",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T23:15:35.981870Z",
+  "finished_at": "2026-11-16T23:15:46.264100Z"
+}

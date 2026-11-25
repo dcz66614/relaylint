@@ -1,0 +1,23 @@
+{
+  "run_id": "live-div-add-feature-043-native_full_context",
+  "task_id": "div-add-feature-043",
+  "task_family": "div",
+  "arm": "native_full_context",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 25576,
+    "tokens_used": 27663,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.5.0/div-add-feature-043/native_full_context",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T22:37:50.457714Z",
+  "finished_at": "2026-11-16T22:38:16.033648Z"
+}

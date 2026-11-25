@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "live-div-add-feature-013-plain_handoff",
+  "task_id": "div-add-feature-013",
+  "verdict": "fail",
+  "checks": [
+    {
+      "name": "file:feature.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "file:ops.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": false,
+      "detail": "SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "29684592bf024b5f234851bc9397af8e3dc02f91f67ab231ad883d5ece73ef5e"
+}

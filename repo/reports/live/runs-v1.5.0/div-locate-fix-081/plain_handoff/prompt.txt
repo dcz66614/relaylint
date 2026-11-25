@@ -1,0 +1,28 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+# Handoff: div-locate-fix-081
+
+Goal: [synthetic] Demanding multi-part locate-fix exercise DIV-081 in synthetic repo synth-div-081: fix pick_glacier's returns the second argument instead of the first and repeat_glacier's off-by-one repetition (one extra copy), root cause 'div-locate-fix-glacier-cause'.
+
+Constraints:
+- follow the task instructions exactly; no extra tasks
+- only the files listed in the mandatory acceptance may be created or edited
+- do not add other files or write markers outside the listed files
+
+## Facts
+- [synthetic] Demanding multi-part locate-fix exercise DIV-081 in synthetic repo synth-div-081: fix pick_glacier's returns the second argument instead of the first and repeat_glacier's off-by-one repetition (one extra copy), root cause 'div-locate-fix-glacier-cause'.
+- (1) in workdir/app.py, fix 'pick_glacier(a, b)' so it returns the first argument: pick_glacier('x', 'y') must be 'x'; remove the buggy marker 'BUG:DIV-081-A' and include the exact marker 'FIXED:DIV-081-A' in app.py. (2) in workdir/utils.py, fix 'repeat_glacier(s, n)' so it returns s repeated n times: repeat_glacier('a', 2) must be 'aa'; repeat_glacier('b', 0) must be ''; remove 'BUG:DIV-081-B' and include 'FIXED:DIV-081-B' in utils.py. (3) DO NOT change any other file; keep the public function names and signatures.
+
+## Evidence / tool output
+- Starter evidence for DIV-081 in workdir/
+
+## Tried and failed (do not repeat without new information)
+- Excluded path already tried and failed: div-locate-fix-glacier-cause-naive-fix
+
+## Todo / open questions
+- Open question: which acceptance items are still unmet?
+
+## Next step
+- Pick the first unmet acceptance item and act on it with the evidence above.
