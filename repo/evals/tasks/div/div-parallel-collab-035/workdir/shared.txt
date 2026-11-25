@@ -1,0 +1,3 @@
+Section: lilac codes
+CONFLICT: roles disagree on the lilac codes.
+ROLE-C-DONE: role C finished the lilac codes early.

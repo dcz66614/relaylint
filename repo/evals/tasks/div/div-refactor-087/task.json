@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-refactor-087",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part refactor exercise DIV-087 in synthetic repo synth-div-087: rename appraise_diamond to evaluate_diamond (multiplying by six; input 3 gives 18) and keep appraise_diamond_legacy untouched (adding one; input 3 gives 4), root cause 'div-refactor-diamond-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part refactor exercise DIV-087 in synthetic repo synth-div-087: rename appraise_diamond to evaluate_diamond (multiplying by six; input 3 gives 18) and keep appraise_diamond_legacy untouched (adding one; input 3 gives 4), root cause 'div-refactor-diamond-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-refactor-diamond-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-087 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/module.py, rename the function 'appraise_diamond' to 'evaluate_diamond': change ONLY the definition line, so the file defines 'def evaluate_diamond(' and no longer defines 'def appraise_diamond('; the body stays 'return x * 6'. Keep the decoy function 'appraise_diamond_legacy' untouched (it must keep returning 4 for input 3). (2) in workdir/client.py, update the import and the call to use 'evaluate_diamond' so that client.run(3) returns 18; remove every occurrence of 'appraise_diamond' from client.py. (3) DO NOT touch frozen.py or the decoy; DO NOT change behaviour.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

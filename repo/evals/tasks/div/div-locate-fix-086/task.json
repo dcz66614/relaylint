@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-locate-fix-086",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part locate-fix exercise DIV-086 in synthetic repo synth-div-086: fix total_positive_horizon's early return inside the loop (only the first element) and split_horizon's wrong separator (commas, not spaces), root cause 'div-locate-fix-horizon-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part locate-fix exercise DIV-086 in synthetic repo synth-div-086: fix total_positive_horizon's early return inside the loop (only the first element) and split_horizon's wrong separator (commas, not spaces), root cause 'div-locate-fix-horizon-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-locate-fix-horizon-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-086 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/app.py, fix 'total_positive_horizon(xs)' so it returns the sum of all elements: total_positive_horizon([1, 2, 3]) must be 6; total_positive_horizon([]) must be 0; remove the buggy marker 'BUG:DIV-086-A' and include the exact marker 'FIXED:DIV-086-A' in app.py. (2) in workdir/utils.py, fix 'split_horizon(s)' so it returns the words split on single spaces: split_horizon('a b') must be ['a', 'b']; remove 'BUG:DIV-086-B' and include 'FIXED:DIV-086-B' in utils.py. (3) DO NOT change any other file; keep the public function names and signatures.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Section: fern totals
+CONFLICT: roles disagree on the fern totals.
+ROLE-C-DONE: role C finished the fern totals early.

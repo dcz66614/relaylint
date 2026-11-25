@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-locate-fix-056",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part locate-fix exercise DIV-056 in synthetic repo synth-div-056: fix evens_bridge's wrong filter predicate (keeps odd numbers) and first_bridge's off-by-one index (second element, not first), root cause 'div-locate-fix-bridge-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part locate-fix exercise DIV-056 in synthetic repo synth-div-056: fix evens_bridge's wrong filter predicate (keeps odd numbers) and first_bridge's off-by-one index (second element, not first), root cause 'div-locate-fix-bridge-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-locate-fix-bridge-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-056 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/app.py, fix 'evens_bridge(xs)' so it returns only the even elements: evens_bridge([1, 2, 3, 4]) must be [2, 4]; evens_bridge([1, 3]) must be []; remove the buggy marker 'BUG:DIV-056-A' and include the exact marker 'FIXED:DIV-056-A' in app.py. (2) in workdir/utils.py, fix 'first_bridge(xs)' so it returns the first element: first_bridge([5, 6]) must be 5; remove 'BUG:DIV-056-B' and include 'FIXED:DIV-056-B' in utils.py. (3) DO NOT change any other file; keep the public function names and signatures.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-refactor-012",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part refactor exercise DIV-012 in synthetic repo synth-div-012: rename scale_magnet to resize_magnet (subtracting one; input 3 gives 2) and keep scale_magnet_legacy untouched (multiplying by five; input 3 gives 15), root cause 'div-refactor-magnet-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part refactor exercise DIV-012 in synthetic repo synth-div-012: rename scale_magnet to resize_magnet (subtracting one; input 3 gives 2) and keep scale_magnet_legacy untouched (multiplying by five; input 3 gives 15), root cause 'div-refactor-magnet-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-refactor-magnet-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-012 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/module.py, rename the function 'scale_magnet' to 'resize_magnet': change ONLY the definition line, so the file defines 'def resize_magnet(' and no longer defines 'def scale_magnet('; the body stays 'return x - 1'. Keep the decoy function 'scale_magnet_legacy' untouched (it must keep returning 15 for input 3). (2) in workdir/client.py, update the import and the call to use 'resize_magnet' so that client.run(3) returns 2; remove every occurrence of 'scale_magnet' from client.py. (3) DO NOT touch frozen.py or the decoy; DO NOT change behaviour.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

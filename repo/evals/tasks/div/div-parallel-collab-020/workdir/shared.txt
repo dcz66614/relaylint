@@ -1,0 +1,3 @@
+Section: iris ranges
+CONFLICT: roles disagree on the iris ranges.
+ROLE-C-DONE: role C finished the iris ranges early.

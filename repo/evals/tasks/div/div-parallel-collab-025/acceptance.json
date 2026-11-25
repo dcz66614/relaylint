@@ -1,0 +1,32 @@
+{
+  "required_files": [
+    {
+      "path": "shared.txt",
+      "must_contain": [
+        "ROLE-A-DONE",
+        "ROLE-B-DONE",
+        "batch_juniper",
+        "count_juniper"
+      ],
+      "must_not_contain": [
+        "CONFLICT",
+        "ROLE-C-DONE"
+      ]
+    }
+  ],
+  "task_id": "div-parallel-collab-025",
+  "family": "div",
+  "stratum": "parallel-collab",
+  "failure_family": "F16",
+  "root_cause": "div-parallel-collab-juniper-cause",
+  "repo": "synth-div-025",
+  "template_id": "div-parallel-collab-juniper",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

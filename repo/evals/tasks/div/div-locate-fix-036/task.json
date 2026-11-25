@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-locate-fix-036",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part locate-fix exercise DIV-036 in synthetic repo synth-div-036: fix is_big_valley's wrong comparison (greater-or-equal, not strictly greater) and join_valley's wrong separator (commas, not spaces), root cause 'div-locate-fix-valley-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part locate-fix exercise DIV-036 in synthetic repo synth-div-036: fix is_big_valley's wrong comparison (greater-or-equal, not strictly greater) and join_valley's wrong separator (commas, not spaces), root cause 'div-locate-fix-valley-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-locate-fix-valley-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-036 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/app.py, fix 'is_big_valley(x)' so it returns True only when x is strictly greater than 10: is_big_valley(10) must be False; is_big_valley(11) must be True; remove the buggy marker 'BUG:DIV-036-A' and include the exact marker 'FIXED:DIV-036-A' in app.py. (2) in workdir/utils.py, fix 'join_valley(xs)' so it returns the words joined with single spaces: join_valley(['a', 'b']) must be 'a b'; join_valley([]) must be ''; remove 'BUG:DIV-036-B' and include 'FIXED:DIV-036-B' in utils.py. (3) DO NOT change any other file; keep the public function names and signatures.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

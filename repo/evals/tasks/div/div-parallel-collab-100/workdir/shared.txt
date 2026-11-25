@@ -1,0 +1,3 @@
+Section: acorn caches
+CONFLICT: roles disagree on the acorn caches.
+ROLE-C-DONE: role C finished the acorn caches early.

@@ -1,0 +1,3 @@
+Section: mango grades
+CONFLICT: roles disagree on the mango grades.
+ROLE-C-DONE: role C finished the mango grades early.

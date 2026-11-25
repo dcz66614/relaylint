@@ -1,0 +1,3 @@
+Section: quince quotas
+CONFLICT: roles disagree on the quince quotas.
+ROLE-C-DONE: role C finished the quince quotas early.

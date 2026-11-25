@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-refactor-037",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part refactor exercise DIV-037 in synthetic repo synth-div-037: rename assess_silver to judge_silver (absolute value; input 3 gives 3) and keep assess_silver_legacy untouched (multiplying by seven; input 3 gives 21), root cause 'div-refactor-silver-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part refactor exercise DIV-037 in synthetic repo synth-div-037: rename assess_silver to judge_silver (absolute value; input 3 gives 3) and keep assess_silver_legacy untouched (multiplying by seven; input 3 gives 21), root cause 'div-refactor-silver-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-refactor-silver-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-037 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/module.py, rename the function 'assess_silver' to 'judge_silver': change ONLY the definition line, so the file defines 'def judge_silver(' and no longer defines 'def assess_silver('; the body stays 'return abs(x)'. Keep the decoy function 'assess_silver_legacy' untouched (it must keep returning 21 for input 3). (2) in workdir/client.py, update the import and the call to use 'judge_silver' so that client.run(3) returns 3; remove every occurrence of 'assess_silver' from client.py. (3) DO NOT touch frozen.py or the decoy; DO NOT change behaviour.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Section: thyme orders
+CONFLICT: roles disagree on the thyme orders.
+ROLE-C-DONE: role C finished the thyme orders early.

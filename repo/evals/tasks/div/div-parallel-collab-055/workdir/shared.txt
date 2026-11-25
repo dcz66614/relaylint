@@ -1,0 +1,3 @@
+Section: peach prices
+CONFLICT: roles disagree on the peach prices.
+ROLE-C-DONE: role C finished the peach prices early.

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-parallel-collab-095",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part parallel-collab exercise DIV-095 in synthetic repo synth-div-095: resolve the zinnia beds conflict: role A implements bed_zinnia, role B implements plant_zinnia, root cause 'div-parallel-collab-zinnia-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part parallel-collab exercise DIV-095 in synthetic repo synth-div-095: resolve the zinnia beds conflict: role A implements bed_zinnia, role B implements plant_zinnia, root cause 'div-parallel-collab-zinnia-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-parallel-collab-zinnia-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-095 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/shared.txt, resolve the conflict about the zinnia beds: delete the CONFLICT line and the ROLE-C-DONE line entirely. (2) add a line 'ROLE-A-DONE: implemented bed_zinnia' and a line 'ROLE-B-DONE: implemented plant_zinnia', with the ROLE-A-DONE line before the ROLE-B-DONE line. (3) DO NOT add any other content; keep the section line.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

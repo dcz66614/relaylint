@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-refactor-092",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part refactor exercise DIV-092 in synthetic repo synth-div-092: rename survey_emerald to inspect_emerald (subtracting nine; input 3 gives -6) and keep survey_emerald_legacy untouched (doubling and adding eleven; input 3 gives 17), root cause 'div-refactor-emerald-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part refactor exercise DIV-092 in synthetic repo synth-div-092: rename survey_emerald to inspect_emerald (subtracting nine; input 3 gives -6) and keep survey_emerald_legacy untouched (doubling and adding eleven; input 3 gives 17), root cause 'div-refactor-emerald-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-refactor-emerald-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-092 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/module.py, rename the function 'survey_emerald' to 'inspect_emerald': change ONLY the definition line, so the file defines 'def inspect_emerald(' and no longer defines 'def survey_emerald('; the body stays 'return x - 9'. Keep the decoy function 'survey_emerald_legacy' untouched (it must keep returning 17 for input 3). (2) in workdir/client.py, update the import and the call to use 'inspect_emerald' so that client.run(3) returns -6; remove every occurrence of 'survey_emerald' from client.py. (3) DO NOT touch frozen.py or the decoy; DO NOT change behaviour.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

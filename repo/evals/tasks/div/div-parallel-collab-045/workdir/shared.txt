@@ -1,0 +1,3 @@
+Section: nectar mixes
+CONFLICT: roles disagree on the nectar mixes.
+ROLE-C-DONE: role C finished the nectar mixes early.

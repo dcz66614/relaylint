@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-refactor-082",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part refactor exercise DIV-082 in synthetic repo synth-div-082: rename range_copper to span_copper (adding eleven; input 3 gives 14) and keep range_copper_legacy untouched (adding two; input 3 gives 5), root cause 'div-refactor-copper-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part refactor exercise DIV-082 in synthetic repo synth-div-082: rename range_copper to span_copper (adding eleven; input 3 gives 14) and keep range_copper_legacy untouched (adding two; input 3 gives 5), root cause 'div-refactor-copper-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-refactor-copper-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-082 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/module.py, rename the function 'range_copper' to 'span_copper': change ONLY the definition line, so the file defines 'def span_copper(' and no longer defines 'def range_copper('; the body stays 'return x + 11'. Keep the decoy function 'range_copper_legacy' untouched (it must keep returning 5 for input 3). (2) in workdir/client.py, update the import and the call to use 'span_copper' so that client.run(3) returns 14; remove every occurrence of 'range_copper' from client.py. (3) DO NOT touch frozen.py or the decoy; DO NOT change behaviour.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

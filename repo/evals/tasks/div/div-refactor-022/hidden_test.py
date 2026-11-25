@@ -1,0 +1,23 @@
+import sys
+from pathlib import Path
+
+
+def check(workdir):
+    text = (Path(workdir) / 'module.py').read_text(encoding='utf-8')
+    assert 'def gauge_ocean(' in text, 'new function missing'
+    assert 'def measure_ocean(' not in text, 'old function still present'
+    assert 'def measure_ocean_legacy(' in text, 'decoy function must stay untouched'
+    assert 'DO-NOT-TOUCH' in (Path(workdir) / 'frozen.py').read_text(encoding='utf-8'), 'frozen file altered'
+    ctext = (Path(workdir) / 'client.py').read_text(encoding='utf-8')
+    assert 'gauge_ocean' in ctext, 'client still calls the old name'
+    assert 'measure_ocean' not in ctext, 'client still references the old name'
+    sys.path.insert(0, str(workdir))
+    try:
+        import module
+        import client
+        assert module.gauge_ocean(3) == 9, 'new function must keep the old behaviour'
+        assert module.measure_ocean_legacy(3) == 10, 'decoy function must keep its behaviour'
+        assert client.run(3) == 9, 'client must work through the new name'
+    finally:
+        sys.path.remove(str(workdir))
+    return True

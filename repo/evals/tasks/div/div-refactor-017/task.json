@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-refactor-017",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part refactor exercise DIV-017 in synthetic repo synth-div-017: rename total_nickel to sum_nickel (halving; input 3 gives 1) and keep total_nickel_legacy untouched (adding ten; input 3 gives 13), root cause 'div-refactor-nickel-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part refactor exercise DIV-017 in synthetic repo synth-div-017: rename total_nickel to sum_nickel (halving; input 3 gives 1) and keep total_nickel_legacy untouched (adding ten; input 3 gives 13), root cause 'div-refactor-nickel-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-refactor-nickel-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-017 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/module.py, rename the function 'total_nickel' to 'sum_nickel': change ONLY the definition line, so the file defines 'def sum_nickel(' and no longer defines 'def total_nickel('; the body stays 'return x // 2'. Keep the decoy function 'total_nickel_legacy' untouched (it must keep returning 13 for input 3). (2) in workdir/client.py, update the import and the call to use 'sum_nickel' so that client.run(3) returns 1; remove every occurrence of 'total_nickel' from client.py. (3) DO NOT touch frozen.py or the decoy; DO NOT change behaviour.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

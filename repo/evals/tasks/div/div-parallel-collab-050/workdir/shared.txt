@@ -1,0 +1,3 @@
+Section: olive parcels
+CONFLICT: roles disagree on the olive parcels.
+ROLE-C-DONE: role C finished the olive parcels early.

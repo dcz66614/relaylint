@@ -1,0 +1,37 @@
+{
+  "required_files": [
+    {
+      "path": "app.py",
+      "must_contain": [
+        "FIXED:DIV-076-A"
+      ],
+      "must_not_contain": [
+        "BUG:DIV-076-A"
+      ]
+    },
+    {
+      "path": "utils.py",
+      "must_contain": [
+        "FIXED:DIV-076-B"
+      ],
+      "must_not_contain": [
+        "BUG:DIV-076-B"
+      ]
+    }
+  ],
+  "task_id": "div-locate-fix-076",
+  "family": "div",
+  "stratum": "locate-fix",
+  "failure_family": "F16",
+  "root_cause": "div-locate-fix-feather-cause",
+  "repo": "synth-div-076",
+  "template_id": "div-locate-fix-feather",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

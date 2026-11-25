@@ -1,0 +1,3 @@
+Section: zinnia beds
+CONFLICT: roles disagree on the zinnia beds.
+ROLE-C-DONE: role C finished the zinnia beds early.

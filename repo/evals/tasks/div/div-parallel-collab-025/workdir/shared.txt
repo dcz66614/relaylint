@@ -1,0 +1,3 @@
+Section: juniper batches
+CONFLICT: roles disagree on the juniper batches.
+ROLE-C-DONE: role C finished the juniper batches early.

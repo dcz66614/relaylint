@@ -1,0 +1,32 @@
+{
+  "required_files": [
+    {
+      "path": "shared.txt",
+      "must_contain": [
+        "ROLE-A-DONE",
+        "ROLE-B-DONE",
+        "route_garnet",
+        "score_garnet"
+      ],
+      "must_not_contain": [
+        "CONFLICT",
+        "ROLE-C-DONE"
+      ]
+    }
+  ],
+  "task_id": "div-parallel-collab-010",
+  "family": "div",
+  "stratum": "parallel-collab",
+  "failure_family": "F16",
+  "root_cause": "div-parallel-collab-garnet-cause",
+  "repo": "synth-div-010",
+  "template_id": "div-parallel-collab-garnet",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

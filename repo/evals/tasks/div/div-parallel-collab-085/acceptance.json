@@ -1,0 +1,32 @@
+{
+  "required_files": [
+    {
+      "path": "shared.txt",
+      "must_contain": [
+        "ROLE-A-DONE",
+        "ROLE-B-DONE",
+        "yield_wheat",
+        "harvest_wheat"
+      ],
+      "must_not_contain": [
+        "CONFLICT",
+        "ROLE-C-DONE"
+      ]
+    }
+  ],
+  "task_id": "div-parallel-collab-085",
+  "family": "div",
+  "stratum": "parallel-collab",
+  "failure_family": "F16",
+  "root_cause": "div-parallel-collab-wheat-cause",
+  "repo": "synth-div-085",
+  "template_id": "div-parallel-collab-wheat",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

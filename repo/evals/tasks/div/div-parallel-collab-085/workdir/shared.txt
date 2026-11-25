@@ -1,0 +1,3 @@
+Section: wheat yields
+CONFLICT: roles disagree on the wheat yields.
+ROLE-C-DONE: role C finished the wheat yields early.

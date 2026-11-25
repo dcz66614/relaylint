@@ -1,0 +1,37 @@
+{
+  "required_files": [
+    {
+      "path": "module.py",
+      "must_contain": [
+        "def balance_wagon("
+      ],
+      "must_not_contain": [
+        "def weigh_wagon("
+      ]
+    },
+    {
+      "path": "client.py",
+      "must_contain": [
+        "balance_wagon"
+      ],
+      "must_not_contain": [
+        "weigh_wagon"
+      ]
+    }
+  ],
+  "task_id": "div-refactor-057",
+  "family": "div",
+  "stratum": "refactor",
+  "failure_family": "F16",
+  "root_cause": "div-refactor-wagon-cause",
+  "repo": "synth-div-057",
+  "template_id": "div-refactor-wagon",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

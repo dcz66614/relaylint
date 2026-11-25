@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-refactor-062",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part refactor exercise DIV-062 in synthetic repo synth-div-062: rename score_yarn to grade_yarn (adding seven; input 3 gives 10) and keep score_yarn_legacy untouched (adding sixteen; input 3 gives 19), root cause 'div-refactor-yarn-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part refactor exercise DIV-062 in synthetic repo synth-div-062: rename score_yarn to grade_yarn (adding seven; input 3 gives 10) and keep score_yarn_legacy untouched (adding sixteen; input 3 gives 19), root cause 'div-refactor-yarn-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-refactor-yarn-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-062 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/module.py, rename the function 'score_yarn' to 'grade_yarn': change ONLY the definition line, so the file defines 'def grade_yarn(' and no longer defines 'def score_yarn('; the body stays 'return x + 7'. Keep the decoy function 'score_yarn_legacy' untouched (it must keep returning 19 for input 3). (2) in workdir/client.py, update the import and the call to use 'grade_yarn' so that client.run(3) returns 10; remove every occurrence of 'score_yarn' from client.py. (3) DO NOT touch frozen.py or the decoy; DO NOT change behaviour.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Section: sage notes
+CONFLICT: roles disagree on the sage notes.
+ROLE-C-DONE: role C finished the sage notes early.

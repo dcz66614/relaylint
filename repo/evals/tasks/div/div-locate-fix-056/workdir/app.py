@@ -1,0 +1,4 @@
+# BUG:DIV-056-A evens_bridge is wrong
+
+def evens_bridge(xs):
+    return [x for x in xs if x % 2 == 1]

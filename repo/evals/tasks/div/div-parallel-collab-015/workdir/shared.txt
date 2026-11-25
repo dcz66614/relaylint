@@ -1,0 +1,3 @@
+Section: heather labels
+CONFLICT: roles disagree on the heather labels.
+ROLE-C-DONE: role C finished the heather labels early.

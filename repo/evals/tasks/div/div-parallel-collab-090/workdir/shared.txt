@@ -1,0 +1,3 @@
+Section: yarrow doses
+CONFLICT: roles disagree on the yarrow doses.
+ROLE-C-DONE: role C finished the yarrow doses early.
