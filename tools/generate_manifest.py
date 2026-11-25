@@ -76,17 +76,30 @@ def main() -> dict:
     manifest = {
         "format_version": 2,
         "package": "RelayLint_Muse_Package",
-        "delivery_version": "1.2.3",
+        # FIX-R22: delivery_version 1.5.17 — the Coverage
+        # strict-validation validator-fix delivery (Format 1 glyph
+        # arrays must be strictly increasing; Format 2 ranges must be
+        # ordered, non-overlapping, and the first startCoverageIndex
+        # must be 0 with each later one equal to the cumulative length
+        # of the previous ranges; any anomaly fails the whole Coverage
+        # and the font fails closed via gsub_bad; no new live run, live
+        # data still v1.5.0).
+        # preregistration_version and registry_version stay 1.5.0:
+        # no v1.5.17 preregistration or task corpus exists, and the
+        # FIX-R3 rule still applies — never stamp a version that
+        # does not exist.
+        "delivery_version": "1.5.17",
         "relaylint_version": "0.1.0",
-        # FIX-R3: preregistration_version is the actual preregistration
-        # version (v1.2.2), NOT the delivery version. There is no
-        # preregistration v1.2.3; stamping one would fabricate a version
-        # that does not exist (final review R3, P2-R3-01).
-        "preregistration_version": "1.2.2",
-        "registry_version": "1.2.0",
+        # FIX-R5: preregistration_version is the actual preregistration
+        # version (v1.5.0), NOT the delivery version's older value.
+        # v1.5.0 exists (repo/evals/preregistration-v1.5.0.json); the
+        # FIX-R3 rule still applies — never stamp a version that does
+        # not exist. Registry is v1.5.0 for the same reason.
+        "preregistration_version": "1.5.0",
+        "registry_version": "1.5.0",
         "date": datetime.now(timezone.utc).date().isoformat(),
         "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "generator": "tools/generate_manifest.py (FIX-R1, FIX-R3)",
+        "generator": "tools/generate_manifest.py (FIX-R1, FIX-R3, R3, R4, FIX-R5, FIX-R6, FIX-R7)",
         "identity": {
             "vcs": {"system": "none",
                     "note": "Not a git checkout; no commit exists and none is invented. "
@@ -104,7 +117,7 @@ def main() -> dict:
             "Hashes detect accidental differences, not authenticity.",
             "Manifest and SHA256SUMS are excluded from the manifest file list.",
             "Layer definitions: DELIVERY_LAYERS.md. Excluded regenerable paths: repo/build/, "
-            "repo/demo-output/, **/__pycache__/, *.pyc.",
+            "repo/demo-output/, **/__pycache__/, **/.pytest_cache/, *.pyc.",
             "Supersedes the original 62-file manifest (2026-11-14), preserved inside the "
             "v1.2.0 delivery ZIP, not overwritten in place.",
         ],

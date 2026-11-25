@@ -9,7 +9,12 @@ table" was really only a shared convention. Import from here instead.
 from __future__ import annotations
 
 # Directory names excluded anywhere in the tree.
-EXCLUDE_DIRS = frozenset({"__pycache__", ".git"})
+# FIX-R17: ".pytest_cache" joins the list — the R15/R16 builds swept
+# pytest's cache directory into the package twice (it is regenerable
+# test-runner state, like __pycache__); excluding it here fixes the
+# leak at the shared source of truth instead of relying on a manual
+# pre-build cleanup.
+EXCLUDE_DIRS = frozenset({"__pycache__", ".git", ".pytest_cache"})
 # Path prefixes (relative to the package root) excluded from the delivery.
 EXCLUDE_PREFIXES = ("repo/build/", "repo/demo-output/")
 # File-name suffixes excluded from the delivery.
