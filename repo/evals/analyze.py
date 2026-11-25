@@ -44,6 +44,8 @@ import csv
 import json
 import math
 import random
+import re
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -183,10 +185,18 @@ def non_inferiority_verdict(cons_lo, cons_hi, discordant_total=None):
     supplied 0, so non_inferiority_verdict(0.0, 0.10) with the argument
     omitted returned "pass" although no discordant pair was evidenced.
     A verdict function must never pass on evidence it was not given.
+
+    FIX-R5 (final review R5 P2-01 = P2-R4-01): discordant_total must
+    be a non-bool integer >= 1. Python's == lets True (True == 1),
+    0.5 and "1" slip past the old `== 0` check, so an invalid
+    discordant count could return "pass" when the interval conditions
+    hold. Anything that is not a non-bool int >= 1 is inconclusive.
+    This is a validation layer only: for legal inputs (non-bool int
+    >= 1, or None/0) the output is unchanged.
     """
     if cons_lo is None or cons_hi is None:
         return "inconclusive"
-    if discordant_total is None or discordant_total == 0:
+    if type(discordant_total) is not int or discordant_total < 1:
         return "inconclusive"
     if (cons_hi - cons_lo) > CONSERVATIVE_MAX_WIDTH:
         return "inconclusive"
@@ -256,10 +266,25 @@ def read_live_results(path: Path):
     return [r for r in rows if r.get("result") is not None]
 
 
-def main(live_path=None, analysis_path=None, csv_path=None):
+def main(live_path=None, analysis_path=None, csv_path=None, preregistration_version="1.2.2"):
+    # FIX-R5 (final review R5 P2-04): preregistration_version is the
+    # EXPERIMENT's preregistration version, not the analyzer's. The
+    # statistical procedure is frozen at v1.2.2 (see the module
+    # docstring and the procedure strings below, which correctly keep
+    # saying v1.2.2), but the label on the output must name the
+    # experiment it analyzes. Default "1.2.2" keeps old re-runs
+    # byte-identical; the v1.5.0 run passes --preregistration-version 1.5.0.
     live_path = live_path or REPO / "reports" / "live" / "pilot-v1.2.0.jsonl"
     analysis_path = analysis_path or REPO / "reports" / "analysis-v1.2.0.json"
     csv_path = csv_path or REPO / "reports" / "quality-cost-v1.2.0.csv"
+    # FIX-R6 (final review R6 P2-09): a missing --live file is an error,
+    # not an empty dataset. The no_evidence report is only for a file
+    # that exists but holds no live rows (AC-34 test). Failing loudly
+    # here stops a typo'd path from silently writing a no_evidence
+    # report over real analysis files.
+    if not live_path.exists():
+        print(f"error: live results file not found: {live_path}", file=sys.stderr)
+        raise SystemExit(2)
     live = read_live_results(live_path)
     if not live:
         report = {
@@ -269,7 +294,7 @@ def main(live_path=None, analysis_path=None, csv_path=None):
                     "No curve, interval or saving is reported; the paired analysis "
                     "is defined and unit-tested (AC-34) but has no data to run on.",
             "recomputable_from": f"repo/reports/live/{live_path.name}",
-            "preregistration_version": "1.2.2",
+            "preregistration_version": preregistration_version,
             "base_n": 0, "paired_mean_difference": None,
             "bootstrap_95_ci": None, "conservative_interval": None,
             "non_inferiority": "inconclusive",
@@ -306,14 +331,35 @@ def main(live_path=None, analysis_path=None, csv_path=None):
     secondary["comparison"] = "secondary vs native_full_context (never the primary)"
     paired["secondary_comparisons"] = {SECONDARY_BASELINE: secondary}
     paired["verdict"] = "analyzed"
-    paired["preregistration_version"] = "1.2.2"
+    paired["preregistration_version"] = preregistration_version
+    # FIX-R6 (final review R6 P2-10): the note must name the experiment
+    # it analyzes. The old hardcoded text named pilot-v1.2.0.jsonl and
+    # the legacy 'native' label for every version, which is wrong for
+    # v1.3.0+ rows (they already carry 'native_full_context'). The
+    # procedure stays frozen at v1.2.2; only the provenance part is
+    # dynamic, and it is derived from the actual rows and the live
+    # filename (the collection preregistration, e.g. v1.5.0 for
+    # pilot-v1.5.0.jsonl — NOT the --preregistration-version flag,
+    # which the v1.3.0/v1.4.0 re-runs left at its 1.2.2 default).
+    # For the v1.2.0 invocation the text is byte-identical to the old
+    # note.
+    has_legacy_label = any(row.get("arm") == "native" for row in live)
+    collected = re.search(r"v(\d+\.\d+\.\d+)", live_path.stem)
+    collected_version = collected.group(1) if collected else preregistration_version
+    if has_legacy_label:
+        label_part = (f"Raw live rows ({live_path.name}) carry the legacy arm label "
+                      f"'native' (frozen at collection under preregistration "
+                      f"v{collected_version}); mapped to 'native_full_context' "
+                      f"at read time. ")
+    else:
+        label_part = (f"Raw live rows ({live_path.name}) already carry the "
+                      f"'native_full_context' arm label (collected under preregistration "
+                      f"v{collected_version}); no legacy 'native' label mapping "
+                      f"applies. ")
     paired["baseline_label_note"] = ("Primary baseline is plain_handoff (preregistration "
                                     "v1.2.2: real host native compaction never ran). "
-                                    "native_full_context is a secondary comparison. Raw live "
-                                    "rows (pilot-v1.2.0.jsonl) carry the legacy arm label "
-                                    "'native' (frozen at collection under preregistration "
-                                    "v1.2.0); mapped to 'native_full_context' at read time. "
-                                    "Numbers unchanged.")
+                                    "native_full_context is a secondary comparison. " +
+                                    label_part + "Numbers unchanged.")
     paired["supersedes"] = ("v1.1.0 live analysis (base_n=2, inconclusive) archived at "
                             "repo/reports/analysis-v1.1.0.json; v1.1.x live rows in "
                             "repo/reports/live/pilot.jsonl are never merged with v1.2.0 rows")
@@ -338,7 +384,11 @@ if __name__ == "__main__":
     parser.add_argument("--live", default=None)
     parser.add_argument("--analysis", default=None)
     parser.add_argument("--csv", default=None)
+    parser.add_argument("--preregistration-version", default="1.2.2",
+                        help="experiment preregistration version to label the output with "
+                             "(default 1.2.2; the statistical procedure stays frozen at v1.2.2)")
     args = parser.parse_args()
     main(Path(args.live) if args.live else None,
          Path(args.analysis) if args.analysis else None,
-         Path(args.csv) if args.csv else None)
+         Path(args.csv) if args.csv else None,
+         preregistration_version=args.preregistration_version)
