@@ -1,0 +1,3 @@
+Shared workspace for HAR-045.
+ROLE-A-DONE
+ROLE-B-DONE

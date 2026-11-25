@@ -1,0 +1,29 @@
+{
+  "evaluation_id": "live-hard-refactor-037-native_full_context",
+  "task_id": "hard-refactor-037",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:module.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "file:client.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "file:frozen.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "e755b89203bc239f17ab3e09b3cc59385cfe9df7840c4e1e1eef1a55ca51b562"
+}

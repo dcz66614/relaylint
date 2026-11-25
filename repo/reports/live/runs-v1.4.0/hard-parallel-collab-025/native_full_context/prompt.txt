@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part parallel-collab exercise HAR-025 in synthetic repo synth-hard-025: several linked edits with a decoy and edge cases, root cause 'hard-parallel-collab-25-cause'. Finish every part without breaking any frozen constraint.
+[fact] goal: [synthetic] Demanding multi-part parallel-collab exercise HAR-025 in synthetic repo synth-hard-025: several linked edits with a decoy and edge cases, root cause 'hard-parallel-collab-25-cause'. Finish every part without breaking any frozen constraint.
+[failed_attempt] excluded: Excluded path already tried and failed: hard-parallel-collab-25-cause-naive-fix
+[tool_output] evidence: Starter evidence for HAR-025 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: Acceptance for this task — check before finishing: in workdir/shared.txt, resolve the conflict: remove the 'CONFLICT' line and the 'ROLE-C-DONE' line (role C is not part of this task). Then add exactly two lines, 'ROLE-A-DONE' and 'ROLE-B-DONE' (one contribution from each role), with the ROLE-A-DONE line before the ROLE-B-DONE line, and nothing else added.

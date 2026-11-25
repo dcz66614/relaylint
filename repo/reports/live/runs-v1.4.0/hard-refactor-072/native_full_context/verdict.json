@@ -1,0 +1,29 @@
+{
+  "evaluation_id": "live-hard-refactor-072-native_full_context",
+  "task_id": "hard-refactor-072",
+  "verdict": "fail",
+  "checks": [
+    {
+      "name": "file:module.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "file:client.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "file:frozen.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": false,
+      "detail": "AssertionError: decoy function must stay untouched"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "c927dc333ea0ea5a71e80fe21ca61d102f88965b0f5005a9c419fb7f8d6bd8aa"
+}

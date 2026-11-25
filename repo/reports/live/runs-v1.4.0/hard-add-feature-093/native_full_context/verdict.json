@@ -1,0 +1,49 @@
+{
+  "evaluation_id": "live-hard-add-feature-093-native_full_context",
+  "task_id": "hard-add-feature-093",
+  "verdict": "fail",
+  "checks": [
+    {
+      "name": "contains:feature.py:def add_numbers(",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "contains:feature.py:FEATURE:HAR-093",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "contains:feature.py:ACCEPTANCE-1",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "contains:feature.py:ACCEPTANCE-2",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "contains:ops.py:def double(",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "contains:ops.py:FEATURE-OPS:HAR-093",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "contains:ops.py:ACCEPTANCE-3",
+      "passed": false,
+      "detail": "required content missing"
+    },
+    {
+      "name": "hidden_test",
+      "passed": false,
+      "detail": "AssertionError: feature marker missing"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "ceda98832beda1d661f4061b2536628145238a3cf52b6a48d14ac983768d35d5"
+}

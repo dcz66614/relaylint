@@ -1,0 +1,1 @@
+Done. `module.py` defines `har_007_new` and keeps `har_007_older`; `client.py` imports and calls `har_007_new`. `frozen.py` was not modified.

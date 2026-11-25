@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "live-hard-locate-fix-066-plain_handoff",
+  "task_id": "hard-locate-fix-066",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:app.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "file:utils.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "2fb3647463bb43901611408f40abd34266c85868d16ac1826d89f7f4fbb965f9"
+}

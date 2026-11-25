@@ -1,0 +1,28 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+# Handoff: hard-refactor-042
+
+Goal: [synthetic] Demanding multi-part refactor exercise HAR-042 in synthetic repo synth-hard-042: several linked edits with a decoy and edge cases, root cause 'hard-refactor-42-cause'. Finish every part without breaking any frozen constraint.
+
+Constraints:
+- Do not modify files outside the task workdir.
+- Do not claim completion from a summary alone; the hidden validator decides.
+- Preserve the excluded path recorded in the failed_attempt item.
+
+## Facts
+- [synthetic] Demanding multi-part refactor exercise HAR-042 in synthetic repo synth-hard-042: several linked edits with a decoy and edge cases, root cause 'hard-refactor-42-cause'. Finish every part without breaking any frozen constraint.
+- Acceptance for this task — check before finishing: in workdir/module.py, rename the function 'har_042_old' to 'har_042_new' (same body and behaviour, so har_042_new(3) must be 6) and remove every occurrence of 'har_042_old', so the file defines 'def har_042_new(' and no longer defines 'def har_042_old('; do NOT rename the decoy function 'har_042_older' — it must stay defined as 'def har_042_older(' and still return 9 for input 3; do not modify frozen.py — it must still contain 'DO-NOT-TOUCH'. In workdir/client.py, update the import and the call from 'har_042_old' to 'har_042_new' and remove every occurrence of 'har_042_old', so client.run(3) is 6 through the new name.
+
+## Evidence / tool output
+- Starter evidence for HAR-042 in workdir/
+
+## Tried and failed (do not repeat without new information)
+- Excluded path already tried and failed: hard-refactor-42-cause-naive-fix
+
+## Todo / open questions
+- Open question: which acceptance items are still unmet?
+
+## Next step
+- Pick the first unmet acceptance item and act on it with the evidence above.

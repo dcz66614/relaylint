@@ -1,0 +1,1 @@
+The requested edits are complete. The source check confirms `har_087_old` is gone, `har_087_older` remains, and `frozen.py` is untouched. I couldn’t run the behavior check because `python` isn’t available in the environment.

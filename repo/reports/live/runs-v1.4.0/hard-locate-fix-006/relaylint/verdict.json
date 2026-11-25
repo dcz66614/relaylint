@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "live-hard-locate-fix-006-relaylint",
+  "task_id": "hard-locate-fix-006",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:app.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "file:utils.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "da4656f1e8c7b1f66b290e09e44caf1f2a4eebc6b441deb0c3186c81a5c8e003"
+}

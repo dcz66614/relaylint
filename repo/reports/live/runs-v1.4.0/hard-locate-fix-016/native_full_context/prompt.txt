@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part locate-fix exercise HAR-016 in synthetic repo synth-hard-016: several linked edits with a decoy and edge cases, root cause 'hard-locate-fix-16-cause'. Finish every part without breaking any frozen constraint.
+[fact] goal: [synthetic] Demanding multi-part locate-fix exercise HAR-016 in synthetic repo synth-hard-016: several linked edits with a decoy and edge cases, root cause 'hard-locate-fix-16-cause'. Finish every part without breaking any frozen constraint.
+[failed_attempt] excluded: Excluded path already tried and failed: hard-locate-fix-16-cause-naive-fix
+[tool_output] evidence: Starter evidence for HAR-016 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: Acceptance for this task — check before finishing: (1) in workdir/app.py, fix total() so it returns the exact sum of its inputs: total([]) must be 0, total([5]) must be 5, total([1, 2, 3]) must be 6; remove every occurrence of the marker 'BUG:HAR-016-A' and add the exact marker 'FIXED:HAR-016-A' (for example as a comment line). Also set VERSION to 2 in app.py: remove the marker 'BUG:HAR-016-C' and add the exact marker 'FIXED:HAR-016-C'. No 'BUG:HAR-016-A' or 'BUG:HAR-016-C' text may remain in app.py. (2) in workdir/utils.py, fix double_all() so double_all([1, 2]) is [2, 4] and double_all([]) is []; remove every occurrence of 'BUG:HAR-016-B' and add the exact marker 'FIXED:HAR-016-B'. No 'BUG:HAR-016-B' text may remain in utils.py.

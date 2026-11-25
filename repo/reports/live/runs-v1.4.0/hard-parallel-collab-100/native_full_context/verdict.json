@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-hard-parallel-collab-100-native_full_context",
+  "task_id": "hard-parallel-collab-100",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:shared.txt",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "7dfc2a26337f2b9ae99785a4dc837975b0f706a09b714d77614a9fed1b4012b9"
+}

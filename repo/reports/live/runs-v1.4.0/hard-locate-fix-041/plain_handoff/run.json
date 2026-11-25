@@ -1,0 +1,23 @@
+{
+  "run_id": "live-hard-locate-fix-041-plain_handoff",
+  "task_id": "hard-locate-fix-041",
+  "task_family": "hard",
+  "arm": "plain_handoff",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 10340,
+    "tokens_used": 14633,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.4.0/hard-locate-fix-041/plain_handoff",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T12:05:45.099590Z",
+  "finished_at": "2026-11-16T12:05:55.439385Z"
+}

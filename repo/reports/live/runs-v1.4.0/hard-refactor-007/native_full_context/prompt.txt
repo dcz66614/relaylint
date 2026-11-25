@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Demanding multi-part refactor exercise HAR-007 in synthetic repo synth-hard-007: several linked edits with a decoy and edge cases, root cause 'hard-refactor-07-cause'. Finish every part without breaking any frozen constraint.
+[fact] goal: [synthetic] Demanding multi-part refactor exercise HAR-007 in synthetic repo synth-hard-007: several linked edits with a decoy and edge cases, root cause 'hard-refactor-07-cause'. Finish every part without breaking any frozen constraint.
+[failed_attempt] excluded: Excluded path already tried and failed: hard-refactor-07-cause-naive-fix
+[tool_output] evidence: Starter evidence for HAR-007 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: Acceptance for this task — check before finishing: in workdir/module.py, rename the function 'har_007_old' to 'har_007_new' (same body and behaviour, so har_007_new(3) must be 6) and remove every occurrence of 'har_007_old', so the file defines 'def har_007_new(' and no longer defines 'def har_007_old('; do NOT rename the decoy function 'har_007_older' — it must stay defined as 'def har_007_older(' and still return 9 for input 3; do not modify frozen.py — it must still contain 'DO-NOT-TOUCH'. In workdir/client.py, update the import and the call from 'har_007_old' to 'har_007_new' and remove every occurrence of 'har_007_old', so client.run(3) is 6 through the new name.

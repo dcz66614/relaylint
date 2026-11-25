@@ -1,0 +1,23 @@
+{
+  "run_id": "live-hard-review-only-054-native_full_context",
+  "task_id": "hard-review-only-054",
+  "task_family": "hard",
+  "arm": "native_full_context",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 8429,
+    "tokens_used": 14209,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.4.0/hard-review-only-054/native_full_context",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T12:35:16.878507Z",
+  "finished_at": "2026-11-16T12:35:25.307688Z"
+}

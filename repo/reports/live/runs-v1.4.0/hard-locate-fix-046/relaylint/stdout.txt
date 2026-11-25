@@ -1,0 +1,1 @@
+Updated `app.py` and `utils.py` with the requested fixes and markers. The checks couldn’t run because `python` isn’t available in the environment.

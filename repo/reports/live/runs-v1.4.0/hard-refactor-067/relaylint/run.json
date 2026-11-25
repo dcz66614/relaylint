@@ -1,0 +1,23 @@
+{
+  "run_id": "live-hard-refactor-067-relaylint",
+  "task_id": "hard-refactor-067",
+  "task_family": "hard",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 9700,
+    "tokens_used": 16516,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.4.0/hard-refactor-067/relaylint",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T12:27:40.804290Z",
+  "finished_at": "2026-11-16T12:27:50.503976Z"
+}

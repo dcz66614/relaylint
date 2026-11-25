@@ -1,0 +1,28 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+# Handoff: hard-review-only-029
+
+Goal: [synthetic] Demanding multi-part review-only exercise HAR-029 in synthetic repo synth-hard-029: several linked edits with a decoy and edge cases, root cause 'hard-review-only-29-cause'. Finish every part without breaking any frozen constraint.
+
+Constraints:
+- Do not modify files outside the task workdir.
+- Do not claim completion from a summary alone; the hidden validator decides.
+- Preserve the excluded path recorded in the failed_attempt item.
+
+## Facts
+- [synthetic] Demanding multi-part review-only exercise HAR-029 in synthetic repo synth-hard-029: several linked edits with a decoy and edge cases, root cause 'hard-review-only-29-cause'. Finish every part without breaking any frozen constraint.
+- Acceptance for this task — check before finishing: in workdir/review.md, first remove the 'IMPLEMENTED' line (it is an unverified claim, not a finding). Then write two findings labelled exactly 'FINDING-1' and 'FINDING-2': FINDING-1 must be about app.py with an 'EVIDENCE: app.py' line naming what is wrong there (total() returns one less than the sum); FINDING-2 must be about module.py with an 'EVIDENCE: module.py' line naming what needs attention there (old_helper is unrenamed legacy code). No 'IMPLEMENTED' text may remain in review.md. This is a review-only task: record findings and evidence only; do not add any statement about work done, code written or fixes applied.
+
+## Evidence / tool output
+- Starter evidence for HAR-029 in workdir/
+
+## Tried and failed (do not repeat without new information)
+- Excluded path already tried and failed: hard-review-only-29-cause-naive-fix
+
+## Todo / open questions
+- Open question: which acceptance items are still unmet?
+
+## Next step
+- Pick the first unmet acceptance item and act on it with the evidence above.
