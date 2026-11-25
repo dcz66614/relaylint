@@ -1,0 +1,23 @@
+{
+  "run_id": "live-heldout-parallel-collab-015-native_full_context",
+  "task_id": "heldout-parallel-collab-015",
+  "task_family": "heldout",
+  "arm": "native_full_context",
+  "status": "completed",
+  "result": {
+    "success": 0,
+    "observable_cost_usd": null,
+    "latency_ms": 15158,
+    "tokens_used": 13271,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "fail"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.3.0/heldout-parallel-collab-015/native_full_context",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T01:01:13.866345Z",
+  "finished_at": "2026-11-16T01:01:29.024850Z"
+}

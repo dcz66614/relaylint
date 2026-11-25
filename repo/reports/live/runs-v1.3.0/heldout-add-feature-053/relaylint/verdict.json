@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-heldout-add-feature-053-relaylint",
+  "task_id": "heldout-add-feature-053",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:feature.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "a95e84cf630b687ad61525fb9a7004f7c1787f12e7f44c9859e280eeb324cd43"
+}

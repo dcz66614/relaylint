@@ -1,0 +1,23 @@
+{
+  "run_id": "live-heldout-refactor-007-relaylint",
+  "task_id": "heldout-refactor-007",
+  "task_family": "heldout",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 10878,
+    "tokens_used": 14527,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.3.0/heldout-refactor-007/relaylint",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T01:07:37.837016Z",
+  "finished_at": "2026-11-16T01:07:48.714709Z"
+}

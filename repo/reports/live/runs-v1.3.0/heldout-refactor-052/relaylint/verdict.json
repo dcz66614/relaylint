@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-heldout-refactor-052-relaylint",
+  "task_id": "heldout-refactor-052",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:module.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "f7b0b36816eb5838783a90e036ddfbf4abb790523da4ea94c268115a7a620cba"
+}

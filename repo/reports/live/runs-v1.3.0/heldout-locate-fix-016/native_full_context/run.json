@@ -1,0 +1,23 @@
+{
+  "run_id": "live-heldout-locate-fix-016-native_full_context",
+  "task_id": "heldout-locate-fix-016",
+  "task_family": "heldout",
+  "arm": "native_full_context",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 19058,
+    "tokens_used": 27540,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.3.0/heldout-locate-fix-016/native_full_context",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T00:50:04.394679Z",
+  "finished_at": "2026-11-16T00:50:23.452672Z"
+}

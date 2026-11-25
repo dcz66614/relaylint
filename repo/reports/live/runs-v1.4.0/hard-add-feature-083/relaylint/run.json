@@ -1,0 +1,23 @@
+{
+  "run_id": "live-hard-add-feature-083-relaylint",
+  "task_id": "hard-add-feature-083",
+  "task_family": "hard",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 22520,
+    "tokens_used": 56726,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.4.0/hard-add-feature-083/relaylint",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T11:53:16.561234Z",
+  "finished_at": "2026-11-16T11:53:39.081512Z"
+}

@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-heldout-add-feature-028-plain_handoff",
+  "task_id": "heldout-add-feature-028",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:feature.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "c94c9764bab4abb52fe809b413cf51e0e638ea1c2ebb958fdef1242e2b8112e2"
+}

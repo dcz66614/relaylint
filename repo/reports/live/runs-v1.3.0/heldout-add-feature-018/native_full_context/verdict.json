@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-heldout-add-feature-018-native_full_context",
+  "task_id": "heldout-add-feature-018",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:feature.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "1555128d375a25e6394c18af3e9d87e49a8cb02777f51bb508fcb1c377d7b2eb"
+}

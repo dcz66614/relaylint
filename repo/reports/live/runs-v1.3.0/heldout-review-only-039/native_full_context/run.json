@@ -1,0 +1,23 @@
+{
+  "run_id": "live-heldout-review-only-039-native_full_context",
+  "task_id": "heldout-review-only-039",
+  "task_family": "heldout",
+  "arm": "native_full_context",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 7133,
+    "tokens_used": 14237,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.3.0/heldout-review-only-039/native_full_context",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T01:15:14.530880Z",
+  "finished_at": "2026-11-16T01:15:21.664233Z"
+}

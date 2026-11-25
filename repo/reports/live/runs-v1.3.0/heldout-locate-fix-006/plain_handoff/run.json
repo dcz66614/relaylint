@@ -1,0 +1,23 @@
+{
+  "run_id": "live-heldout-locate-fix-006-plain_handoff",
+  "task_id": "heldout-locate-fix-006",
+  "task_family": "heldout",
+  "arm": "plain_handoff",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 17936,
+    "tokens_used": 40762,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.3.0/heldout-locate-fix-006/plain_handoff",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T00:48:26.597308Z",
+  "finished_at": "2026-11-16T00:48:44.533636Z"
+}

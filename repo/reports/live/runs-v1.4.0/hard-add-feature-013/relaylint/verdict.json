@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "live-hard-add-feature-013-relaylint",
+  "task_id": "hard-add-feature-013",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:feature.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "file:ops.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "743a9dbe87a6bf958412b73010808435056f8e56fe8b0694752a5899df045278"
+}

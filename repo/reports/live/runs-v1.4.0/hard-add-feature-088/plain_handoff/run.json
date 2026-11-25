@@ -1,0 +1,23 @@
+{
+  "run_id": "live-hard-add-feature-088-plain_handoff",
+  "task_id": "hard-add-feature-088",
+  "task_family": "hard",
+  "arm": "plain_handoff",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 18052,
+    "tokens_used": 41575,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.4.0/hard-add-feature-088/plain_handoff",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T11:53:58.389318Z",
+  "finished_at": "2026-11-16T11:54:16.441306Z"
+}

@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-heldout-locate-fix-051-plain_handoff",
+  "task_id": "heldout-locate-fix-051",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:app.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "d0b5d07ac6337e6d9bcfe468fb76157445e477e90978671efb0dfd4f678bb16b"
+}

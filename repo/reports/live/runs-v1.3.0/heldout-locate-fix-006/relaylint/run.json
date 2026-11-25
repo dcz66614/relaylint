@@ -1,0 +1,23 @@
+{
+  "run_id": "live-heldout-locate-fix-006-relaylint",
+  "task_id": "heldout-locate-fix-006",
+  "task_family": "heldout",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 19496,
+    "tokens_used": 41839,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.3.0/heldout-locate-fix-006/relaylint",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T00:48:44.571388Z",
+  "finished_at": "2026-11-16T00:49:04.067259Z"
+}

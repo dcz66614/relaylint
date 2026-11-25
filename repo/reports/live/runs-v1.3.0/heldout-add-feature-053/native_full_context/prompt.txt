@@ -1,0 +1,10 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+Goal: [synthetic] Confirm and close add-feature case HEL-053 in synthetic repo synth-heldout-053: the underlying cause is 'heldout-add-feature-53-cause'. Keep every frozen constraint intact while finishing it.
+[fact] goal: [synthetic] Confirm and close add-feature case HEL-053 in synthetic repo synth-heldout-053: the underlying cause is 'heldout-add-feature-53-cause'. Keep every frozen constraint intact while finishing it.
+[failed_attempt] excluded: Excluded path already tried and failed: heldout-add-feature-53-cause-naive-fix
+[tool_output] evidence: Starter evidence for HEL-053 in workdir/
+[open_question] open: Open question: which acceptance items are still unmet?
+[fact] acceptance: Acceptance for this task — check before finishing: in workdir/feature.py, add at least one working function for the feature and include the exact markers 'FEATURE:HEL-053', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' (for example as comment lines next to the new code). The file must stay valid Python.

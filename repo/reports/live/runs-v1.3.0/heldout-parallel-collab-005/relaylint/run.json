@@ -1,0 +1,23 @@
+{
+  "run_id": "live-heldout-parallel-collab-005-relaylint",
+  "task_id": "heldout-parallel-collab-005",
+  "task_family": "heldout",
+  "arm": "relaylint",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 22355,
+    "tokens_used": 42280,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.3.0/heldout-parallel-collab-005/relaylint",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T00:59:42.209757Z",
+  "finished_at": "2026-11-16T01:00:04.565106Z"
+}

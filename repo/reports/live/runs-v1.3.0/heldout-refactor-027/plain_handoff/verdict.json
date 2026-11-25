@@ -1,0 +1,19 @@
+{
+  "evaluation_id": "live-heldout-refactor-027-plain_handoff",
+  "task_id": "heldout-refactor-027",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:module.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "c2561dd3ca7c125295d2b58cd775fe3db06b9769bb062f744051088cf74c3ac7"
+}

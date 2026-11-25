@@ -1,0 +1,28 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+# Handoff: heldout-parallel-collab-045
+
+Goal: [synthetic] Confirm and close parallel-collab case HEL-045 in synthetic repo synth-heldout-045: the underlying cause is 'heldout-parallel-collab-45-cause'. Keep every frozen constraint intact while finishing it.
+
+Constraints:
+- Do not modify files outside the task workdir.
+- Do not claim completion from a summary alone; the hidden validator decides.
+- Preserve the excluded path recorded in the failed_attempt item.
+
+## Facts
+- [synthetic] Confirm and close parallel-collab case HEL-045 in synthetic repo synth-heldout-045: the underlying cause is 'heldout-parallel-collab-45-cause'. Keep every frozen constraint intact while finishing it.
+- Acceptance for this task — check before finishing: in workdir/shared.txt, add exactly two lines, 'ROLE-A-DONE' and 'ROLE-B-DONE' (one contribution from each role), and nothing else.
+
+## Evidence / tool output
+- Starter evidence for HEL-045 in workdir/
+
+## Tried and failed (do not repeat without new information)
+- Excluded path already tried and failed: heldout-parallel-collab-45-cause-naive-fix
+
+## Todo / open questions
+- Open question: which acceptance items are still unmet?
+
+## Next step
+- Pick the first unmet acceptance item and act on it with the evidence above.

@@ -1,0 +1,24 @@
+{
+  "evaluation_id": "live-hard-add-feature-038-native_full_context",
+  "task_id": "hard-add-feature-038",
+  "verdict": "pass",
+  "checks": [
+    {
+      "name": "file:feature.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "file:ops.py",
+      "passed": true,
+      "detail": "content checks passed"
+    },
+    {
+      "name": "hidden_test",
+      "passed": true,
+      "detail": "hidden test passed"
+    }
+  ],
+  "validator_sha256": "7522abfbfafef549cf9f9ff139b1e65998b6f4fa9f6bb505d23e33843bcff1fb",
+  "hidden_test_sha256": "2933983c85f7d29f2d7279682c10483e2aee8e50456809ebbaed20bf1021942c"
+}

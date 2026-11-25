@@ -1,0 +1,28 @@
+Work in the current directory only. Complete the task in the context below by editing files in this directory. Do not modify files outside this directory. Do not write explanations or summaries; just do the work and stop.
+
+--- CONTEXT ---
+
+# Handoff: hard-add-feature-043
+
+Goal: [synthetic] Demanding multi-part add-feature exercise HAR-043 in synthetic repo synth-hard-043: several linked edits with a decoy and edge cases, root cause 'hard-add-feature-43-cause'. Finish every part without breaking any frozen constraint.
+
+Constraints:
+- Do not modify files outside the task workdir.
+- Do not claim completion from a summary alone; the hidden validator decides.
+- Preserve the excluded path recorded in the failed_attempt item.
+
+## Facts
+- [synthetic] Demanding multi-part add-feature exercise HAR-043 in synthetic repo synth-hard-043: several linked edits with a decoy and edge cases, root cause 'hard-add-feature-43-cause'. Finish every part without breaking any frozen constraint.
+- Acceptance for this task — check before finishing: (1) in workdir/feature.py, add a working function 'def add_numbers(a, b):' that returns a + b exactly: add_numbers(2, 3) must be 5, add_numbers(-1, 1) must be 0, add_numbers(0, 0) must be 0; include the exact markers 'FEATURE:HAR-043', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' (for example as comment lines next to the new code). The file must stay valid Python. (2) in workdir/ops.py, add a working function 'def double(x):' that returns x * 2 exactly: double(4) must be 8, double(0) must be 0; include the exact markers 'FEATURE-OPS:HAR-043' and 'ACCEPTANCE-3'. The file must stay valid Python.
+
+## Evidence / tool output
+- Starter evidence for HAR-043 in workdir/
+
+## Tried and failed (do not repeat without new information)
+- Excluded path already tried and failed: hard-add-feature-43-cause-naive-fix
+
+## Todo / open questions
+- Open question: which acceptance items are still unmet?
+
+## Next step
+- Pick the first unmet acceptance item and act on it with the evidence above.

@@ -1,0 +1,23 @@
+{
+  "run_id": "live-heldout-add-feature-058-plain_handoff",
+  "task_id": "heldout-add-feature-058",
+  "task_family": "heldout",
+  "arm": "plain_handoff",
+  "status": "completed",
+  "result": {
+    "success": 1,
+    "observable_cost_usd": null,
+    "latency_ms": 23209,
+    "tokens_used": 28280,
+    "tokens_estimated": false,
+    "exit_code": 0,
+    "attempts": 1,
+    "validator_verdict": "pass"
+  },
+  "source_label": "live",
+  "run_dir": "repo/reports/live/runs-v1.3.0/heldout-add-feature-058/plain_handoff",
+  "model": "gpt-6-luna",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "started_at": "2026-11-16T00:46:26.406817Z",
+  "finished_at": "2026-11-16T00:46:49.615543Z"
+}
