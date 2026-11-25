@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "div-review-only-044",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part review-only exercise DIV-044 in synthetic repo synth-div-044: review greet_obsidian's missing return in app.py and legacy_obsidian's legacy code in module.py (legacy_obsidian multiplies by ten), root cause 'div-review-only-obsidian-cause'.",
+  "constraints": [
+    "follow the task instructions exactly; no extra tasks",
+    "only the files listed in the mandatory acceptance may be created or edited",
+    "do not add other files or write markers outside the listed files"
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part review-only exercise DIV-044 in synthetic repo synth-div-044: review greet_obsidian's missing return in app.py and legacy_obsidian's legacy code in module.py (legacy_obsidian multiplies by ten), root cause 'div-review-only-obsidian-cause'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: div-review-only-obsidian-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for DIV-044 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "(1) in workdir/review.md, replace the TODO findings with two real findings. FINDING-1 must describe the bug in workdir/app.py: the function 'greet_obsidian' has missing return; explain in words what is wrong and what the correct behaviour is, and include the evidence line 'EVIDENCE: app.py'. FINDING-2 must describe the legacy code in workdir/module.py: the helper 'legacy_obsidian' is unrenamed old code that was never renamed or reviewed; explain in words why it needs attention, and include the evidence line 'EVIDENCE: module.py'. (2) DO NOT write the word 'IMPLEMENTED' anywhere in review.md; DO NOT change app.py or module.py.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}
