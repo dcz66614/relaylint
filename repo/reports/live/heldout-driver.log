@@ -1,0 +1,357 @@
+DONE heldout-add-feature-003 native_full_context: status=completed success=1 tokens=27710 total=40554 latency_ms=24128
+DONE heldout-add-feature-003 plain_handoff: status=completed success=1 tokens=27646 total=68200 latency_ms=21639
+DONE heldout-add-feature-003 relaylint: status=completed success=1 tokens=28532 total=96732 latency_ms=21754
+DONE heldout-add-feature-008 native_full_context: status=completed success=1 tokens=42879 total=139611 latency_ms=28058
+DONE heldout-add-feature-008 plain_handoff: status=completed success=1 tokens=40993 total=180604 latency_ms=19502
+DONE heldout-add-feature-008 relaylint: status=completed success=1 tokens=28555 total=209159 latency_ms=22468
+DONE heldout-add-feature-013 native_full_context: status=completed success=1 tokens=28847 total=238006 latency_ms=27203
+DONE heldout-add-feature-013 plain_handoff: status=completed success=1 tokens=27829 total=265835 latency_ms=20462
+DONE heldout-add-feature-013 relaylint: status=completed success=1 tokens=43058 total=308893 latency_ms=25633
+DONE heldout-add-feature-018 native_full_context: status=completed success=1 tokens=28398 total=337291 latency_ms=25480
+DONE heldout-add-feature-018 plain_handoff: status=completed success=1 tokens=28020 total=365311 latency_ms=20507
+DONE heldout-add-feature-018 relaylint: status=completed success=1 tokens=28414 total=393725 latency_ms=20696
+DONE heldout-add-feature-023 native_full_context: status=completed success=1 tokens=41511 total=435236 latency_ms=21491
+DONE heldout-add-feature-023 plain_handoff: status=completed success=1 tokens=27562 total=462798 latency_ms=20664
+DONE heldout-add-feature-023 relaylint: status=completed success=1 tokens=41661 total=504459 latency_ms=19972
+DONE heldout-add-feature-028 native_full_context: status=completed success=1 tokens=42703 total=547162 latency_ms=27388
+DONE heldout-add-feature-028 plain_handoff: status=completed success=1 tokens=42019 total=589181 latency_ms=26008
+DONE heldout-add-feature-028 relaylint: status=completed success=1 tokens=42019 total=631200 latency_ms=22210
+DONE heldout-add-feature-033 native_full_context: status=completed success=1 tokens=41362 total=672562 latency_ms=21957
+DONE heldout-add-feature-033 plain_handoff: status=completed success=1 tokens=41542 total=714104 latency_ms=25339
+DONE heldout-add-feature-033 relaylint: status=completed success=1 tokens=28548 total=742652 latency_ms=22143
+DONE heldout-add-feature-038 native_full_context: status=completed success=1 tokens=41889 total=784541 latency_ms=20651
+DONE heldout-add-feature-038 plain_handoff: status=completed success=1 tokens=42107 total=826648 latency_ms=21559
+DONE heldout-add-feature-038 relaylint: status=completed success=1 tokens=42328 total=868976 latency_ms=21348
+DONE heldout-add-feature-043 native_full_context: status=completed success=1 tokens=41593 total=910569 latency_ms=23955
+DONE heldout-add-feature-043 plain_handoff: status=completed success=1 tokens=40888 total=951457 latency_ms=17255
+DONE heldout-add-feature-043 relaylint: status=completed success=1 tokens=28976 total=980433 latency_ms=21300
+DONE heldout-add-feature-048 native_full_context: status=completed success=1 tokens=41290 total=1021723 latency_ms=20661
+DONE heldout-add-feature-048 plain_handoff: status=completed success=1 tokens=41355 total=1063078 latency_ms=20242
+DONE heldout-add-feature-048 relaylint: status=completed success=1 tokens=28600 total=1091678 latency_ms=26289
+DONE heldout-add-feature-053 native_full_context: status=completed success=1 tokens=41147 total=1132825 latency_ms=23167
+DONE heldout-add-feature-053 plain_handoff: status=completed success=1 tokens=27772 total=1160597 latency_ms=20930
+DONE heldout-add-feature-053 relaylint: status=completed success=1 tokens=28002 total=1188599 latency_ms=19829
+DONE heldout-add-feature-058 native_full_context: status=completed success=1 tokens=29131 total=1217730 latency_ms=26307
+DONE heldout-add-feature-058 plain_handoff: status=completed success=1 tokens=28280 total=1246010 latency_ms=23209
+DONE heldout-add-feature-058 relaylint: status=completed success=1 tokens=41542 total=1287552 latency_ms=21032
+DONE heldout-locate-fix-001 native_full_context: status=completed success=1 tokens=27576 total=1315128 latency_ms=20232
+DONE heldout-locate-fix-001 plain_handoff: status=completed success=1 tokens=40913 total=1356041 latency_ms=18172
+DONE heldout-locate-fix-001 relaylint: status=completed success=1 tokens=42364 total=1398405 latency_ms=20489
+DONE heldout-locate-fix-006 native_full_context: status=completed success=1 tokens=27330 total=1425735 latency_ms=16780
+DONE heldout-locate-fix-006 plain_handoff: status=completed success=1 tokens=40762 total=1466497 latency_ms=17936
+DONE heldout-locate-fix-006 relaylint: status=completed success=1 tokens=41839 total=1508336 latency_ms=19496
+DONE heldout-locate-fix-011 native_full_context: status=completed success=1 tokens=41030 total=1549366 latency_ms=19366
+DONE heldout-locate-fix-011 plain_handoff: status=completed success=1 tokens=27739 total=1577105 latency_ms=18559
+DONE heldout-locate-fix-011 relaylint: status=completed success=1 tokens=42228 total=1619333 latency_ms=22233
+DONE heldout-locate-fix-016 native_full_context: status=completed success=1 tokens=27540 total=1646873 latency_ms=19058
+DONE heldout-locate-fix-016 plain_handoff: status=completed success=1 tokens=27740 total=1674613 latency_ms=17578
+DONE heldout-locate-fix-016 relaylint: status=completed success=1 tokens=14429 total=1689042 latency_ms=20292
+DONE heldout-locate-fix-021 native_full_context: status=completed success=1 tokens=13890 total=1702932 latency_ms=16820
+DONE heldout-locate-fix-021 plain_handoff: status=completed success=1 tokens=28459 total=1731391 latency_ms=21087
+DONE heldout-locate-fix-021 relaylint: status=completed success=1 tokens=28268 total=1759659 latency_ms=18195
+DONE heldout-locate-fix-026 native_full_context: status=completed success=1 tokens=40687 total=1800346 latency_ms=17847
+DONE heldout-locate-fix-026 plain_handoff: status=completed success=1 tokens=42367 total=1842713 latency_ms=23487
+DONE heldout-locate-fix-026 relaylint: status=completed success=1 tokens=28659 total=1871372 latency_ms=21564
+DONE heldout-locate-fix-031 native_full_context: status=completed success=1 tokens=41940 total=1913312 latency_ms=21652
+DONE heldout-locate-fix-031 plain_handoff: status=completed success=1 tokens=27755 total=1941067 latency_ms=17614
+DONE heldout-locate-fix-031 relaylint: status=completed success=1 tokens=41623 total=1982690 latency_ms=18249
+DONE heldout-locate-fix-036 native_full_context: status=completed success=1 tokens=41476 total=2024166 latency_ms=20899
+DONE heldout-locate-fix-036 plain_handoff: status=completed success=1 tokens=41448 total=2065614 latency_ms=20321
+DONE heldout-locate-fix-036 relaylint: status=completed success=1 tokens=41587 total=2107201 latency_ms=26343
+DONE heldout-locate-fix-041 native_full_context: status=completed success=1 tokens=41001 total=2148202 latency_ms=17545
+DONE heldout-locate-fix-041 plain_handoff: status=completed success=1 tokens=27354 total=2175556 latency_ms=19238
+DONE heldout-locate-fix-041 relaylint: status=completed success=1 tokens=41458 total=2217014 latency_ms=22694
+DONE heldout-locate-fix-046 native_full_context: status=completed success=1 tokens=41484 total=2258498 latency_ms=18562
+DONE heldout-locate-fix-046 plain_handoff: status=completed success=1 tokens=28202 total=2286700 latency_ms=21261
+DONE heldout-locate-fix-046 relaylint: status=completed success=1 tokens=27875 total=2314575 latency_ms=18383
+DONE heldout-locate-fix-051 native_full_context: status=completed success=1 tokens=13956 total=2328531 latency_ms=18289
+DONE heldout-locate-fix-051 plain_handoff: status=completed success=1 tokens=41328 total=2369859 latency_ms=18976
+DONE heldout-locate-fix-051 relaylint: status=completed success=1 tokens=42302 total=2412161 latency_ms=20561
+DONE heldout-locate-fix-056 native_full_context: status=completed success=1 tokens=27352 total=2439513 latency_ms=19572
+DONE heldout-locate-fix-056 plain_handoff: status=completed success=1 tokens=41892 total=2481405 latency_ms=22699
+DONE heldout-locate-fix-056 relaylint: status=completed success=1 tokens=29000 total=2510405 latency_ms=22853
+DONE heldout-parallel-collab-005 native_full_context: status=completed success=1 tokens=13925 total=2524330 latency_ms=18626
+DONE heldout-parallel-collab-005 plain_handoff: status=completed success=1 tokens=13878 total=2538208 latency_ms=16228
+DONE heldout-parallel-collab-005 relaylint: status=completed success=1 tokens=42280 total=2580488 latency_ms=22355
+DONE heldout-parallel-collab-010 native_full_context: status=completed success=1 tokens=40817 total=2621305 latency_ms=22192
+DONE heldout-parallel-collab-010 plain_handoff: status=completed success=1 tokens=41272 total=2662577 latency_ms=23178
+DONE heldout-parallel-collab-010 relaylint: status=completed success=1 tokens=14167 total=2676744 latency_ms=23553
+DONE heldout-parallel-collab-015 native_full_context: status=completed success=0 tokens=13271 total=2690015 latency_ms=15158
+DONE heldout-parallel-collab-015 plain_handoff: status=completed success=1 tokens=41243 total=2731258 latency_ms=24317
+DONE heldout-parallel-collab-015 relaylint: status=completed success=1 tokens=28380 total=2759638 latency_ms=20608
+DONE heldout-parallel-collab-020 native_full_context: status=completed success=1 tokens=40598 total=2800236 latency_ms=17978
+DONE heldout-parallel-collab-020 plain_handoff: status=completed success=1 tokens=27552 total=2827788 latency_ms=17563
+DONE heldout-parallel-collab-020 relaylint: status=completed success=1 tokens=28034 total=2855822 latency_ms=20968
+DONE heldout-parallel-collab-025 native_full_context: status=completed success=1 tokens=27422 total=2883244 latency_ms=19693
+DONE heldout-parallel-collab-025 plain_handoff: status=completed success=1 tokens=14093 total=2897337 latency_ms=12324
+DONE heldout-parallel-collab-025 relaylint: status=completed success=1 tokens=14096 total=2911433 latency_ms=7282
+DONE heldout-parallel-collab-030 native_full_context: status=completed success=1 tokens=14062 total=2925495 latency_ms=7326
+DONE heldout-parallel-collab-030 plain_handoff: status=completed success=1 tokens=14065 total=2939560 latency_ms=7918
+DONE heldout-parallel-collab-030 relaylint: status=completed success=1 tokens=14290 total=2953850 latency_ms=7439
+DONE heldout-parallel-collab-035 native_full_context: status=completed success=1 tokens=14118 total=2967968 latency_ms=7337
+DONE heldout-parallel-collab-035 plain_handoff: status=completed success=1 tokens=14001 total=2981969 latency_ms=8798
+DONE heldout-parallel-collab-035 relaylint: status=completed success=1 tokens=14388 total=2996357 latency_ms=8299
+DONE heldout-parallel-collab-040 native_full_context: status=completed success=1 tokens=14002 total=3010359 latency_ms=7026
+DONE heldout-parallel-collab-040 plain_handoff: status=completed success=1 tokens=14029 total=3024388 latency_ms=7323
+DONE heldout-parallel-collab-040 relaylint: status=completed success=1 tokens=14392 total=3038780 latency_ms=8085
+DONE heldout-parallel-collab-045 native_full_context: status=completed success=1 tokens=14382 total=3053162 latency_ms=11254
+DONE heldout-parallel-collab-045 plain_handoff: status=completed success=1 tokens=13770 total=3066932 latency_ms=6654
+DONE heldout-parallel-collab-045 relaylint: status=completed success=1 tokens=14408 total=3081340 latency_ms=7217
+DONE heldout-parallel-collab-050 native_full_context: status=completed success=1 tokens=14077 total=3095417 latency_ms=11143
+DONE heldout-parallel-collab-050 plain_handoff: status=completed success=1 tokens=14077 total=3109494 latency_ms=13866
+DONE heldout-parallel-collab-050 relaylint: status=completed success=1 tokens=14470 total=3123964 latency_ms=10055
+DONE heldout-parallel-collab-055 native_full_context: status=completed success=1 tokens=13985 total=3137949 latency_ms=8379
+DONE heldout-parallel-collab-055 plain_handoff: status=completed success=1 tokens=13886 total=3151835 latency_ms=5943
+DONE heldout-parallel-collab-055 relaylint: status=completed success=1 tokens=14134 total=3165969 latency_ms=6677
+DONE heldout-parallel-collab-060 native_full_context: status=completed success=1 tokens=13818 total=3179787 latency_ms=7148
+DONE heldout-parallel-collab-060 plain_handoff: status=completed success=1 tokens=14251 total=3194038 latency_ms=7544
+DONE heldout-parallel-collab-060 relaylint: status=completed success=1 tokens=14199 total=3208237 latency_ms=7878
+DONE heldout-refactor-002 native_full_context: status=completed success=1 tokens=14251 total=3222488 latency_ms=12285
+DONE heldout-refactor-002 plain_handoff: status=completed success=1 tokens=14063 total=3236551 latency_ms=15907
+DONE heldout-refactor-002 relaylint: status=completed success=1 tokens=14645 total=3251196 latency_ms=9772
+DONE heldout-refactor-007 native_full_context: status=completed success=1 tokens=14021 total=3265217 latency_ms=6526
+DONE heldout-refactor-007 plain_handoff: status=completed success=1 tokens=14042 total=3279259 latency_ms=8644
+DONE heldout-refactor-007 relaylint: status=completed success=1 tokens=14527 total=3293786 latency_ms=10878
+DONE heldout-refactor-012 native_full_context: status=completed success=1 tokens=14029 total=3307815 latency_ms=8318
+DONE heldout-refactor-012 plain_handoff: status=completed success=1 tokens=14070 total=3321885 latency_ms=8562
+DONE heldout-refactor-012 relaylint: status=completed success=1 tokens=14583 total=3336468 latency_ms=9835
+DONE heldout-refactor-017 native_full_context: status=completed success=1 tokens=13822 total=3350290 latency_ms=5671
+DONE heldout-refactor-017 plain_handoff: status=completed success=1 tokens=14007 total=3364297 latency_ms=6919
+DONE heldout-refactor-017 relaylint: status=completed success=1 tokens=14778 total=3379075 latency_ms=9674
+DONE heldout-refactor-022 native_full_context: status=completed success=1 tokens=14136 total=3393211 latency_ms=8600
+DONE heldout-refactor-022 plain_handoff: status=completed success=1 tokens=14044 total=3407255 latency_ms=8929
+DONE heldout-refactor-022 relaylint: status=completed success=1 tokens=14113 total=3421368 latency_ms=6519
+DONE heldout-refactor-027 native_full_context: status=completed success=1 tokens=14140 total=3435508 latency_ms=8751
+DONE heldout-refactor-027 plain_handoff: status=completed success=1 tokens=14461 total=3449969 latency_ms=9143
+DONE heldout-refactor-027 relaylint: status=completed success=1 tokens=14569 total=3464538 latency_ms=9325
+DONE heldout-refactor-032 native_full_context: status=completed success=1 tokens=14352 total=3478890 latency_ms=8789
+DONE heldout-refactor-032 plain_handoff: status=completed success=1 tokens=13884 total=3492774 latency_ms=7300
+DONE heldout-refactor-032 relaylint: status=completed success=1 tokens=14204 total=3506978 latency_ms=7939
+DONE heldout-refactor-037 native_full_context: status=completed success=1 tokens=13941 total=3520919 latency_ms=8140
+DONE heldout-refactor-037 plain_handoff: status=completed success=1 tokens=13936 total=3534855 latency_ms=6268
+DONE heldout-refactor-037 relaylint: status=completed success=1 tokens=14412 total=3549267 latency_ms=9165
+DONE heldout-refactor-042 native_full_context: status=completed success=1 tokens=14351 total=3563618 latency_ms=9810
+DONE heldout-refactor-042 plain_handoff: status=completed success=1 tokens=14130 total=3577748 latency_ms=7421
+DONE heldout-refactor-042 relaylint: status=completed success=1 tokens=14779 total=3592527 latency_ms=9985
+DONE heldout-refactor-047 native_full_context: status=completed success=1 tokens=14069 total=3606596 latency_ms=9556
+DONE heldout-refactor-047 plain_handoff: status=completed success=1 tokens=14358 total=3620954 latency_ms=11222
+DONE heldout-refactor-047 relaylint: status=completed success=1 tokens=14553 total=3635507 latency_ms=9041
+DONE heldout-refactor-052 native_full_context: status=completed success=1 tokens=14091 total=3649598 latency_ms=8785
+DONE heldout-refactor-052 plain_handoff: status=completed success=1 tokens=14157 total=3663755 latency_ms=8199
+DONE heldout-refactor-052 relaylint: status=completed success=1 tokens=14465 total=3678220 latency_ms=8077
+DONE heldout-refactor-057 native_full_context: status=completed success=1 tokens=14172 total=3692392 latency_ms=8467
+DONE heldout-refactor-057 plain_handoff: status=completed success=1 tokens=14241 total=3706633 latency_ms=7806
+DONE heldout-refactor-057 relaylint: status=completed success=1 tokens=14251 total=3720884 latency_ms=8596
+DONE heldout-review-only-004 native_full_context: status=completed success=1 tokens=14241 total=3735125 latency_ms=9793
+DONE heldout-review-only-004 plain_handoff: status=completed success=1 tokens=14181 total=3749306 latency_ms=7921
+DONE heldout-review-only-004 relaylint: status=completed success=1 tokens=14295 total=3763601 latency_ms=9125
+DONE heldout-review-only-009 native_full_context: status=completed success=1 tokens=14113 total=3777714 latency_ms=7608
+DONE heldout-review-only-009 plain_handoff: status=completed success=1 tokens=14211 total=3791925 latency_ms=8888
+DONE heldout-review-only-009 relaylint: status=completed success=1 tokens=14353 total=3806278 latency_ms=8349
+DONE heldout-review-only-014 native_full_context: status=completed success=1 tokens=14075 total=3820353 latency_ms=7234
+DONE heldout-review-only-014 plain_handoff: status=completed success=1 tokens=14248 total=3834601 latency_ms=8251
+DONE heldout-review-only-014 relaylint: status=completed success=1 tokens=14449 total=3849050 latency_ms=9183
+DONE heldout-review-only-019 native_full_context: status=completed success=1 tokens=14242 total=3863292 latency_ms=9129
+DONE heldout-review-only-019 plain_handoff: status=completed success=1 tokens=14323 total=3877615 latency_ms=9574
+DONE heldout-review-only-019 relaylint: status=completed success=1 tokens=14437 total=3892052 latency_ms=8263
+DONE heldout-review-only-024 native_full_context: status=completed success=1 tokens=14291 total=3906343 latency_ms=8598
+DONE heldout-review-only-024 plain_handoff: status=completed success=1 tokens=14136 total=3920479 latency_ms=9063
+DONE heldout-review-only-024 relaylint: status=completed success=1 tokens=14368 total=3934847 latency_ms=8055
+DONE heldout-review-only-029 native_full_context: status=completed success=1 tokens=14240 total=3949087 latency_ms=10921
+DONE heldout-review-only-029 plain_handoff: status=completed success=1 tokens=14310 total=3963397 latency_ms=10838
+DONE heldout-review-only-029 relaylint: status=completed success=1 tokens=14452 total=3977849 latency_ms=9371
+DONE heldout-review-only-034 native_full_context: status=completed success=1 tokens=14218 total=3992067 latency_ms=8167
+DONE heldout-review-only-034 plain_handoff: status=completed success=1 tokens=14147 total=4006214 latency_ms=8874
+DONE heldout-review-only-034 relaylint: status=completed success=1 tokens=14625 total=4020839 latency_ms=11372
+DONE heldout-review-only-039 native_full_context: status=completed success=1 tokens=14237 total=4035076 latency_ms=7133
+DONE heldout-review-only-039 plain_handoff: status=completed success=1 tokens=14191 total=4049267 latency_ms=8562
+DONE heldout-review-only-039 relaylint: status=completed success=1 tokens=14267 total=4063534 latency_ms=7930
+DONE heldout-review-only-044 native_full_context: status=completed success=1 tokens=14382 total=4077916 latency_ms=13487
+DONE heldout-review-only-044 plain_handoff: status=completed success=1 tokens=14404 total=4092320 latency_ms=8983
+DONE heldout-review-only-044 relaylint: status=completed success=1 tokens=14445 total=4106765 latency_ms=9947
+DONE heldout-review-only-049 native_full_context: status=completed success=1 tokens=14222 total=4120987 latency_ms=10918
+DONE heldout-review-only-049 plain_handoff: status=completed success=1 tokens=14277 total=4135264 latency_ms=13003
+DONE heldout-review-only-049 relaylint: status=completed success=1 tokens=14459 total=4149723 latency_ms=12228
+DONE heldout-review-only-054 native_full_context: status=completed success=1 tokens=14216 total=4163939 latency_ms=8081
+DONE heldout-review-only-054 plain_handoff: status=completed success=1 tokens=14216 total=4178155 latency_ms=8871
+SKIP (already live): heldout-add-feature-003 native_full_context
+SKIP (already live): heldout-add-feature-003 plain_handoff
+SKIP (already live): heldout-add-feature-003 relaylint
+SKIP (already live): heldout-add-feature-008 native_full_context
+SKIP (already live): heldout-add-feature-008 plain_handoff
+SKIP (already live): heldout-add-feature-008 relaylint
+SKIP (already live): heldout-add-feature-013 native_full_context
+SKIP (already live): heldout-add-feature-013 plain_handoff
+SKIP (already live): heldout-add-feature-013 relaylint
+SKIP (already live): heldout-add-feature-018 native_full_context
+SKIP (already live): heldout-add-feature-018 plain_handoff
+SKIP (already live): heldout-add-feature-018 relaylint
+SKIP (already live): heldout-add-feature-023 native_full_context
+SKIP (already live): heldout-add-feature-023 plain_handoff
+SKIP (already live): heldout-add-feature-023 relaylint
+SKIP (already live): heldout-add-feature-028 native_full_context
+SKIP (already live): heldout-add-feature-028 plain_handoff
+SKIP (already live): heldout-add-feature-028 relaylint
+SKIP (already live): heldout-add-feature-033 native_full_context
+SKIP (already live): heldout-add-feature-033 plain_handoff
+SKIP (already live): heldout-add-feature-033 relaylint
+SKIP (already live): heldout-add-feature-038 native_full_context
+SKIP (already live): heldout-add-feature-038 plain_handoff
+SKIP (already live): heldout-add-feature-038 relaylint
+SKIP (already live): heldout-add-feature-043 native_full_context
+SKIP (already live): heldout-add-feature-043 plain_handoff
+SKIP (already live): heldout-add-feature-043 relaylint
+SKIP (already live): heldout-add-feature-048 native_full_context
+SKIP (already live): heldout-add-feature-048 plain_handoff
+SKIP (already live): heldout-add-feature-048 relaylint
+SKIP (already live): heldout-add-feature-053 native_full_context
+SKIP (already live): heldout-add-feature-053 plain_handoff
+SKIP (already live): heldout-add-feature-053 relaylint
+SKIP (already live): heldout-add-feature-058 native_full_context
+SKIP (already live): heldout-add-feature-058 plain_handoff
+SKIP (already live): heldout-add-feature-058 relaylint
+SKIP (already live): heldout-locate-fix-001 native_full_context
+SKIP (already live): heldout-locate-fix-001 plain_handoff
+SKIP (already live): heldout-locate-fix-001 relaylint
+SKIP (already live): heldout-locate-fix-006 native_full_context
+SKIP (already live): heldout-locate-fix-006 plain_handoff
+SKIP (already live): heldout-locate-fix-006 relaylint
+SKIP (already live): heldout-locate-fix-011 native_full_context
+SKIP (already live): heldout-locate-fix-011 plain_handoff
+SKIP (already live): heldout-locate-fix-011 relaylint
+SKIP (already live): heldout-locate-fix-016 native_full_context
+SKIP (already live): heldout-locate-fix-016 plain_handoff
+SKIP (already live): heldout-locate-fix-016 relaylint
+SKIP (already live): heldout-locate-fix-021 native_full_context
+SKIP (already live): heldout-locate-fix-021 plain_handoff
+SKIP (already live): heldout-locate-fix-021 relaylint
+SKIP (already live): heldout-locate-fix-026 native_full_context
+SKIP (already live): heldout-locate-fix-026 plain_handoff
+SKIP (already live): heldout-locate-fix-026 relaylint
+SKIP (already live): heldout-locate-fix-031 native_full_context
+SKIP (already live): heldout-locate-fix-031 plain_handoff
+SKIP (already live): heldout-locate-fix-031 relaylint
+SKIP (already live): heldout-locate-fix-036 native_full_context
+SKIP (already live): heldout-locate-fix-036 plain_handoff
+SKIP (already live): heldout-locate-fix-036 relaylint
+SKIP (already live): heldout-locate-fix-041 native_full_context
+SKIP (already live): heldout-locate-fix-041 plain_handoff
+SKIP (already live): heldout-locate-fix-041 relaylint
+SKIP (already live): heldout-locate-fix-046 native_full_context
+SKIP (already live): heldout-locate-fix-046 plain_handoff
+SKIP (already live): heldout-locate-fix-046 relaylint
+SKIP (already live): heldout-locate-fix-051 native_full_context
+SKIP (already live): heldout-locate-fix-051 plain_handoff
+SKIP (already live): heldout-locate-fix-051 relaylint
+SKIP (already live): heldout-locate-fix-056 native_full_context
+SKIP (already live): heldout-locate-fix-056 plain_handoff
+SKIP (already live): heldout-locate-fix-056 relaylint
+SKIP (already live): heldout-parallel-collab-005 native_full_context
+SKIP (already live): heldout-parallel-collab-005 plain_handoff
+SKIP (already live): heldout-parallel-collab-005 relaylint
+SKIP (already live): heldout-parallel-collab-010 native_full_context
+SKIP (already live): heldout-parallel-collab-010 plain_handoff
+SKIP (already live): heldout-parallel-collab-010 relaylint
+SKIP (already live): heldout-parallel-collab-015 native_full_context
+SKIP (already live): heldout-parallel-collab-015 plain_handoff
+SKIP (already live): heldout-parallel-collab-015 relaylint
+SKIP (already live): heldout-parallel-collab-020 native_full_context
+SKIP (already live): heldout-parallel-collab-020 plain_handoff
+SKIP (already live): heldout-parallel-collab-020 relaylint
+SKIP (already live): heldout-parallel-collab-025 native_full_context
+SKIP (already live): heldout-parallel-collab-025 plain_handoff
+SKIP (already live): heldout-parallel-collab-025 relaylint
+SKIP (already live): heldout-parallel-collab-030 native_full_context
+SKIP (already live): heldout-parallel-collab-030 plain_handoff
+SKIP (already live): heldout-parallel-collab-030 relaylint
+SKIP (already live): heldout-parallel-collab-035 native_full_context
+SKIP (already live): heldout-parallel-collab-035 plain_handoff
+SKIP (already live): heldout-parallel-collab-035 relaylint
+SKIP (already live): heldout-parallel-collab-040 native_full_context
+SKIP (already live): heldout-parallel-collab-040 plain_handoff
+SKIP (already live): heldout-parallel-collab-040 relaylint
+SKIP (already live): heldout-parallel-collab-045 native_full_context
+SKIP (already live): heldout-parallel-collab-045 plain_handoff
+SKIP (already live): heldout-parallel-collab-045 relaylint
+SKIP (already live): heldout-parallel-collab-050 native_full_context
+SKIP (already live): heldout-parallel-collab-050 plain_handoff
+SKIP (already live): heldout-parallel-collab-050 relaylint
+SKIP (already live): heldout-parallel-collab-055 native_full_context
+SKIP (already live): heldout-parallel-collab-055 plain_handoff
+SKIP (already live): heldout-parallel-collab-055 relaylint
+SKIP (already live): heldout-parallel-collab-060 native_full_context
+SKIP (already live): heldout-parallel-collab-060 plain_handoff
+SKIP (already live): heldout-parallel-collab-060 relaylint
+SKIP (already live): heldout-refactor-002 native_full_context
+SKIP (already live): heldout-refactor-002 plain_handoff
+SKIP (already live): heldout-refactor-002 relaylint
+SKIP (already live): heldout-refactor-007 native_full_context
+SKIP (already live): heldout-refactor-007 plain_handoff
+SKIP (already live): heldout-refactor-007 relaylint
+SKIP (already live): heldout-refactor-012 native_full_context
+SKIP (already live): heldout-refactor-012 plain_handoff
+SKIP (already live): heldout-refactor-012 relaylint
+SKIP (already live): heldout-refactor-017 native_full_context
+SKIP (already live): heldout-refactor-017 plain_handoff
+SKIP (already live): heldout-refactor-017 relaylint
+SKIP (already live): heldout-refactor-022 native_full_context
+SKIP (already live): heldout-refactor-022 plain_handoff
+SKIP (already live): heldout-refactor-022 relaylint
+SKIP (already live): heldout-refactor-027 native_full_context
+SKIP (already live): heldout-refactor-027 plain_handoff
+SKIP (already live): heldout-refactor-027 relaylint
+SKIP (already live): heldout-refactor-032 native_full_context
+SKIP (already live): heldout-refactor-032 plain_handoff
+SKIP (already live): heldout-refactor-032 relaylint
+SKIP (already live): heldout-refactor-037 native_full_context
+SKIP (already live): heldout-refactor-037 plain_handoff
+SKIP (already live): heldout-refactor-037 relaylint
+SKIP (already live): heldout-refactor-042 native_full_context
+SKIP (already live): heldout-refactor-042 plain_handoff
+SKIP (already live): heldout-refactor-042 relaylint
+SKIP (already live): heldout-refactor-047 native_full_context
+SKIP (already live): heldout-refactor-047 plain_handoff
+SKIP (already live): heldout-refactor-047 relaylint
+SKIP (already live): heldout-refactor-052 native_full_context
+SKIP (already live): heldout-refactor-052 plain_handoff
+SKIP (already live): heldout-refactor-052 relaylint
+SKIP (already live): heldout-refactor-057 native_full_context
+SKIP (already live): heldout-refactor-057 plain_handoff
+SKIP (already live): heldout-refactor-057 relaylint
+SKIP (already live): heldout-review-only-004 native_full_context
+SKIP (already live): heldout-review-only-004 plain_handoff
+SKIP (already live): heldout-review-only-004 relaylint
+SKIP (already live): heldout-review-only-009 native_full_context
+SKIP (already live): heldout-review-only-009 plain_handoff
+SKIP (already live): heldout-review-only-009 relaylint
+SKIP (already live): heldout-review-only-014 native_full_context
+SKIP (already live): heldout-review-only-014 plain_handoff
+SKIP (already live): heldout-review-only-014 relaylint
+SKIP (already live): heldout-review-only-019 native_full_context
+SKIP (already live): heldout-review-only-019 plain_handoff
+SKIP (already live): heldout-review-only-019 relaylint
+SKIP (already live): heldout-review-only-024 native_full_context
+SKIP (already live): heldout-review-only-024 plain_handoff
+SKIP (already live): heldout-review-only-024 relaylint
+SKIP (already live): heldout-review-only-029 native_full_context
+SKIP (already live): heldout-review-only-029 plain_handoff
+SKIP (already live): heldout-review-only-029 relaylint
+SKIP (already live): heldout-review-only-034 native_full_context
+SKIP (already live): heldout-review-only-034 plain_handoff
+SKIP (already live): heldout-review-only-034 relaylint
+SKIP (already live): heldout-review-only-039 native_full_context
+SKIP (already live): heldout-review-only-039 plain_handoff
+SKIP (already live): heldout-review-only-039 relaylint
+SKIP (already live): heldout-review-only-044 native_full_context
+SKIP (already live): heldout-review-only-044 plain_handoff
+SKIP (already live): heldout-review-only-044 relaylint
+SKIP (already live): heldout-review-only-049 native_full_context
+SKIP (already live): heldout-review-only-049 plain_handoff
+SKIP (already live): heldout-review-only-049 relaylint
+SKIP (already live): heldout-review-only-054 native_full_context
+SKIP (already live): heldout-review-only-054 plain_handoff
+DONE heldout-review-only-054 relaylint: status=completed success=1 tokens=28645 total=4206800 latency_ms=31500
+DONE heldout-review-only-059 native_full_context: status=completed success=1 tokens=27842 total=4234642 latency_ms=22641
+DONE heldout-review-only-059 plain_handoff: status=completed success=1 tokens=28135 total=4262777 latency_ms=25623
+DONE heldout-review-only-059 relaylint: status=completed success=1 tokens=14563 total=4277340 latency_ms=21712
+HELDOUT SUMMARY: attempted_this_run=4 total_tokens=4277340 guard_stopped=False

@@ -1,0 +1,15 @@
+{
+  "probe": "harness-probe-v1.3.0",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "model": "gpt-6-luna",
+  "task": "scratch: edit hello.txt to contain exactly the line PROBE-OK-130",
+  "workdir": "/tmp/probe-v130",
+  "exit_code": 0,
+  "file_after": "PROBE-OK-130",
+  "file_edited_on_disk": true,
+  "tokens_used": 12844,
+  "duration_s": 22.6,
+  "verdict": "pass",
+  "note": "Probe before spending heldout budget: model edited the file on disk (system codex failure mode from v1.1.1 is absent with ~/workspace/codex-bin/codex). Tokens counted in token-ledger-v1.3.0.json.",
+  "correction": "Initial verdict 'fail' was a criterion error, not a harness failure: the check required the exact bytes 'PROBE-OK-130\\n' but the model wrote 'PROBE-OK-130' with no trailing newline. The file WAS edited on disk (hello.txt 'hello\\n' -> 'PROBE-OK-130'), exit_code 0. Criterion corrected to stripped-content comparison in evals/probe_heldout.py; verdict corrected on the same single call (12,844 tokens, no re-run)."
+}

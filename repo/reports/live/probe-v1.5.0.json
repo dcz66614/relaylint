@@ -1,0 +1,14 @@
+{
+  "probe": "harness-probe-v1.5.0",
+  "codex_binary": "/home/hatch/workspace/codex-bin/codex",
+  "model": "gpt-6-luna",
+  "task": "scratch: edit hello.txt to contain exactly the line PROBE-OK-150",
+  "workdir": "/tmp/probe-v150",
+  "exit_code": 0,
+  "file_after": "PROBE-OK-150",
+  "file_edited_on_disk": true,
+  "tokens_used": 25561,
+  "duration_s": 26.8,
+  "verdict": "pass",
+  "note": "Probe before spending heldout budget: model edited the file on disk (system codex failure mode from v1.1.1 is absent with ~/workspace/codex-bin/codex). Tokens counted in token-ledger-v1.5.0.json (ledger-safe: existing ledger kept, repeat probe not double-counted)."
+}
