@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "task_id": "heldout-add-feature-053",
-  "revision": 1,
+  "revision": 2,
   "goal": "[synthetic] Confirm and close add-feature case HEL-053 in synthetic repo synth-heldout-053: the underlying cause is 'heldout-add-feature-53-cause'. Keep every frozen constraint intact while finishing it.",
   "constraints": [
     "Do not modify files outside the task workdir.",
@@ -53,6 +53,19 @@
         "reviewer"
       ],
       "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: in workdir/feature.py, add at least one working function for the feature and include the exact markers 'FEATURE:HEL-053', 'ACCEPTANCE-1' and 'ACCEPTANCE-2' (for example as comment lines next to the new code). The file must stay valid Python.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
       "depends_on": [
         "goal"
       ]

@@ -16,6 +16,7 @@
   "failure_family": "F16",
   "root_cause": "heldout-add-feature-43-cause",
   "repo": "synth-heldout-043",
+  "template_id": "heldout-add-feature",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",

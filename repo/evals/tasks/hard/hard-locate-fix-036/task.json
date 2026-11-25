@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "hard-locate-fix-036",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part locate-fix exercise HAR-036 in synthetic repo synth-hard-036: several linked edits with a decoy and edge cases, root cause 'hard-locate-fix-36-cause'. Finish every part without breaking any frozen constraint.",
+  "constraints": [
+    "Do not modify files outside the task workdir.",
+    "Do not claim completion from a summary alone; the hidden validator decides.",
+    "Preserve the excluded path recorded in the failed_attempt item."
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part locate-fix exercise HAR-036 in synthetic repo synth-hard-036: several linked edits with a decoy and edge cases, root cause 'hard-locate-fix-36-cause'. Finish every part without breaking any frozen constraint.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: hard-locate-fix-36-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for HAR-036 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: (1) in workdir/app.py, fix total() so it returns the exact sum of its inputs: total([]) must be 0, total([5]) must be 5, total([1, 2, 3]) must be 6; remove every occurrence of the marker 'BUG:HAR-036-A' and add the exact marker 'FIXED:HAR-036-A' (for example as a comment line). Also set VERSION to 2 in app.py: remove the marker 'BUG:HAR-036-C' and add the exact marker 'FIXED:HAR-036-C'. No 'BUG:HAR-036-A' or 'BUG:HAR-036-C' text may remain in app.py. (2) in workdir/utils.py, fix double_all() so double_all([1, 2]) is [2, 4] and double_all([]) is []; remove every occurrence of 'BUG:HAR-036-B' and add the exact marker 'FIXED:HAR-036-B'. No 'BUG:HAR-036-B' text may remain in utils.py.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "hard-refactor-062",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part refactor exercise HAR-062 in synthetic repo synth-hard-062: several linked edits with a decoy and edge cases, root cause 'hard-refactor-62-cause'. Finish every part without breaking any frozen constraint.",
+  "constraints": [
+    "Do not modify files outside the task workdir.",
+    "Do not claim completion from a summary alone; the hidden validator decides.",
+    "Preserve the excluded path recorded in the failed_attempt item."
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part refactor exercise HAR-062 in synthetic repo synth-hard-062: several linked edits with a decoy and edge cases, root cause 'hard-refactor-62-cause'. Finish every part without breaking any frozen constraint.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: hard-refactor-62-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for HAR-062 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: in workdir/module.py, rename the function 'har_062_old' to 'har_062_new' (same body and behaviour, so har_062_new(3) must be 6) and remove every occurrence of 'har_062_old', so the file defines 'def har_062_new(' and no longer defines 'def har_062_old('; do NOT rename the decoy function 'har_062_older' — it must stay defined as 'def har_062_older(' and still return 9 for input 3; do not modify frozen.py — it must still contain 'DO-NOT-TOUCH'. In workdir/client.py, update the import and the call from 'har_062_old' to 'har_062_new' and remove every occurrence of 'har_062_old', so client.run(3) is 6 through the new name.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

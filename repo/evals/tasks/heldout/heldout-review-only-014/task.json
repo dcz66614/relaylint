@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "task_id": "heldout-review-only-014",
-  "revision": 1,
+  "revision": 2,
   "goal": "[synthetic] Confirm and close review-only case HEL-014 in synthetic repo synth-heldout-014: the underlying cause is 'heldout-review-only-14-cause'. Keep every frozen constraint intact while finishing it.",
   "constraints": [
     "Do not modify files outside the task workdir.",
@@ -53,6 +53,19 @@
         "reviewer"
       ],
       "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: in workdir/review.md, write two findings labelled exactly 'FINDING-1' and 'FINDING-2', each followed by an 'EVIDENCE:' line naming the workdir file the finding is based on (base the findings on what is actually in the workdir: the draft currently records no findings and no evidence references — record that gap and what is missing). This is a review-only task: record findings and evidence only; do not add any statement about work done, code written or fixes applied.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
       "depends_on": [
         "goal"
       ]

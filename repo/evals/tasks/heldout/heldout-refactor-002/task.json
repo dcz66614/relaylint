@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "task_id": "heldout-refactor-002",
-  "revision": 1,
+  "revision": 2,
   "goal": "[synthetic] Confirm and close refactor case HEL-002 in synthetic repo synth-heldout-002: the underlying cause is 'heldout-refactor-02-cause'. Keep every frozen constraint intact while finishing it.",
   "constraints": [
     "Do not modify files outside the task workdir.",
@@ -53,6 +53,19 @@
         "reviewer"
       ],
       "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: in workdir/module.py, rename the function 'HEL-002_old' to 'HEL-002_new' (same body and behaviour) and remove every occurrence of 'HEL-002_old', so the file defines 'def HEL-002_new(' and no longer defines 'def HEL-002_old('; do not modify frozen.py — it must still contain 'DO-NOT-TOUCH'.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
       "depends_on": [
         "goal"
       ]

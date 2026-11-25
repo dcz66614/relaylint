@@ -1,0 +1,30 @@
+{
+  "required_files": [
+    {
+      "path": "shared.txt",
+      "must_contain": [
+        "ROLE-A-DONE",
+        "ROLE-B-DONE"
+      ],
+      "must_not_contain": [
+        "CONFLICT",
+        "ROLE-C-DONE"
+      ]
+    }
+  ],
+  "task_id": "hard-parallel-collab-075",
+  "family": "hard",
+  "stratum": "parallel-collab",
+  "failure_family": "F16",
+  "root_cause": "hard-parallel-collab-75-cause",
+  "repo": "synth-hard-075",
+  "template_id": "hard-parallel-collab",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

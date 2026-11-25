@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "task_id": "heldout-parallel-collab-010",
-  "revision": 1,
+  "revision": 2,
   "goal": "[synthetic] Confirm and close parallel-collab case HEL-010 in synthetic repo synth-heldout-010: the underlying cause is 'heldout-parallel-collab-10-cause'. Keep every frozen constraint intact while finishing it.",
   "constraints": [
     "Do not modify files outside the task workdir.",
@@ -53,6 +53,19 @@
         "reviewer"
       ],
       "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: in workdir/shared.txt, add exactly two lines, 'ROLE-A-DONE' and 'ROLE-B-DONE' (one contribution from each role), and nothing else.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
       "depends_on": [
         "goal"
       ]

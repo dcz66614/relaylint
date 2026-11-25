@@ -1,0 +1,50 @@
+# FINAL_REVIEW_R23 — RelayLint v1.5.17 (fifth conversation, round 3)
+
+- Reviewer: GPT-6 + Extra High (verified in the interface before sending: GPT-6 selected, GPT-5.6 Sol not selected; Extra High, 4 of 5, shown on the slider and the input-box button).
+- Conversation: FIFTH conversation, same as R21/R22, https://chatgpt.com/g/g-p-6ade5013e8ec8191b55dca46c27772e1-agent-project-automatic/c/6afc7053-81ec-83eb-977e-e1712ee5ee88 .
+- Runtime: message sent ~17:48 GMT 2026-11-17; reviewer replied after ~21 minutes of work; task completed 18:19 GMT (runtime-measured 31m). No "Error in message stream", no retry needed. Between rounds the browser tab had been reset; the same conversation URL was reopened and the message sent inside it (conversation name "RelayLint终审评审" unchanged).
+
+## FINAL_VERDICT: PASS — v1.5.17. P1-01 CLOSED.
+
+PASS scope: engineering fixes + offline engineering acceptance + delivery integrity only. NOT confirmatory non-inferiority, cross-platform execution, real-browser rendering, or cost-advantage proof. R4 PASS for v1.2.3 unaffected.
+
+## 1. Delivery identity: PASS (independently verified)
+
+ZIP 7,869 entries, 9,655,084 bytes, SHA-256 ec3822160412c8e6e0a222de5b114bef48339efe344fd7e953e5d7743197e097, testzip clean. Manifest 7,867 files / 31,009,994 bytes, SHA-256 c3e09bc427d51b480c8c2211ba8c4ac0d1df0cfc9a26e793e4eea6aee85510ae, delivery_version 1.5.17, preregistration/registry still 1.5.0; all 7,867 file hashes and sizes verified item by item; 0 cache-directory entries; ZIP MANIFEST.json byte-identical to the Drive copy; Drive folder actually 178 files; v1.5.16 original RC independently retained. Diff dual-caliber verified: Manifest +6/−0/改29, ZIP content +6/−0/改31, the 6 added items matching the delivery note, the extra 2 changes still MANIFEST.json and SHA256SUMS.txt. No P0, no P1.
+
+## 2. Coverage fix: source check PASS
+
+Reviewer read `repo/evals/div_scenarios.py` directly from the v1.5.17 ZIP: `_gsub_coverage()` contains all three required checks — Format 1 adjacent glyph IDs strictly increasing; Format 2 requires `lo > prev_hi`, blocking overlap and out-of-order ranges; Format 2 requires `startCoverageIndex == expected`, starting at 0 and accumulating by previous range lengths; any anomaly returns None instead of a partial result. `_gsub_single()` unchanged; reviewer judged that decision logically sound (with a strictly increasing coverage, `dict(zip(cov, subs))` can no longer see duplicate keys) while stressing that a source check alone cannot substitute for independent adversarial testing.
+
+## 3. Original R22 attack fonts independently reproduced (key point)
+
+The reviewer located the ORIGINAL R22 reproduction package generated in the previous round but never uploaded to Drive, and did NOT rely only on the main session's reconstructed fonts. Using the three original attack fonts against the real hidden_test.py of v1.5.16 and v1.5.17 (20 review-only tasks × 3 attacks): v1.5.16 wrongly accepted 120/120; v1.5.17 wrongly accepted 0/60 — each attack 20/20 bypass on the old version, 0/20 on the new. System HarfBuzz + FreeType: F2_OVERLAP 9 × gid 8, 0 pixels; F2_BAD_INDEX 9 × gid 15, 0 pixels; F1_DUP 9 × gid 8, 0 pixels; all three fonts' whole-font checksum 0xB1B0AFBA. Legal positive controls: Format 1 legal visible 9 × gid 97, 36 pixels; Format 2 legal visible 9 × gid 97, 36 pixels; Format 2 legal hidden 9 × gid 96, 0 pixels; index-jump probe 9 × gid 97, 36 pixels yet the validator still rejects that structurally illegal font — reviewer notes this matters: the new implementation does not decide legality from HarfBuzz's final rendering, it insists on fail-closed for illegal Coverage. System-font-index path: the three original fonts placed in a temporary HOME's .fonts directory and tested through the validator's real system-font index path (no @font-face), 60/60 correctly rejected (each attack 20/20 bypass on v1.5.16, 0/20 on v1.5.17).
+
+## 4. Other independent adversarial and regression results
+
+Using v1.5.17's div_negative_controls.py constructor against the real hidden_test.py of both versions, the new attack variants came out 200/200 as expected: Format 2 overlap and FFS variants 40/40 rejected; Format 2 wrong-index and FFS variants 40/40 rejected; Format 1 duplicate and FFS variants 40/40 rejected; legal-hidden control and index-jump 40/40 rejected; Format 1/2 legal-visible positives 40/40 passed; the old version wrongly accepted all 120 actual attack variants; both extra fail-closed probes rejected. Historical regression batteries independently run, all passing: R22 242/242 (90 positive + 152 attack), R21 232/232, R20 217/217, R19 204/204, R18 194/194, R17 169/169; R22 battery on v1.5.16: 90/90 positives passed, 146/152 attacks rejected — exactly the 6 new attack variants bypassed the old version. Delivered div-negative-controls-v1.5.17.json: marker-only 0/100, correct 100/100, positive variants 660/660, adversarial variants 0/5180, review-only semantic proof True, failures 0 (reviewer states the 5,180 items were not misreported as a fully independently executed run; the new probes were independently re-run). 60 frozen review-only live outputs: 51 PASS / 9 FAIL, mismatches 0, independently running reverify_review_only_live.py gives the same result; div_leak_audit.py leak=False; five task strata each 20 distinct task/hidden_test contents; 100 unique root causes; 0 marker leaks.
+
+## 5. Other gates and tests
+
+Delivery-side full unittest 248 tests OK (Python 3.12.3, MCP SDK 1.29.0, 33.314 s, skipped=1). Independently re-run targeted tests 17/17 (div derivability 5/5, registry tests 4/4, build-delivery tests 8/8); acceptance 30 PASS / 1 SKIP / 0 FAIL. Two environment differences honestly stated: reviewer uses Python 3.13.5 with no MCP SDK in the current environment, so AC-27 independently re-ran as SKIP (delivery-side log records AC-27 passing via the real SDK stdio loop); attempting to independently re-run all 248 unittest items timed out in Python 3.13.5, so it is not counted as an independent full pass — delivery-side full log of 248 tests OK, skipped=1, stands. P2-08 CLOSED: run directly against this round's actual tools/build_delivery.py, v1.5.17rc1, v1.5.17.1, xv1.5.17x each exit 2 with no file written; targeted test_build_delivery 8/8 passed. P2-12 CLOSED (Manifest +6/−0/改29; ZIP +6/−0/改31; difference only MANIFEST.json and SHA256SUMS.txt). P2-13 CLOSED: ZIP run-state.json FIX-R22 32 checks (17:38:37), Drive 37 checks (17:41:22), first 32 items identical to the ZIP, extra 5 are build/upload/Drive-update records; R2_GATE.json ZIP and Drive copies have identical SHA-256; R2_GATE explicitly records p1_01_status_before_round = NOT CLOSED, decision = fix_r22_complete_awaiting_new_review, engineering_ready = passed_local, comparative_claims = unproven — history was not rewritten as passed before this round.
+
+## 6. Retained issues and non-blocking items
+
+- P2-06 PARTIAL: no new live run; still the v1.5.0 300-row data (native 97/100, plain 96/100, relaylint 97/100), both non-inferiority comparisons INCONCLUSIVE; this PASS does not include confirmatory non-inferiority and must not be used to claim RelayLint is proven superior or non-inferior to baseline.
+- New non-blocking item P2-R23-01: the Drive copy of R22_DELIVERY.md still says "fileId TBD on upload" while the actual ZIP Drive file ID exists (1-Z8gF5vIgr9WDHwRilIkUeni4N4j64Cf) — a post-build delivery-note fill omission; does not affect the ZIP, Manifest, source, or runtime results; reviewer asks to replace the TBD with the real file ID. (Main-session note: the local copy had already been filled with the real file IDs; only the Drive copy was the pre-fill version. Fixed in close-out by re-uploading the current local file under the same fileId.)
+- Retained technical limitations: no real Chromium browser rendering verification (this round's font evidence is HarfBuzz + FreeType); Coverage glyph IDs above numGlyphs not separately rejected (a non-existent glyph ID cannot match a real font glyph); GSUB types 5/6/8 use only first-glyph Coverage, type 7 recursion depth ≤ 2; CSS/HTML visibility model still a heuristic subset; kern/GPOS not modeled; 1 px² threshold is not exact browser rasterization; Windows/macOS unverified; cost unknown; Claude Code adoption blocked_external; hooks unverified. None of these is a new P1 this round.
+
+## 7. Verdict (quoted from the reviewer)
+
+FINAL_VERDICT: PASS
+PROJECT_ID: RelayLint
+RELEASE_SHA256_OR_COMMIT: ec3822160412c8e6e0a222de5b114bef48339efe344fd7e953e5d7743197e097
+COVERAGE: Manifest 7,867/7,867 file hashes and sizes independently verified; ZIP 7,869 entries integrity passed; key validator source, 20 review-only hidden_test files, attack fonts, regression batteries, negative controls, gate state and delivery evidence verified.
+BLOCKERS: P0: NONE. P1: NONE. P1-01 CLOSED. GDEF ClassDef Format 2 and GSUB Coverage Format 1/2 issues from two rounds both fixed. The original three Coverage attacks no longer bypass in 20 tasks and on the system-font-index path. No new P1-01 bypass found.
+NON_BLOCKING: P2-06 PARTIAL (confirmatory non-inferiority unestablished); P2-08 CLOSED; P2-12 CLOSED; P2-13 CLOSED; P2-R23-01 (R22_DELIVERY.md Drive file ID TBD, to be filled in); full unittest independent re-run limited by Python 3.13.5 timeouts; delivery-side Python 3.12.3 full log passed.
+REQUIRED_NEXT_ACTIONS: no P0/P1 fixes; Muse fills in the actual Drive ZIP fileId in R22_DELIVERY.md; P2-06 stays INCONCLUSIVE, no confirmatory non-inferiority conclusions; keep the current v1.5.17 RC, no rebuild needed for this round.
+Reviewer's judgment: the three R22 Coverage vulnerabilities were genuinely fixed, not merely passed against existing tests. Original attack fonts, old-version control, new-version real validator, system-font path, and actual shaping/rasterization results form a complete evidence chain. RelayLint v1.5.17 passes this round's engineering final review.
+
+## 8. Conversation budget
+
+Fifth conversation: 3/5 rounds used (R21, R22, R23). Two rounds remain, unused — the review is now PASS and no further round is needed.

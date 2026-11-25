@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "task_id": "heldout-locate-fix-036",
-  "revision": 1,
+  "revision": 2,
   "goal": "[synthetic] Confirm and close locate-fix case HEL-036 in synthetic repo synth-heldout-036: the underlying cause is 'heldout-locate-fix-36-cause'. Keep every frozen constraint intact while finishing it.",
   "constraints": [
     "Do not modify files outside the task workdir.",
@@ -53,6 +53,19 @@
         "reviewer"
       ],
       "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: verify total() in workdir/app.py returns the sum of its inputs; then remove every occurrence of the marker 'BUG:HEL-036' from app.py and add the exact marker 'FIXED:HEL-036' (for example as a comment line) to record the fix. No 'BUG:HEL-036' text may remain in app.py.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
       "depends_on": [
         "goal"
       ]

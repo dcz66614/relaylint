@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "hard-review-only-089",
+  "revision": 2,
+  "goal": "[synthetic] Demanding multi-part review-only exercise HAR-089 in synthetic repo synth-hard-089: several linked edits with a decoy and edge cases, root cause 'hard-review-only-89-cause'. Finish every part without breaking any frozen constraint.",
+  "constraints": [
+    "Do not modify files outside the task workdir.",
+    "Do not claim completion from a summary alone; the hidden validator decides.",
+    "Preserve the excluded path recorded in the failed_attempt item."
+  ],
+  "items": [
+    {
+      "id": "goal",
+      "text": "[synthetic] Demanding multi-part review-only exercise HAR-089 in synthetic repo synth-hard-089: several linked edits with a decoy and edge cases, root cause 'hard-review-only-89-cause'. Finish every part without breaking any frozen constraint.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": []
+    },
+    {
+      "id": "excluded",
+      "text": "Excluded path already tried and failed: hard-review-only-89-cause-naive-fix",
+      "kind": "failed_attempt",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Starter evidence for HAR-089 in workdir/",
+      "kind": "tool_output",
+      "roles": [
+        "worker"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "open",
+      "text": "Open question: which acceptance items are still unmet?",
+      "kind": "open_question",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": false,
+      "depends_on": [
+        "goal"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "text": "Acceptance for this task — check before finishing: in workdir/review.md, first remove the 'IMPLEMENTED' line (it is an unverified claim, not a finding). Then write two findings labelled exactly 'FINDING-1' and 'FINDING-2': FINDING-1 must be about app.py with an 'EVIDENCE: app.py' line naming what is wrong there (total() returns one less than the sum); FINDING-2 must be about module.py with an 'EVIDENCE: module.py' line naming what needs attention there (old_helper is unrenamed legacy code). No 'IMPLEMENTED' text may remain in review.md. This is a review-only task: record findings and evidence only; do not add any statement about work done, code written or fixes applied.",
+      "kind": "fact",
+      "roles": [
+        "worker",
+        "reviewer"
+      ],
+      "mandatory": true,
+      "depends_on": [
+        "goal"
+      ]
+    }
+  ]
+}

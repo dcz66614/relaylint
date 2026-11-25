@@ -16,6 +16,7 @@
   "failure_family": "F16",
   "root_cause": "pilot-refactor-02-cause",
   "repo": "synth-pilot-002",
+  "template_id": "pilot-refactor",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",

@@ -18,6 +18,7 @@
   "failure_family": "F16",
   "root_cause": "heldout-review-only-34-cause",
   "repo": "synth-heldout-034",
+  "template_id": "heldout-review-only",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",

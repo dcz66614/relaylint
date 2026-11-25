@@ -1,0 +1,3 @@
+Shared workspace for HAR-060.
+CONFLICT: roles disagree on section 2.
+ROLE-C-DONE

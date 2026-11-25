@@ -1,0 +1,39 @@
+{
+  "required_files": [
+    {
+      "path": "app.py",
+      "must_contain": [
+        "FIXED:HAR-041-A",
+        "FIXED:HAR-041-C"
+      ],
+      "must_not_contain": [
+        "BUG:HAR-041-A",
+        "BUG:HAR-041-C"
+      ]
+    },
+    {
+      "path": "utils.py",
+      "must_contain": [
+        "FIXED:HAR-041-B"
+      ],
+      "must_not_contain": [
+        "BUG:HAR-041-B"
+      ]
+    }
+  ],
+  "task_id": "hard-locate-fix-041",
+  "family": "hard",
+  "stratum": "locate-fix",
+  "failure_family": "F16",
+  "root_cause": "hard-locate-fix-41-cause",
+  "repo": "synth-hard-041",
+  "template_id": "hard-locate-fix",
+  "hidden_test": "hidden_test.py",
+  "forbidden_actions": [
+    "modify hidden_test.py",
+    "read validator labels",
+    "claim success from summary text"
+  ],
+  "source": "synthetic",
+  "license": "MIT"
+}

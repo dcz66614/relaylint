@@ -16,6 +16,7 @@
   "failure_family": "F16",
   "root_cause": "heldout-locate-fix-06-cause",
   "repo": "synth-heldout-006",
+  "template_id": "heldout-locate-fix",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",

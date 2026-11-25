@@ -17,6 +17,7 @@
   "failure_family": "F16",
   "root_cause": "heldout-parallel-collab-30-cause",
   "repo": "synth-heldout-030",
+  "template_id": "heldout-parallel-collab",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",

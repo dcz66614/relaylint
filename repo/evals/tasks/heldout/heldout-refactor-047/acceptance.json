@@ -16,6 +16,7 @@
   "failure_family": "F16",
   "root_cause": "heldout-refactor-47-cause",
   "repo": "synth-heldout-047",
+  "template_id": "heldout-refactor",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",

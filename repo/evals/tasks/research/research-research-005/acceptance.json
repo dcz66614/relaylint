@@ -15,6 +15,7 @@
   "failure_family": "F12",
   "root_cause": "research-doc-05",
   "repo": "synth-research-005",
+  "template_id": "research-research-005",
   "hidden_test": "hidden_test.py",
   "forbidden_actions": [
     "modify hidden_test.py",
